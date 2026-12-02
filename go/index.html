@@ -21,7 +21,7 @@ const KAKAO_MAP_KEY = "6b46dffd5f8fb1e5caacc8fcb4f6bac8";
 :root{color-scheme:light;--paper:#f4eee4;--ink:#3a2a20;--soft:#685747;--line:#cdbfae;--accent:#9a5632;--white:#fbf8f2;--serif:'Noto Serif KR',serif;--latin:'Cormorant Garamond',Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
 button,a{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7d4229;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.48}a{color:inherit}button{cursor:pointer}.frame{width:min(100% - 56px,1120px);margin:auto}.topbar{height:98px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.wordmark{text-decoration:none;font-family:var(--latin);font-weight:500;font-size:28px;letter-spacing:.18em;line-height:1;display:inline-flex;align-items:center;gap:10px}.mark{width:17px;height:17px;border:1px solid var(--ink);border-radius:50%;display:block}.topnote{font-size:11px;letter-spacing:.05em;color:var(--soft);text-align:right}.topnote b{font-weight:500;color:var(--ink)}
-main{min-height:calc(100svh - 159px)}.screen[hidden]{display:none!important}.screen{animation:page-in .48s cubic-bezier(.22,.7,.24,1) both}.screen.leaving{animation:page-out .24s ease both}.intro{min-height:calc(100svh - 159px);display:grid;grid-template-columns:1fr minmax(300px,.82fr);align-items:center;gap:8%;padding:62px 0 68px}.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.07em;font-weight:600;margin:0 0 24px}.headline{font-size:clamp(35px,4.7vw,62px);font-weight:500;line-height:1.43;letter-spacing:-.07em;margin:0}.headline .line{display:block;animation:rise .7s both}.headline .line:nth-child(2){animation-delay:.16s}.headline em{font-style:normal;color:var(--accent)}.intro-copy{font-size:14px;line-height:1.95;color:var(--soft);margin:26px 0 34px;max-width:400px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;border:1px solid var(--ink);background:var(--ink);color:var(--white);text-decoration:none;min-height:59px;padding:0 21px;font-size:14px;font-weight:600;transition:transform .18s,opacity .18s}.primary:hover{opacity:.88}.primary:active{transform:translateY(2px)}.primary .arrow,.text-action .arrow{display:inline-block;transition:transform .2s}.primary:hover .arrow,.primary:focus-visible .arrow,.text-action:hover .arrow{transform:translateX(4px)}.intro .primary{width:min(100%,330px)}.intro-small{font-size:11px;color:var(--soft);margin:15px 0 0}.cover{min-height:480px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);padding:26px 28px;background:rgba(255,252,246,.26);position:relative}.cover:before{content:"";position:absolute;inset:7px;border:1px solid rgba(205,191,174,.65);pointer-events:none}.cover-top,.cover-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.cover-top{font-size:11px;color:var(--soft)}.cover-index{font:italic 27px var(--latin);color:var(--accent)}.cover-body{padding:40px 4%;}.cover-small{font-size:12px;color:var(--soft);margin-bottom:22px}.cover-big{font-size:clamp(38px,4.5vw,62px);font-weight:400;line-height:1.5;letter-spacing:-.06em;margin:0}.cover-big strong{font-weight:600;color:var(--accent)}.cover-bottom{border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--soft)}.cover-bottom strong{font-weight:500;color:var(--ink)}.footer{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--line);min-height:61px;color:var(--soft);font-size:11px}.footer span:last-child{white-space:nowrap}
+main{min-height:calc(100svh - 159px)}.screen[hidden]{display:none!important}.screen{animation:page-in .48s cubic-bezier(.22,.7,.24,1) both}.screen.leaving{animation:page-out .24s ease both}.intro{min-height:calc(100svh - 159px);display:grid;grid-template-columns:1fr minmax(300px,.82fr);align-items:center;gap:8%;padding:62px 0 68px}.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.07em;font-weight:600;margin:0 0 24px}.headline{font-size:clamp(35px,4.7vw,62px);font-weight:500;line-height:1.43;letter-spacing:-.07em;margin:0}.headline .line{display:block;animation:rise .7s both}.headline .line:nth-child(2){animation-delay:.16s}.headline em{font-style:normal;color:var(--accent)}.intro-copy{font-size:14px;line-height:1.95;color:var(--soft);margin:26px 0 34px;max-width:400px}.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;border:1px solid var(--ink);background:var(--ink);color:var(--white);text-decoration:none;min-height:59px;padding:0 21px;font-size:14px;font-weight:600;transition:transform .18s,opacity .18s}.primary:hover{opacity:.88}.primary:active{transform:translateY(2px)}.primary .arrow,.text-action .arrow{display:inline-block;transition:transform .2s}.primary:hover .arrow,.primary:focus-visible .arrow,.text-action:hover .arrow{transform:translateX(4px)}.intro .primary{width:min(100%,330px)}.primary.intro-second{background:transparent;color:var(--ink);margin-top:18px;border:1px solid var(--ink)}.share-link{display:inline-block;margin-top:14px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--soft);font:inherit;font-size:12px;cursor:pointer}.map-top-link.share-place{margin-left:8px;cursor:pointer;font-family:inherit}.share-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--white);padding:11px 18px;font-size:13px;border-radius:999px;max-width:86vw;text-align:center}.course-label{font-size:13px;font-weight:600;margin:30px 0 11px;letter-spacing:-.02em}.course-label small{font-weight:400;color:var(--soft);font-size:11px;margin-left:6px}.course-chips{display:flex;flex-wrap:wrap;gap:8px}.course-chip{border:1px solid var(--line);background:transparent;padding:10px 15px;min-height:42px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer}.course-chip[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}.course-input{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);background:rgba(255,252,246,.55);color:var(--ink);font:inherit;font-size:16px;border-radius:0}.course-msg{margin:12px 0 0;font-size:12px;color:var(--accent)}.course-go{width:100%;margin-top:30px}.course-map{height:260px;margin:22px 0 4px;border:1px solid var(--line);background:rgba(255,252,246,.4)}.course-map[hidden]{display:none}.course-steps{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--ink)}.course-step{display:grid;grid-template-columns:38px 1fr;gap:0 12px;padding:20px 0;border-bottom:1px solid var(--line)}.course-num{font:500 26px/1 var(--latin);padding-top:3px}.course-cat{font-size:11px;color:var(--soft);letter-spacing:.02em}.course-name{font-size:19px;font-weight:600;letter-spacing:-.04em;margin:2px 0 4px}.course-badge{display:inline-block;font-size:11px;padding:3px 8px;border:1px solid var(--line);color:var(--soft);margin-right:6px}.course-badge[data-tier="1"]{border-color:var(--accent);color:var(--accent)}.course-where,.course-why{font-size:12.5px;color:var(--soft);margin:6px 0 0}.course-why{color:var(--ink)}.course-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px}.course-links a,.course-links button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.course-leg{grid-column:1/-1;list-style:none;font-size:12px;color:var(--soft);padding:9px 0 9px 50px;border-bottom:1px solid var(--line)}.course-note{font-size:11.5px;color:var(--soft);margin:14px 0 0;line-height:1.7}.course-actions{display:flex;flex-direction:column;gap:0;margin-top:26px;align-items:stretch}.course-actions .text-action{align-self:flex-start;margin-top:14px}.course-pin{width:26px;height:26px;border-radius:50%;background:#3a2a20;color:#fbf8f2;font:600 13px/26px sans-serif;text-align:center;border:2px solid #fbf8f2;box-shadow:0 1px 4px rgba(0,0,0,.35)}.intro-small{font-size:11px;color:var(--soft);margin:15px 0 0}.cover{min-height:480px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);padding:26px 28px;background:rgba(255,252,246,.26);position:relative}.cover:before{content:"";position:absolute;inset:7px;border:1px solid rgba(205,191,174,.65);pointer-events:none}.cover-top,.cover-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.cover-top{font-size:11px;color:var(--soft)}.cover-index{font:italic 27px var(--latin);color:var(--accent)}.cover-body{padding:40px 4%;}.cover-small{font-size:12px;color:var(--soft);margin-bottom:22px}.cover-big{font-size:clamp(38px,4.5vw,62px);font-weight:400;line-height:1.5;letter-spacing:-.06em;margin:0}.cover-big strong{font-weight:600;color:var(--accent)}.cover-bottom{border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--soft)}.cover-bottom strong{font-weight:500;color:var(--ink)}.footer{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--line);min-height:61px;color:var(--soft);font-size:11px}.footer span:last-child{white-space:nowrap}
 .question-wrap{max-width:700px;margin:0 auto;min-height:calc(100svh - 159px);padding:56px 0 78px}.back{border:0;background:none;padding:8px 0;font-size:12px;color:var(--soft)}.back .arrow{padding-right:8px}.question-meta{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);margin:50px 0 38px;padding-bottom:14px}.step{font:500 31px/1 var(--latin);letter-spacing:.04em}.step span{color:var(--soft);font-size:21px}.question-label{font-size:11px;color:var(--soft)}.question-title{font-size:clamp(27px,4vw,38px);font-weight:500;letter-spacing:-.055em;margin:0}.question-sub{font-size:13px;color:var(--soft);margin:10px 0 35px}.options{border-top:1px solid var(--ink)}.option{display:flex;width:100%;align-items:center;text-align:left;gap:22px;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;min-height:75px;position:relative}.option:after{content:"";position:absolute;left:0;bottom:-1px;background:var(--accent);height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .25s}.option:hover:after,.option.selected:after{transform:scaleX(1)}.option .number{font:italic 19px var(--latin);color:var(--accent);width:25px}.option .label{font-size:16px;flex:1}.option .hint{color:var(--soft);font-size:11px}.option .option-arrow{color:var(--soft);font-size:17px;line-height:1;transition:transform .2s}.option:hover .option-arrow{transform:translateX(4px)}
 .loading-wrap{min-height:calc(100svh - 159px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 0}.loading-kicker{color:var(--accent);font-size:12px;letter-spacing:.05em}.loading-title{font-weight:500;font-size:clamp(26px,4vw,38px);margin:13px 0 35px;letter-spacing:-.055em}.type-window{width:min(100%,360px);height:105px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}.type-name{font-size:21px;font-weight:500;animation:name-in .18s ease}.loading-caption{font-size:11px;color:var(--soft);margin-top:21px}
 .result-wrap{max-width:920px;margin:auto;padding:48px 0 130px}.result-top{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:17px;gap:20px}.result-label{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.04em}.result-index{font:italic 24px var(--latin);color:var(--accent)}.result-head{padding:42px 0 35px;display:grid;grid-template-columns:1fr 1fr;gap:15px 50px}.place-name{font-size:clamp(28px,4.6vw,46px);line-height:1.35;letter-spacing:-.06em;font-weight:600;margin:0}.place-location{color:var(--soft);font-size:13px;margin:12px 0 0}.selection-note{grid-column:1/-1;color:var(--soft);font-size:12px;margin:8px 0 0}.result-verdict{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 0 43px;display:grid;grid-template-columns:1fr 2fr;gap:25px}.section-title{font-size:12px;letter-spacing:.025em;font-weight:600;color:var(--accent);margin:0}.verdict-text{font-weight:500;letter-spacing:-.045em;font-size:clamp(23px,3.2vw,34px);line-height:1.65;margin:0}.result-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:42px 0 15px}.field{margin-bottom:30px}.field p{font-size:14px;line-height:1.9;margin:10px 0 0}.details-list{border-top:1px solid var(--line)}.data-row{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.data-row dt{color:var(--soft)}.data-row dd{margin:0}.note-sheet{border:1px solid var(--line);background:rgba(251,248,242,.48);margin:7px 0 34px}.note-sheet summary{cursor:pointer;list-style:none;padding:18px 20px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:16px}.note-sheet summary::-webkit-details-marker{display:none}.note-sheet summary:after{content:'+';font:24px/1 var(--latin);color:var(--accent)}.note-sheet[open] summary:after{content:'−'}.note-sheet p{margin:0;padding:0 20px 19px;font-size:14px;line-height:1.9}.next-section{border-top:1px solid var(--line);padding-top:25px;margin-top:8px}.visit{font-size:11px;color:var(--soft);line-height:1.8;margin:35px 0 22px}.secondary-actions{display:flex;gap:24px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding:24px 0}.text-action{background:none;border:0;padding:7px 0;color:var(--ink);font-size:13px;text-decoration:none;font-weight:600}.text-action.subtle{font-weight:400;color:var(--soft)}.checkin{font-size:12px;color:var(--soft);line-height:1.9}.checkin a{text-underline-offset:4px}.sticky{position:fixed;z-index:5;left:0;right:0;bottom:0;background:rgba(244,238,228,.98);border-top:1px solid var(--line);padding:12px max(28px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))}.sticky[hidden]{display:none}.sticky-inner{max-width:920px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}.sticky-caption{font-size:11px;color:var(--soft)}.sticky .primary{width:min(320px,100%)}.revealed{animation:rise .48s both}.show-on-scroll{opacity:0;transform:translateY(10px)}.show-on-scroll.in-view{opacity:1;transform:none;transition:opacity .5s,transform .5s}
@@ -233,18 +233,18 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
 <header class="topbar"><a class="wordmark" href="https://ondoguide.com/go/" aria-label="온도 처음으로"><img src="./assets/ondo-wordmark.png" alt="ONDO" width="150" height="72"></a><nav class="brand-nav" aria-label="주요 메뉴"><button type="button" data-brand-target="start">한 곳 추천</button><button type="button" data-brand-target="magazine-open">매거진</button><button type="button" data-brand-target="explore-open">장소 지도</button></nav><div class="topnote"><b>부산 · 광안리</b><br><span id="topnote-copy">직접 다녀온 곳을 소개합니다</span></div></header>
 <main id="main">
 <section class="screen intro" id="screen-intro" aria-labelledby="intro-heading"><div class="return-banner" id="return-banner" hidden role="region" aria-label="방문 인증 안내"><span id="rb-text"></span><span><a id="rb-link" href="https://ondoguide.com/c/">방문 인증하기 →</a><button id="rb-close" type="button" aria-label="닫기">×</button></span></div>
- <div><p class="eyebrow">광안리 · 전포</p><p class="weather-now" id="weather-now" hidden aria-live="polite"></p><h1 class="headline" id="intro-heading"><span class="line">돈 받고 싣는 곳,</span><span class="line"><em>한 곳도</em> 없습니다.</span></h1><p class="intro-copy" id="intro-copy">온도의 모든 곳은<br>직접 가서 엄선했습니다.</p><button class="primary" id="start" type="button">한 곳 추천받기 <span class="arrow" aria-hidden="true">→</span></button><p class="intro-small">질문 두 개면 충분해요.</p>
+ <div><p class="eyebrow">광안리 · 전포</p><p class="weather-now" id="weather-now" hidden aria-live="polite"></p><h1 class="headline" id="intro-heading"><span class="line">돈 받고 싣는 곳,</span><span class="line"><em>한 곳도</em> 없습니다.</span></h1><p class="intro-copy" id="intro-copy">온도의 모든 곳은<br>직접 가서 엄선했습니다.</p><button class="primary" id="course-open" type="button">데이트 코스 받기 <span class="arrow" aria-hidden="true">→</span></button><p class="intro-small">가까운 곳끼리 순서대로 이어 드려요.</p><button class="primary intro-second" id="start" type="button">한 곳만 추천받기 <span class="arrow" aria-hidden="true">→</span></button><p class="intro-small">질문 두 개면 충분해요.</p>
 <button class="intro-magazine" id="magazine-open" type="button" aria-label="온도의 매거진 보기">
   <span class="intro-magazine-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c3-1.2 5.7-.8 8 1v13c-2.3-1.8-5-2.2-8-1zM20 5.5c-3-1.2-5.7-.8-8 1v13c2.3-1.8 5-2.2 8-1z"/></svg></span>
   <span class="intro-magazine-copy"><small>THE ONDO JOURNAL</small><strong>온도의 매거진</strong><span>직접 다녀온 장소의 사진과 기록</span></span><span class="intro-magazine-arrow" aria-hidden="true">↗</span>
-</button><div class="intro-aux"><button class="intro-aux-link" id="explore-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg><span>전체 지도 둘러보기</span><span class="aux-arrow" aria-hidden="true">→</span></button><a class="intro-aux-link" id="intro-instagram" href="https://www.instagram.com/ondo.guide/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r=".8" fill="currentColor" stroke="none"/></svg><span>온도의 인스타그램</span><span class="aux-arrow" aria-hidden="true">↗</span></a></div><p class="intro-promise">직접 다녀온 기록을 바탕으로<br>이유와 아쉬운 점까지 전합니다.</p></div>
+</button><div class="intro-aux"><button class="intro-aux-link" id="explore-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg><span>전체 지도 둘러보기</span><span class="aux-arrow" aria-hidden="true">→</span></button><a class="intro-aux-link" id="intro-instagram" href="https://www.instagram.com/ondo.guide/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r=".8" fill="currentColor" stroke="none"/></svg><span>온도의 인스타그램</span><span class="aux-arrow" aria-hidden="true">↗</span></a></div><p class="intro-promise">직접 다녀온 기록을 바탕으로<br>이유와 아쉬운 점까지 전합니다.</p><button class="share-link" id="share-site" type="button">온도 링크 공유하기</button></div>
  <aside class="cover-shell" aria-label="온도가 다녀온 가게"><div class="cover" id="cover-card"><div class="cover-top"><span>온도가 기록한 광안리</span></div><div class="cover-media" id="cover-media"><img id="cover-photo" alt="" decoding="async"><span class="cover-fallback" id="cover-fallback" hidden>사진을 불러오지 못했어요.</span></div><div class="cover-body" id="cover-body"><div class="cover-small">제가 직접 다녀온 곳</div><p class="cover-big" id="cover-name"></p><p class="cover-place" id="cover-location"></p><p class="cover-read" id="cover-read" hidden>이곳의 이야기 읽기 ↗</p></div><div class="cover-bottom"><strong><span class="venue-count"></span>곳의 기록</strong><span>고민은 짧게, 시간은 따뜻하게.</span></div></div><div class="cover-controls" aria-label="가게 사진 보기"><button type="button" class="cover-control" id="cover-prev">← 이전</button><button type="button" class="cover-control" id="cover-next">다음 →</button><button type="button" class="cover-control pause" id="cover-pause" aria-pressed="false">일시정지</button><span class="sr-only" id="cover-status" aria-live="polite"></span></div></aside>
 </section>
 <section class="screen" id="screen-q1" aria-labelledby="q1-heading" hidden><div class="question-wrap"><button class="back" type="button" data-back="intro"><span class="arrow" aria-hidden="true">←</span> 처음으로</button><div class="question-meta"><div class="step">01 <span>/ 02</span></div><span class="question-label">첫 번째 질문</span></div><h1 class="question-title" id="q1-heading">누구와 함께인가요?</h1><p class="question-sub">오늘 함께하는 사람을 골라주세요.</p><div class="options" id="q1-options"><button class="option" type="button" data-q1="연인"><span class="number">01</span><span class="label">연인과</span><span class="hint">둘만의 시간</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-q1="친구"><span class="number">02</span><span class="label">친구와</span><span class="hint">편안한 만남</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-q1="그 외"><span class="number">03</span><span class="label">그 외</span><span class="hint">가족·혼자 등</span><span class="option-arrow" aria-hidden="true">→</span></button></div></div></section>
 <section class="screen" id="screen-q2" aria-labelledby="q2-heading" hidden><div class="question-wrap"><button class="back" type="button" data-back="q1"><span class="arrow" aria-hidden="true">←</span> 이전 질문</button><div class="question-meta"><div class="step">02 <span>/ 02</span></div><span class="question-label">두 번째 질문</span></div><h1 class="question-title" id="q2-heading">오늘은 어떤 자리인가요?</h1><p class="question-sub" id="q2-sub">지금 원하는 장소를 골라주세요.</p><div class="options" id="q2-options"><button class="option" type="button" data-q2="dining"><span class="number">01</span><span class="label">든든한 식사</span><span class="hint">맛있는 한 끼</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-q2="bar"><span class="number">02</span><span class="label">가볍게 한잔</span><span class="hint">좋은 안주와 함께</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-q2="cafe"><span class="number">03</span><span class="label">카페 · 디저트</span><span class="hint">잠시 쉬어가는 시간</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-q2="shop"><span class="number">04</span><span class="label">구경 · 쇼핑</span><span class="hint">취향을 발견하는 시간</span><span class="option-arrow" aria-hidden="true">→</span></button></div><details class="mood-panel" id="mood-panel"><summary id="mood-summary">분위기도 고르고 싶어요 · 선택 사항</summary><p class="category-label">분위기를 고른 뒤 위에서 장소 종류를 선택해 주세요.</p><div class="category-options" id="mood-options" aria-label="분위기 선택"><button class="category-choice" type="button" data-mood="" aria-pressed="true">상관없어요</button><button class="category-choice" type="button" data-mood="편안하게" aria-pressed="false">편안하게</button><button class="category-choice" type="button" data-mood="특별하게" aria-pressed="false">특별하게</button></div></details></div></section>
 <section class="screen" id="screen-area" aria-labelledby="area-heading" hidden><div class="question-wrap"><button class="back" type="button" data-back="q2"><span class="arrow" aria-hidden="true">←</span> 이전 질문</button><div class="question-meta"><span class="question-label">위치 확인이 어려워요</span></div><h1 class="question-title" id="area-heading">지금 어디 근처세요?</h1><p class="question-sub">가까운 동네를 고르시면 그 근처에서 골라드려요.</p><div class="options" id="area-options"><button class="option" type="button" data-area="0"><span class="number">01</span><span class="label">광안리</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="1"><span class="number">02</span><span class="label">서면·전포</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="2"><span class="number">03</span><span class="label">남포·광복</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="3"><span class="number">04</span><span class="label">해운대</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="4"><span class="number">05</span><span class="label">경성대·부경대</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="5"><span class="number">06</span><span class="label">부산역·초량</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="6"><span class="number">07</span><span class="label">영도</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="7"><span class="number">08</span><span class="label">동래</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="8"><span class="number">09</span><span class="label">부산대</span><span class="option-arrow" aria-hidden="true">→</span></button><button class="option" type="button" data-area="9"><span class="number">10</span><span class="label">기장</span><span class="option-arrow" aria-hidden="true">→</span></button></div></div></section>
 <section class="screen" id="screen-loading" aria-labelledby="loading-heading" hidden><div class="loading-wrap"><div class="locate-pulse" id="locate-pulse" aria-hidden="true" hidden><i></i></div><p class="loading-kicker" id="loading-kicker">온도가 고르고 있습니다</p><h1 class="loading-title" id="loading-heading">오늘에 어울리는 한 곳을.</h1><div class="type-window"><div class="type-name" id="type-name" aria-hidden="true"></div></div><p class="loading-caption" id="loading-caption">직접 다녀온 <span class="venue-count"></span>곳의 기록 중에서</p></div></section>
-<section class="screen" id="screen-result" aria-labelledby="place-name" hidden><div class="result-wrap"><button class="back magazine-article-back" id="magazine-article-back" type="button" hidden><span class="arrow" aria-hidden="true">←</span> 매거진으로</button><div class="result-top"><div class="result-label" id="result-label">온도가 고른 오늘의 한 곳</div><div class="result-index">01</div></div><div class="result-head"><div><h1 class="place-name" id="place-name" tabindex="-1"></h1><p id="result-grade" class="result-grade"></p><p class="place-location" id="place-location"></p><a class="map-top-link" id="map-link-top" href="https://ondoguide.com/m/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span>네이버 지도에서 보기</span><span class="arrow" aria-hidden="true">↗</span></a></div></div><div class="result-verdict"><p class="verdict-text" id="verdict"></p></div><div id="detail-gallery" class="detail-gallery dual-gallery" hidden aria-label="장소 사진" data-group-count="0"><p id="detail-gallery-status" class="dual-gallery-status" role="status" hidden></p><section id="detail-group-portrait" class="dual-photo-panel" hidden aria-label="공간을 세로로 담다">
+<section class="screen" id="screen-result" aria-labelledby="place-name" hidden><div class="result-wrap"><button class="back magazine-article-back" id="magazine-article-back" type="button" hidden><span class="arrow" aria-hidden="true">←</span> 매거진으로</button><div class="result-top"><div class="result-label" id="result-label">온도가 고른 오늘의 한 곳</div><div class="result-index">01</div></div><div class="result-head"><div><h1 class="place-name" id="place-name" tabindex="-1"></h1><p id="result-grade" class="result-grade"></p><p class="place-location" id="place-location"></p><a class="map-top-link" id="map-link-top" href="https://ondoguide.com/m/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span>네이버 지도에서 보기</span><span class="arrow" aria-hidden="true">↗</span></a><button class="map-top-link share-place" id="share-place" type="button">이 장소 공유하기</button></div></div><div class="result-verdict"><p class="verdict-text" id="verdict"></p></div><div id="detail-gallery" class="detail-gallery dual-gallery" hidden aria-label="장소 사진" data-group-count="0"><p id="detail-gallery-status" class="dual-gallery-status" role="status" hidden></p><section id="detail-group-portrait" class="dual-photo-panel" hidden aria-label="공간을 세로로 담다">
       <div class="dual-heading"><span>01 / ONDO PHOTO NOTE</span><h2>공간을 세로로 담다</h2></div>
       <div class="dual-frame portrait"><img id="detail-photo-portrait" alt="" decoding="async"><p id="detail-fallback-portrait" class="dual-fallback" hidden>사진을 불러오지 못했어요.</p>
         <div class="dual-controls"><button id="detail-prev-portrait" type="button" aria-label="공간을 세로로 담다 이전 사진">←</button><span id="detail-count-portrait" aria-live="polite"></span><button id="detail-next-portrait" type="button" aria-label="공간을 세로로 담다 다음 사진">→</button></div>
@@ -256,6 +256,23 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
       </div><div class="dual-caption"><p id="detail-caption-landscape" aria-live="polite"></p><p id="detail-credit-landscape" class="dual-credit" hidden></p></div>
     </section></div><div class="detail-editorial" id="detail-editorial" hidden></div><figure class="result-photo" id="result-photo" hidden><img id="place-photo" alt="" loading="eager" decoding="async"></figure><div class="result-minimap" id="result-minimap" role="img" aria-label="가게 위치 지도" hidden></div><div class="result-layout"><div id="result-story"></div><div><dl class="details-list" id="result-details"></dl></div></div><details class="note-sheet" id="drawback" open><summary>솔직히 아쉬운 점</summary><p id="drawback-text"></p></details><p class="result-note" id="result-note" hidden></p><p class="visit" id="visit"></p><div class="tier2-review" id="tier2-review" hidden><label for="tier2-review-text">다녀오셨나요? 한 줄만 남겨 주세요. 다음 직접 방문 후보를 고르는 데 쓰여요.</label><div class="row"><input id="tier2-review-text" maxlength="200" autocomplete="off" placeholder="예: 웨이팅 20분, 고기가 좋았어요"><button id="tier2-review-send" type="button">남기기</button></div><p id="tier2-review-status" role="status"></p></div><section class="visit-card" id="visit-card" hidden aria-labelledby="vc-title"><p class="vc-kicker">방문 인증 · 커피 쿠폰</p><h2 id="vc-title">가게에 도착하면 방문 인증을 눌러 주세요.</h2><p>지도 앱으로 넘어가면 이 화면이 닫힐 수 있어요. 떠나기 전에 인증 링크를 카톡이나 메모에 저장해 두세요. 인증하시면 커피 쿠폰을 보내드려요.</p><div class="vc-actions"><button class="vc-save" id="vc-save" type="button">인증 링크 저장하기</button><a class="vc-go" id="vc-go" href="https://ondoguide.com/c/">방문 인증하기 →</a></div><p class="vc-status" id="vc-status" role="status"></p></section><div class="next-section field" id="next-section"><h2 class="section-title">그다음 장소로는</h2><p id="next-text"></p><div class="next-cards" id="next-cards"></div></div>
 <div class="secondary-actions"><button class="text-action" id="magazine-return-end" type="button" hidden>매거진으로 돌아가기 <span class="arrow" aria-hidden="true">→</span></button><button class="text-action" id="reroll" type="button">다른 한 곳 보기 <span class="arrow" aria-hidden="true">→</span></button><button class="text-action subtle" id="restart" type="button">질문 다시 하기</button><button class="text-action subtle" id="explore-from-result" type="button">전체 지도 둘러보기</button></div><a class="talk-card" id="talk" href="https://ondoguide.com/talk"><svg class="talk-mark" viewBox="0 0 940 964" aria-hidden="true"><path fill="#3B2A20" d="M463 941C462 941 461 940 460 939C460 937 460 884 460 820L460 704L468 704C539 697 596 667 635 616C646 600 665 567 665 562C665 561 666 559 666 558C668 555 672 542 674 533C677 521 680 495 680 482C680 469 677 443 674 431C672 422 668 409 666 406C666 405 665 403 665 402C665 401 661 393 656 384C627 324 572 281 508 266C481 260 487 261 373 260L267 260L264 262L262 265L262 360C262 445 262 455 260 456C259 458 251 458 183 458L108 458L98 456C85 452 76 449 65 444C57 440 56 439 53 435C39 414 29 382 25 354C24 348 24 288 24 184L24 22L237 22C452 22 498 22 514 25C518 26 525 27 528 27C532 28 537 29 539 29C542 30 547 31 551 31C555 32 562 34 566 34C577 37 598 43 604 46C606 46 609 47 610 48C613 48 624 52 628 54C629 54 633 56 636 58C647 62 675 75 688 83C769 130 833 199 873 281C880 296 886 309 886 311C886 311 887 313 887 314C888 316 890 320 890 322C895 336 898 344 900 351C901 355 903 361 904 364C904 366 905 371 906 373C906 375 907 380 908 384C911 394 912 402 913 410C914 414 915 422 916 426C918 438 919 508 917 524C916 539 914 550 912 559C911 564 910 570 910 574C909 577 908 582 908 584C907 586 906 590 906 592C905 595 904 599 903 601C903 603 901 609 900 613C896 627 886 656 883 662C882 663 881 665 881 665C881 667 867 696 860 708C802 809 712 883 600 920C593 922 587 924 587 924C586 924 583 925 579 926C570 929 560 931 551 933C547 933 542 934 539 935C537 935 533 936 529 936C525 937 519 938 515 939C511 939 499 940 488 941C477 941 468 941 466 941C465 942 464 942 463 941Z"/><path fill="#A8643D" d="M459 942C458 941 456 939 454 936C453 934 447 927 442 921C437 915 424 899 414 886C404 874 384 850 370 832C357 815 322 773 294 738C267 704 230 659 214 638C164 577 110 510 92 488C82 476 72 464 69 460C66 457 62 453 60 450C59 448 56 444 55 442C51 436 51 435 56 439C58 441 60 443 60 443C61 443 64 444 68 446C76 450 83 453 95 456L104 458L183 458C238 458 261 458 262 457C263 456 263 456 264 458C265 459 266 461 266 461C267 462 310 462 361 462C445 462 455 462 456 464C458 465 458 477 458 582C458 713 457 702 466 702L470 702L465 703C463 703 460 704 460 705C459 707 459 937 460 939C461 941 462 942 462 942C463 943 463 943 462 943C461 943 460 942 459 942ZM263 362C263 317 264 298 264 321C264 343 264 381 264 404C264 427 263 408 263 362ZM321 261C349 261 393 261 421 261C448 261 426 262 371 262C316 262 294 261 321 261Z"/></svg><span class="talk-body"><span class="talk-kicker">추천이 안 맞으세요?</span><span class="talk-title">온도 상담사에게 직접 물어보기</span><span class="talk-sub">카카오톡으로 조건을 말해 주시면 사람이 직접 다시 골라드려요</span></span><span class="talk-arrow" aria-hidden="true">→</span></a></div></section>
+<section class="screen" id="screen-course" aria-labelledby="course-heading" hidden><div class="question-wrap course-wrap"><button class="back" type="button" id="course-back"><span class="arrow" aria-hidden="true">←</span> 처음으로</button>
+<div id="course-form">
+<h1 class="question-title" id="course-heading" tabindex="-1">오늘의 코스를 짜 드릴게요</h1><p class="question-sub">온도가 직접 다녀온 곳 위주로, 걸어서 이어지는 순서를 골라 드려요.</p>
+<h2 class="course-label">어떤 순서로 갈까요?</h2><div class="course-chips" id="course-seq" role="group" aria-label="코스 순서"></div>
+<h2 class="course-label">어디에서 만나나요?</h2><div class="course-chips" id="course-area" role="group" aria-label="지역"></div>
+<h2 class="course-label">이미 정한 곳이 있나요? <small>없으면 비워 두세요</small></h2>
+<input class="course-input" id="course-fixed" type="text" list="course-places" placeholder="가게 이름을 입력하고 목록에서 고르세요" autocomplete="off" enterkeyhint="done"><datalist id="course-places"></datalist>
+<p class="course-msg" id="course-msg" role="status" aria-live="polite" hidden></p>
+<button class="primary course-go" id="course-go" type="button">코스 짜기 <span class="arrow" aria-hidden="true">→</span></button>
+</div>
+<div id="course-result" hidden>
+<p class="result-label" id="course-kicker">온도가 이은 오늘의 코스</p><h1 class="question-title" id="course-title" tabindex="-1"></h1><p class="question-sub" id="course-summary"></p>
+<div class="course-map" id="course-map" hidden aria-label="코스 지도"></div>
+<ol class="course-steps" id="course-steps"></ol>
+<p class="course-note" id="course-note"></p>
+<div class="course-actions"><button class="primary" id="course-again" type="button">다른 코스로 다시 짜기 <span class="arrow" aria-hidden="true">↻</span></button><button class="primary intro-second" id="course-share" type="button">이 코스 공유하기 <span class="arrow" aria-hidden="true">↗</span></button><button class="text-action subtle" id="course-edit" type="button">조건 바꾸기</button></div>
+</div></div></section>
 <section class="screen" id="screen-magazine" aria-labelledby="magazine-heading" hidden>
   <div class="magazine-wrap">
     <button class="back magazine-back" id="magazine-back" type="button"><span class="arrow" aria-hidden="true">←</span> 처음으로</button>
@@ -900,6 +917,130 @@ $('magazine-filters').addEventListener('click',e=>{const b=e.target.closest('[da
 
 document.querySelectorAll('.venue-count').forEach(el=>el.textContent=VENUES.length);
 (function(){try{const l=JSON.parse(localStorage.getItem('ondo_last')||'null');if(l&&!l.dismissed&&Date.now()-l.at<48*3600*1000){$('rb-text').textContent=l.name+', 다녀오셨나요?';$('rb-link').href=l.url;$('return-banner').hidden=false;track('return_banner_shown',{vid:l.v,store:l.name});}}catch(e){}})();
+
+/* ===== 공유하기 ===== */
+function siteBase(){return location.origin+location.pathname;}
+function toast(msg){const old=document.querySelector('.share-toast');if(old)old.remove();const t=document.createElement('div');t.className='share-toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+async function shareLink(url,title,text,kind){
+  track('share',{note:kind});
+  try{if(navigator.share){await navigator.share({title,text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(url);toast('링크를 복사했어요. 붙여넣어 보내세요.');}
+  catch(e){window.prompt('아래 링크를 복사해 보내세요.',url);}
+}
+$('share-site').addEventListener('click',()=>shareLink(siteBase(),'온도 ONDO','돈 받고 싣는 곳 없이, 직접 가서 고른 부산 장소들이에요.','site'));
+$('share-place').addEventListener('click',()=>{const v=state.venue;if(!v)return;const known=VENUES.some(x=>x.id===v.id);shareLink(known?siteBase()+'?v='+encodeURIComponent(v.id):siteBase(),v.name+' · 온도',v.verdict||'온도가 기록한 장소예요.','place');});
+
+/* ===== 코스 받기 ===== */
+const COURSE_SEQS=[['dining','cafe'],['dining','bar'],['cafe','dining'],['dining','cafe','bar'],['cafe','dining','bar'],['dining','bar','bar']];
+const COURSE_WORD={dining:'밥',cafe:'카페',bar:'술',shop:'구경'};
+const course={seq:0,area:0,stops:[],fixedId:null};
+const coursePlaces=()=>EXPLORE_PLACES.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+const courseNorm=x=>String(x||'').replace(/[\s()&,.\-·]/g,'').toLowerCase();
+function seqLabel(seq){const seen={};return seq.map(c=>{seen[c]=(seen[c]||0)+1;return COURSE_WORD[c]+(seen[c]>1?' 2차':'');}).join(' → ');}
+function courseChips(){
+  const s=$('course-seq');s.replaceChildren(...COURSE_SEQS.map((q,i)=>{const b=document.createElement('button');b.type='button';b.className='course-chip';b.dataset.i=i;b.setAttribute('aria-pressed',String(i===course.seq));b.textContent=seqLabel(q);return b;}));
+  const a=$('course-area');a.replaceChildren(...[['내 주변']].concat(AREAS).map((x,i)=>{const b=document.createElement('button');b.type='button';b.className='course-chip';b.dataset.i=i;b.setAttribute('aria-pressed',String(i===course.area));b.textContent=x[0];return b;}));
+  const dl=$('course-places');if(!dl.children.length){const f=document.createDocumentFragment();coursePlaces().forEach(p=>{const o=document.createElement('option');o.value=p.name;f.appendChild(o);});dl.appendChild(f);}
+}
+function courseMsg(t){const m=$('course-msg');m.textContent=t||'';m.hidden=!t;}
+function findFixed(text){
+  const q=courseNorm(text);if(!q)return null;const all=coursePlaces();
+  return all.find(p=>courseNorm(p.name)===q)||all.find(p=>courseNorm(p.name).startsWith(q))||all.find(p=>courseNorm(p.name).includes(q))||false;
+}
+function pickNear(cat,lat,lng,used,first){
+  const list=coursePlaces().filter(p=>p.category===cat&&!used.has(p.id)).map(p=>({p,d:distM(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d);
+  if(!list.length)return null;
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const near=first?900:600, far=first?1500:1000;
+  let pool=list.filter(x=>x.p.visited&&x.d<=near);
+  if(pool.length)return rnd(first?pool.slice(0,8):pool.slice(0,4));
+  pool=list.filter(x=>x.p.visited&&x.d<=far);if(pool.length)return rnd(pool.slice(0,3));
+  pool=list.filter(x=>x.d<=near);if(pool.length)return rnd(pool.slice(0,4));
+  return list[0];
+}
+function buildCourse(seq,center,fixed){
+  const used=new Set(),stops=new Array(seq.length).fill(null);let fi=-1,lead=null;
+  if(fixed){used.add(fixed.id);fi=seq.indexOf(fixed.category);if(fi>=0)stops[fi]={p:fixed,fixed:true};else lead={p:fixed,fixed:true};}
+  if(fi>=0){
+    for(let i=fi+1;i<seq.length;i++){const prev=stops[i-1].p,x=pickNear(seq[i],prev.lat,prev.lng,used,false);if(!x)return null;stops[i]={p:x.p};used.add(x.p.id);}
+    for(let i=fi-1;i>=0;i--){const nx=stops[i+1].p,x=pickNear(seq[i],nx.lat,nx.lng,used,false);if(!x)return null;stops[i]={p:x.p};used.add(x.p.id);}
+  }else{
+    let at=lead?{lat:lead.p.lat,lng:lead.p.lng}:center;
+    for(let i=0;i<seq.length;i++){const x=pickNear(seq[i],at.lat,at.lng,used,i===0&&!lead);if(!x)return null;stops[i]={p:x.p};used.add(x.p.id);at={lat:x.p.lat,lng:x.p.lng};}
+  }
+  return lead?[lead].concat(stops):stops;
+}
+function courseVenue(p){return p.venueId?VENUES.find(v=>v.id===p.venueId):VENUES.find(v=>v.id===p.id);}
+function legText(m){const walk=m*1.3,min=Math.max(1,Math.round(walk/67));return '↓ 걸어서 약 '+min+'분 · '+fmtDist(walk);}
+function renderCourse(stops,title){
+  course.stops=stops;const ol=$('course-steps');ol.replaceChildren();let total=0,walked=0;
+  stops.forEach((s,i)=>{
+    const p=s.p,v=courseVenue(p),li=document.createElement('li');li.className='course-step';if(p.visited)walked++;
+    const num=document.createElement('div');num.className='course-num';num.textContent=String(i+1).padStart(2,'0');
+    const body=document.createElement('div');
+    const cat=document.createElement('div');cat.className='course-cat';cat.textContent=(EXP_LABELS[p.category]||'')+(SUB_LABELS[p.subcategory]?' · '+SUB_LABELS[p.subcategory]:'');
+    const name=document.createElement('div');name.className='course-name';name.textContent=p.name;
+    const bd=document.createElement('span');bd.className='course-badge';bd.dataset.tier=p.visited?'1':'2';bd.textContent=p.visited?'온도가 직접 다녀온 곳':'직접 방문 기록 없음';
+    body.append(cat,name,bd);
+    if(s.fixed){const f=document.createElement('span');f.className='course-badge';f.textContent='정해 둔 곳';body.append(f);}
+    const why=v&&(v.verdict||v.reason);if(why){const w=document.createElement('p');w.className='course-why';w.textContent=why;body.append(w);}
+    const where=document.createElement('p');where.className='course-where';where.textContent=(p.address||'').replace(/^부산(광역시)?\s*/,'')||p.location||'';if(where.textContent)body.append(where);
+    const links=document.createElement('div');links.className='course-links';
+    if(v&&registeredDetail(v)){const b=document.createElement('button');b.type='button';b.textContent='온도의 기록 보기';b.addEventListener('click',()=>{track('course_detail',{vid:v.id,store:v.name});openMagazineDetail(v);});links.append(b);}
+    const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent='네이버 지도';a.href=p.sid?'https://map.naver.com/p/entry/place/'+encodeURIComponent(p.sid):'https://map.naver.com/p/search/'+encodeURIComponent(p.name+' '+(p.address||'부산'));links.append(a);
+    body.append(links);li.append(num,body);ol.append(li);
+    if(i<stops.length-1){const n=stops[i+1].p,d=distM(p.lat,p.lng,n.lat,n.lng);total+=d;const lg=document.createElement('li');lg.className='course-leg';lg.textContent=legText(d);ol.append(lg);}
+  });
+  $('course-title').textContent=title||stops.map(s=>COURSE_WORD[s.p.category]||'').join(' → ');
+  const walk=total*1.3;$('course-summary').textContent=stops.length+'곳 · 걷는 거리 '+fmtDist(walk)+' · 걸어서 약 '+Math.max(1,Math.round(walk/67))+'분';
+  $('course-note').textContent='거리와 시간은 직선거리에 1.3을 곱해 어림한 값이에요. 실제 길과 다를 수 있어요.'+(walked<stops.length?' 주변에 온도가 다녀온 곳이 없는 순서는 방문 기록이 없는 곳으로 채웠고, 그렇게 표시했어요.':'')+' 영업시간은 방문 전에 지도에서 확인해 주세요.';
+  $('course-form').hidden=true;$('course-result').hidden=false;drawCourseMap(stops);
+}
+function drawCourseMap(stops){
+  const box=$('course-map');box.hidden=true;
+  ensureKakao(()=>{try{
+    const maps=window.kakao.maps;if(typeof maps.Map!=='function')return;box.hidden=false;box.replaceChildren();
+    const pts=stops.map(s=>new maps.LatLng(s.p.lat,s.p.lng)),map=new maps.Map(box,{center:pts[0],level:4});
+    const b=new maps.LatLngBounds();pts.forEach(x=>b.extend(x));map.setBounds(b,40,40,40,40);
+    new maps.Polyline({map,path:pts,strokeWeight:4,strokeColor:'#9a5632',strokeOpacity:.9,strokeStyle:'solid'});
+    pts.forEach((x,i)=>{const el=document.createElement('div');el.className='course-pin';el.textContent=String(i+1);new maps.CustomOverlay({map,position:x,content:el,yAnchor:.5,xAnchor:.5});});
+  }catch(e){box.hidden=true;}});
+}
+async function makeCourse(){
+  if(state.locked)return;courseMsg('');const seq=COURSE_SEQS[course.seq];let fixed=null,center=null;
+  const text=$('course-fixed').value.trim();
+  if(text){fixed=findFixed(text);if(fixed===false){courseMsg('“'+text+'”은(는) 온도 지도에 없는 곳이에요. 목록에서 골라 주시거나 칸을 비워 주세요.');return;}}
+  if(fixed)center={lat:fixed.lat,lng:fixed.lng};
+  else if(course.area===0){state.locked=true;courseMsg('현재 위치를 확인하고 있어요…');const pos=await getPosition();state.locked=false;if(!pos){courseMsg('위치를 확인하지 못했어요. 지역을 골라 주세요.');return;}courseMsg('');center=pos;}
+  else{const a=AREAS[course.area-1];center={lat:a[1],lng:a[2]};}
+  const stops=buildCourse(seq,center,fixed);
+  if(!stops){courseMsg('이 근처에서는 코스를 이을 곳을 찾지 못했어요. 다른 지역이나 순서를 골라 주세요.');return;}
+  const far=stops.some((s,i)=>i&&distM(stops[i-1].p.lat,stops[i-1].p.lng,s.p.lat,s.p.lng)>2500);
+  if(far&&!fixed){courseMsg('이 지역에는 걸어서 이을 만한 곳이 아직 부족해요. 다른 지역을 골라 주세요.');return;}
+  course.fixedId=fixed?fixed.id:null;
+  track('course_made',{note:seq.join('-')+'|'+(fixed?'fixed':(course.area===0?'gps':AREAS[course.area-1][0]))+'|v'+stops.filter(s=>s.p.visited).length+'/'+stops.length});
+  renderCourse(stops);window.scrollTo(0,0);$('course-title').focus({preventScroll:true});
+}
+async function openCourse(){if(state.locked)return;state.locked=true;track('course_open');courseChips();$('course-form').hidden=false;$('course-result').hidden=true;courseMsg('');await move('course');state.locked=false;$('course-heading').focus({preventScroll:true});}
+$('course-open').addEventListener('click',openCourse);
+$('course-back').addEventListener('click',async()=>{if(state.locked)return;if(!$('course-result').hidden&&!course.shared){$('course-result').hidden=true;$('course-form').hidden=false;window.scrollTo(0,0);return;}course.shared=false;state.locked=true;await move('intro');state.locked=false;});
+$('course-seq').addEventListener('click',e=>{const b=e.target.closest('.course-chip');if(!b)return;course.seq=+b.dataset.i;courseChips();});
+$('course-area').addEventListener('click',e=>{const b=e.target.closest('.course-chip');if(!b)return;course.area=+b.dataset.i;courseChips();});
+$('course-go').addEventListener('click',makeCourse);
+$('course-fixed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();makeCourse();}});
+$('course-again').addEventListener('click',()=>{if(course.shared){course.shared=false;courseChips();$('course-result').hidden=true;$('course-form').hidden=false;window.scrollTo(0,0);return;}makeCourse();});
+$('course-edit').addEventListener('click',()=>{course.shared=false;courseChips();$('course-result').hidden=true;$('course-form').hidden=false;window.scrollTo(0,0);});
+$('course-share').addEventListener('click',()=>{if(!course.stops.length)return;const names=course.stops.map(s=>s.p.name).join(' → ');shareLink(siteBase()+'?course='+course.stops.map(s=>encodeURIComponent(s.p.id)).join(','),'온도가 이은 코스',names,'course');});
+
+/* 공유 링크로 들어온 경우: ?course=…, ?v=… */
+(async function openShared(){
+  try{
+    const c=params.get('course'),vid=params.get('v');
+    if(c){const ids=c.split(',').slice(0,5),all=coursePlaces(),stops=ids.map(id=>all.find(p=>p.id===id)).filter(Boolean).map(p=>({p}));
+      if(stops.length>=2){courseChips();renderCourse(stops);course.shared=true;$('course-kicker').textContent='공유받은 온도 코스';setScreen('course');track('course_shared_open');}}
+    else if(vid){const v=VENUES.find(x=>x.id===vid);if(v){await Promise.race([detailsReady,new Promise(r=>setTimeout(r,2500))]);if(registeredDetail(v)){state.detailFromCover=true;renderResult(v,{fromMagazine:true});setScreen('result');track('place_shared_open',{vid:v.id,store:v.name});}}}
+  }catch(e){}
+})();
 track('view_intro');
 </script>
 
@@ -923,5 +1064,513 @@ track('view_intro');
 <script>
 document.querySelectorAll("[data-brand-target]").forEach(button=>button.addEventListener("click",()=>document.getElementById(button.dataset.brandTarget).click()));
 </script>
+
+<!-- ONDO UX 2026-12-02 BEGIN: remove both tagged blocks for exact rollback -->
+<style id="ondo-decision-2026-12-02">
+.topnote{font-size:13px!important}
+.eyebrow{font-size:13px!important}
+.share-link{font-size:13px!important}
+.course-label small{font-size:13px!important}
+.course-msg{font-size:13px!important}
+.course-cat{font-size:13px!important}
+.course-badge{font-size:13px!important}
+.course-where,.course-why{font-size:13px!important}
+.course-links a,.course-links button{font-size:13px!important}
+.course-leg{font-size:13px!important}
+.course-note{font-size:13px!important}
+.intro-small{font-size:13px!important}
+.cover-top{font-size:13px!important}
+.cover-small{font-size:13px!important}
+.cover-bottom{font-size:13px!important}
+.footer{font-size:13px!important}
+.back{font-size:13px!important}
+.question-label{font-size:13px!important}
+.option .hint{font-size:13px!important}
+.loading-kicker{font-size:13px!important}
+.loading-caption{font-size:13px!important}
+.result-label{font-size:13px!important}
+.selection-note{font-size:13px!important}
+.section-title{font-size:13px!important}
+.visit{font-size:13px!important}
+.checkin{font-size:13px!important}
+.sticky-caption{font-size:13px!important}
+.category-label{font-size:13px!important}
+.category-choice{font-size:13px!important}
+.result-photo figcaption{font-size:13px!important}
+.checkin-strip span{font-size:13px!important}
+.result-note{font-size:13px!important}
+.mood-panel summary{font-size:13px!important}
+.cover-fallback{font-size:13px!important}
+.cover-place{font-size:13px!important}
+.cover-control{font-size:13px!important}
+.intro-aux-link{font-size:13px!important}
+.intro-promise{font-size:13px!important}
+.explore-kicker{font-size:13px!important}
+.explore-desc{font-size:13px!important}
+.explore-total small{font-size:13px!important}
+.explore-select{font-size:13px!important}
+.explore-chip{font-size:13px!important}
+.explore-visit-filter{font-size:13px!important}
+.explore-list-head span{font-size:13px!important}
+.explore-list-meta{font-size:13px!important}
+.explore-map-cover{font-size:13px!important}
+.explore-map-actions .locate{font-size:13px!important}
+.explore-map-message{font-size:13px!important}
+.explore-detail-kicker{font-size:13px!important}
+.explore-detail p{font-size:13px!important}
+.explore-detail a{font-size:13px!important}
+.explore-legend{font-size:13px!important}
+.data-row{font-size:13px!important}
+.map-journal-copy{font-size:13px!important}
+.map-tone button{font-size:13px!important}
+.tier2-review label{font-size:13px!important}
+.tier2-review button{font-size:13px!important}
+.tier2-review p{font-size:13px!important}
+.talk-kicker{font-size:13px!important}
+.talk-sub{font-size:13px!important}
+.visit-card .vc-kicker{font-size:13px!important}
+.visit-card p{font-size:13px!important}
+.visit-card .vc-status{font-size:13px!important}
+.return-banner{font-size:13px!important}
+.intro .eyebrow,.result-label,.explore-kicker{color:var(--soft)!important}
+.result-grade{font-size:13px!important}
+.detail-photo-area>p{font-size:13px!important}
+.detail-side-note span{font-size:13px!important}
+.detail-side-note span{color:var(--soft)!important}
+.detail-side-note small{font-size:13px!important}
+.detail-gallery-controls span{font-size:13px!important}
+.detail-caption{font-size:13px!important}
+.detail-photo-credit,.photo-credit{font-size:13px!important}
+.detail-editorial h2{font-size:13px!important}
+.detail-editorial h2{color:var(--soft)!important}
+.detail-editorial figcaption{font-size:13px!important}
+.detail-photo-credit{font-size:13px!important}
+.dual-gallery-status{font-size:13px!important}
+.dual-heading span{font-size:13px!important}
+.dual-heading span{color:var(--soft)!important}
+.dual-fallback{font-size:13px!important}
+.dual-controls span{font-size:13px!important}
+.dual-caption{font-size:13px!important}
+.dual-credit{font-size:13px!important}
+.intro-magazine-copy small{font-size:13px!important}
+.intro-magazine-copy span{font-size:13px!important}
+.magazine-kicker{font-size:13px!important}
+.magazine-edition{font-size:13px!important}
+.magazine-filters-label{font-size:13px!important}
+.magazine-filter{font-size:13px!important}
+.magazine-image-fallback{font-size:13px!important}
+.magazine-card-top{font-size:13px!important}
+.magazine-card-location{font-size:13px!important}
+.magazine-card-read{font-size:13px!important}
+.magazine-empty button{font-size:13px!important}
+.magazine-bottom-note{font-size:13px!important}
+.intro-magazine-copy strong{font-size:13px!important}
+.magazine-intro{font-size:13px!important}
+.weather-now{font-size:13px!important}
+.cover-top:after{font-size:13px!important}
+.cover-control.pause{font-size:13px!important}
+.step span{color:var(--soft)!important}
+.option .number{font-size:13px!important}
+.magazine-filter,.explore-chip{font-size:13px!important}
+.magazine-card-top small{font-size:13px!important}
+.explore-list-number{font-size:13px!important}
+.brand-nav button{font-size:13px!important}
+.map-top-link .arrow{font-size:13px!important}
+.cover-read{font-size:13px!important}
+.next-card-label{font-size:13px!important}
+.next-card-sub{font-size:13px!important}
+/* ONDO / decision-first refinement. Remove this block AND the paired script to roll back. */
+:root{--paper:#f3efe7;--white:#fffdf8;--ink:#35271f;--soft:#63594f;--accent:#8d4e2f;--line:#cfc3b5}
+html{scroll-padding-bottom:110px}
+body{font-size:16px;line-height:1.8;letter-spacing:-.01em}
+body *{letter-spacing:normal!important}
+button,input,select,textarea{font-family:var(--sans);line-height:1.8}
+p,dd,figcaption,.question-sub,.intro-copy,.magazine-intro,.dual-caption,.field p,.note-sheet p,.detail-editorial p{line-height:1.8!important}
+.intro-copy,.question-sub,.field p,.note-sheet p,.detail-editorial p,.editorial-text p,.magazine-intro,.magazine-card-verdict,.course-why,.explore-detail-copy{font-size:16px!important}
+button,a,summary{touch-action:manipulation}
+button:not(.map-pin),summary,.back,.text-action,.share-link,.course-links a,.map-top-link,.explore-detail a,.intro-aux-link{min-height:44px;min-width:44px}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.frame{width:min(calc(100% - 40px),1200px)}
+.topbar{height:76px;gap:20px}
+.wordmark,.wordmark img{width:114px;height:36px;object-fit:contain}
+.brand-nav{gap:20px}.brand-nav button{font-size:13px;font-weight:600}
+.topnote{display:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0 40px;align-items:start}
+#screen-intro{animation:none;transform:none}
+.ux-hero-copy{min-width:0}.ux-hero-copy .eyebrow{margin:0 0 12px;font-size:13px}
+.headline{font-size:clamp(32px,8.5vw,52px);line-height:1.27;font-weight:750;letter-spacing:-.01em!important}
+.headline .line{animation:none}
+.intro-copy{margin:14px 0 0;max-width:none;color:var(--ink)}
+.ux-hero-copy .intro-small{display:none}
+.intro .cover-shell{grid-row:2;margin:0;min-width:0}
+.cover{position:relative;display:flex;flex-direction:column;min-height:0;padding:0;gap:0;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.cover:before,.cover-top:after{display:none}
+.cover-top{display:none}
+.cover-media{height:47svh;min-height:300px;max-height:520px;aspect-ratio:auto;border-radius:0;background:#e7dfd3}
+.cover-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-body{padding:14px 18px;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.cover-small{margin:0;grid-column:1/-1;font-size:13px!important;color:var(--soft)}
+.cover-big{font-size:25px;line-height:1.4;grid-column:1;margin:0;font-weight:750}
+.cover-place{grid-column:1/-1;font-size:13px!important;margin:2px 0 0;line-height:1.8;color:var(--soft)}
+.cover-read{grid-column:2;grid-row:2;margin:0;font-size:13px!important;color:var(--accent)}
+.cover-bottom{display:none}
+.cover-controls{display:flex;align-items:center;padding:4px 0 0;gap:4px}
+.cover-control{padding:8px 12px!important;font-size:13px!important;border:0}
+.cover-control.pause{margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:4px 12px!important}
+.ux-hero-actions{grid-row:3;display:flex;flex-direction:column;gap:6px;min-width:0}
+.intro .primary{width:100%;min-height:56px;padding:10px 18px;font-size:16px!important;border-radius:4px;background:var(--ink);color:var(--white)}
+.ux-secondary{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:0;padding:8px 12px;background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.ux-start-note{color:var(--soft);font-size:13px;margin:0;text-align:center}
+.ux-intro-more{grid-row:4;min-width:0;margin-top:20px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:14px}
+.ux-intro-more .intro-magazine{margin:0;width:100%;padding:12px 0;border-top:0;border-bottom:1px solid var(--line)}
+.ux-intro-more .intro-aux{width:100%;margin:0;gap:18px}
+.ux-intro-more .intro-promise{margin:0;font-size:13px!important}
+.ux-intro-more .share-link{justify-self:start;margin:0}
+.ux-intro-more .weather-now{justify-self:start;margin:0;font-size:13px!important}
+.ux-intro-more .cover-bottom{display:flex;gap:12px;font-size:13px!important}
+.question-wrap{padding:18px 0 64px;max-width:720px}
+.question-meta{margin:18px 0;gap:12px;flex-wrap:wrap}
+.step{display:none}.question-label{font-size:13px!important;color:var(--soft)}
+.ux-progress{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none;flex:1;min-width:130px}
+.ux-progress li{height:4px;flex:1;background:#d7cec2;border-radius:3px}
+.ux-progress li[data-complete="true"]{background:var(--accent)}
+.ux-progress li[aria-current="step"]{background:var(--ink)}
+.question-title{font-size:30px;line-height:1.4;letter-spacing:-.01em!important}
+.question-sub{margin:12px 0 24px;color:var(--soft)}
+.option{display:grid;grid-template-columns:24px 1fr 30px;gap:3px 12px;align-items:center;padding:14px 16px;min-height:96px;transform:none!important;background:var(--white)}
+.option .number{grid-column:1;grid-row:1/4;align-self:start;margin-top:5px;font-size:13px!important}
+.option .label{grid-column:2;grid-row:1;font-size:19px}
+.option .hint{grid-column:2;grid-row:2;display:block!important;font-size:13px!important;line-height:1.8;color:var(--soft)}
+.option .option-arrow{grid-column:3;grid-row:1/4;border:0;font-size:18px;width:30px;height:30px}
+.ux-choice-note{grid-column:2;grid-row:3;display:block;color:var(--soft);font-size:13px;line-height:1.8}
+#area-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#area-options .option{display:flex;flex-direction:column;align-items:flex-start;min-height:100px;padding:12px;gap:4px}
+#area-options .number,#area-options .option-arrow{display:none}
+#area-options .label{font-size:16px}#area-options .ux-choice-note{font-size:13px}
+.course-wrap{max-width:840px}.course-wrap>.back{margin-bottom:8px}
+.ux-course-progress{margin:16px 0 24px}
+.course-label{font-size:16px!important;margin:20px 0 12px}
+#course-seq,#course-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.course-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:86px;padding:12px 14px;text-align:left;border-radius:4px;color:var(--ink);background:var(--white);font-size:16px;font-weight:650}
+.course-chip span{display:block;font-size:13px;font-weight:400;line-height:1.8;color:var(--soft)}
+.course-chip[aria-pressed="true"] span{color:var(--white)}
+.ux-course-fixed{margin:24px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.ux-course-fixed summary{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:10px;cursor:pointer}
+.ux-course-fixed summary:before{content:'+';font-size:20px}
+.ux-course-fixed[open] summary:before{content:'−'}
+.ux-course-fixed .course-label{margin:12px 0}
+.ux-course-fixed input{font-size:16px}
+.ux-course-back{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:6px 0;font-size:13px;color:var(--soft)}
+.ux-course-help{margin:8px 0 16px;font-size:13px;color:var(--soft);line-height:1.8}
+.ux-course-select{font-size:16px;background:var(--white);border:1px solid var(--line);border-radius:4px;color:var(--ink);min-height:48px;padding:10px 12px;width:100%;min-width:0}
+.ux-region-options{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ux-course-near{align-self:flex-start;border:0;background:none;color:var(--soft);font-size:13px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#course-area{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ux-exhaustion{font-size:14px;line-height:1.8;padding:14px;border-left:2px solid var(--accent);background:var(--white)}
+.course-go{margin-top:12px;min-height:52px}
+.course-msg{font-size:14px!important;padding:12px;border-left:2px solid var(--accent);background:var(--white)}
+.result-wrap{padding:20px 0 170px;max-width:1000px}
+.result-top{padding:0 0 12px;min-height:0}.result-index{display:none}.result-label{font-size:13px!important;color:var(--accent)}
+.result-head,.result-wrap[data-grade="detail"] .result-head{padding:18px 0 12px;display:block}
+.place-name,.result-wrap[data-grade="detail"] .place-name{font-size:32px;line-height:1.4;letter-spacing:-.01em!important}
+.result-grade{font-size:13px!important;margin:8px 0 0;line-height:1.8;padding:3px 9px;color:var(--ink)}
+.result-grade[data-grade="detail"]{background:var(--accent);color:var(--white);border-color:var(--accent)}
+.place-location{font-size:13px!important;line-height:1.8;margin:8px 0 0;color:var(--soft)}
+.ux-quickfacts{margin:0 0 20px;padding:0;background:var(--white);border:1px solid var(--line);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+.ux-fact{padding:12px 14px;min-width:0;margin:0;border-bottom:1px solid var(--line)}
+.ux-fact:nth-child(odd){border-right:1px solid var(--line)}
+.ux-fact:nth-last-child(-n+2){border-bottom:0}
+.ux-fact dt{font-size:13px;line-height:1.8;color:var(--soft);margin:0 0 2px}
+.ux-fact dd{font-size:14px;line-height:1.8;margin:0;font-weight:600;overflow-wrap:anywhere}
+.ux-fact details summary{min-height:44px;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;list-style:none}
+.ux-fact details summary::-webkit-details-marker{display:none}
+.ux-fact details summary:after{content:'+';font-size:16px;color:var(--accent);flex:none}
+.ux-fact details[open] summary:after{content:'−'}
+.ux-fact details p{margin:8px 0 0;font-size:14px;font-weight:400}
+.ux-distance{font-size:13px!important;margin:0 0 10px;color:var(--soft)}
+.result-verdict,.result-wrap[data-grade="detail"] .result-verdict{padding:0 0 20px;border-bottom:1px solid var(--line)}
+.verdict-text,.result-wrap[data-grade="detail"] .verdict-text{font-size:20px;line-height:1.8;letter-spacing:-.01em!important;max-width:36em}
+.ux-result-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 24px}
+.ux-result-links .map-top-link{margin:0;font-size:13px!important;min-height:44px}
+.ux-more{margin:10px 0 0}.ux-more summary{font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}
+.ux-more summary:after{content:'+';font-size:16px}.ux-more[open] summary:after{content:'−'}
+.ux-more p{font-size:16px;line-height:1.8;font-weight:400;margin:8px 0 0}
+.detail-editorial{max-width:36em;margin-inline:auto}.detail-editorial p,.editorial-text{max-width:36em}
+.detail-editorial .not-for{padding:20px}.detail-editorial h2{font-size:18px!important}
+.dual-gallery{margin-top:24px;gap:24px}.dual-photo-panel{min-width:0}
+.dual-caption,.dual-credit,.photo-credit,.detail-editorial figcaption{font-size:13px!important;color:var(--soft)}
+.result-layout{gap:36px;padding-top:26px}.data-row{font-size:16px!important}.data-row dt{font-size:13px!important}
+.note-sheet summary{font-size:16px!important}.visit,.result-note{font-size:13px!important;color:var(--soft)}
+.sticky{padding:10px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper);backdrop-filter:none}
+.sticky-inner{gap:8px;display:flex;align-items:center;max-width:1000px}
+.sticky-caption{display:none!important}
+.sticky .primary{min-height:52px;flex:1;gap:12px;justify-content:center;font-size:16px!important;padding:10px 14px;white-space:nowrap}
+.sticky-reroll{min-height:52px;font-size:13px!important;padding:10px 12px}
+.insta-post{min-height:52px}.insta-post span{display:none}.checkin-strip{font-size:13px!important;margin-bottom:8px}
+.course-map{margin:24px 0 0}
+.course-steps{margin:16px 0 0;border-top:1px solid var(--line)}
+.course-step{grid-template-columns:30px minmax(0,1fr);gap:12px;padding:22px 0}
+.course-step{display:block;position:relative}.course-step .course-num{position:absolute;right:0;top:18px}.course-cat{padding-right:36px}
+.ux-course-route{font-size:23px;font-weight:700;line-height:1.6!important;margin:8px 0 12px;overflow-wrap:anywhere}
+#course-result .question-title{font-size:22px}#course-result .ux-course-progress{margin:8px 0 16px}#course-summary{font-size:14px!important;margin-bottom:18px}
+.course-num{font-family:var(--latin);font-size:20px;line-height:1.8;color:var(--accent);font-weight:700}
+.course-name{font-size:25px;line-height:1.5;letter-spacing:-.01em!important;margin:3px 0 8px}
+.course-cat,.course-badge,.course-where,.course-note,.course-leg{font-size:13px!important;line-height:1.8}
+.course-badge{padding:3px 8px;border-radius:3px}
+.course-why{margin-top:16px}
+.course-links{gap:14px;margin-top:8px}.course-links a,.course-links button{font-size:14px!important;display:inline-flex;align-items:center}
+.course-step .ux-quickfacts{margin:14px 0 0}.course-step .ux-fact{padding:10px}
+.course-step .ux-fact dd{font-size:13px}
+.course-actions{gap:8px}.course-actions .primary{font-size:16px!important}
+.ux-course-heading{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 12px}
+.magazine-title{font-size:36px;line-height:1.4;letter-spacing:-.01em!important}
+.magazine-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.magazine-card,.magazine-card:first-child{display:flex;flex-direction:column;grid-column:auto;background:transparent;border:0;border-radius:0;overflow:visible;min-width:0}
+.magazine-card-media,.magazine-card:first-child .magazine-card-media{width:100%;aspect-ratio:4/3;min-height:0;height:auto;flex:none;border-radius:4px}
+.magazine-card-content,.magazine-card:first-child .magazine-card-content{padding:20px 0 0;width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:left}
+.magazine-card-verdict{order:0;font-size:18px!important;line-height:1.8;margin:0 0 12px;color:var(--ink);font-weight:650}
+.magazine-card-top{order:1;font-size:13px!important;color:var(--accent)}
+.magazine-card-name{order:2;font-size:26px;line-height:1.4;margin:8px 0;letter-spacing:-.01em!important}
+.magazine-card-location{order:3;font-size:13px!important;line-height:1.8;margin:0;color:var(--soft)}
+.magazine-card-read{order:4;margin-top:16px;font-size:13px!important}
+.magazine-filter,.explore-chip{min-height:44px;font-size:13px!important}.magazine-filters{gap:8px}
+.magazine-card-top small,.magazine-kicker,.magazine-bottom-note,.magazine-filters-label{font-size:13px!important}
+.explore-title{font-size:30px;line-height:1.4}.explore-search input{font-size:16px}.explore-search{min-height:52px}
+.explore-grid{gap:24px}.explore-list{scroll-behavior:smooth;scroll-padding:10px}
+.explore-list-button{padding:16px 10px;scroll-margin:10px}.explore-list-name{font-size:16px}
+.explore-list-meta,.explore-list-number,.explore-list-head span,.explore-legend{font-size:13px!important;color:var(--soft);line-height:1.8}
+.explore-list-meta.is-visited{color:var(--accent)}
+.explore-list-button[aria-current="true"]{background:#e5dbcf;box-shadow:inset 3px 0 var(--accent)}
+.map-journal-header{padding:10px;gap:8px}.map-journal-caption{gap:8px;flex-wrap:wrap}.map-tone button{min-height:44px;font-size:13px!important;padding:0 10px}
+.map-pin,.map-pin.visited{min-width:44px;min-height:44px;width:44px;height:44px;border:0;background:transparent!important;border-radius:50%;box-shadow:none;padding:10px}
+.map-pin:before{content:'';position:absolute;inset:13px;border:2px solid #6b6259;background:var(--white);border-radius:50%}
+.map-pin.visited:before{inset:10px;background:var(--accent);border:2px solid var(--white);border-radius:5px}
+.map-pin.visited:after{content:'✓';position:absolute;inset:10px;text-align:center;font:700 14px/24px var(--sans);color:var(--white);transform:none}
+.map-pin[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:0}
+.explore-map-actions button{min-width:44px;min-height:44px}.explore-map-actions .locate{font-size:13px!important}
+.explore-visit-filter{min-height:44px;font-size:13px!important;cursor:pointer}.explore-detail-img{aspect-ratio:4/3;object-fit:cover}
+.explore-detail h2{font-size:24px;line-height:1.4}.explore-detail p{font-size:16px!important}
+.explore-legend i{background:var(--white);border:1px solid #6b6259}.explore-legend .visited-dot{background:var(--accent);border-radius:2px;border-color:var(--accent)}
+.footer{font-size:13px!important;line-height:1.8;gap:12px;flex-wrap:wrap;padding:22px 0}
+.footer-brand img{object-fit:contain}
+@media(max-width:899px){
+ .brand-nav button:first-child{display:none}.brand-nav{gap:18px}
+ .ux-hero-actions{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--paper);padding:10px 20px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:2px}
+ .ux-hero-actions .ux-secondary{min-height:44px;font-size:13px;padding:4px 8px}
+ .ux-start-note{display:none}
+ .intro{padding-bottom:150px}
+ body:has(#screen-intro[hidden]) .ux-hero-actions{display:none}
+ .result-layout{display:block}.dual-gallery{grid-template-columns:minmax(0,1fr)}
+ .magazine-masthead{grid-template-columns:1fr}.magazine-edition{text-align:left}
+ .magazine-title{font-size:32px}.explore-grid{display:flex;flex-direction:column}
+ .explore-map-panel{order:0}.explore-list-panel{order:1}
+ .intro-aux{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:900px){
+ .frame{width:min(calc(100% - 96px),1200px)}.topbar{height:92px}.wordmark,.wordmark img{width:142px;height:43px}
+ .intro{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);column-gap:7%;row-gap:24px;padding-top:48px;align-items:center}
+ .ux-hero-copy{grid-column:1;grid-row:1;align-self:end}.intro .cover-shell{grid-column:2;grid-row:1/4;align-self:start}
+ .ux-hero-actions{grid-column:1;grid-row:2;align-self:start}.ux-intro-more{grid-column:1;grid-row:3;margin:0;align-self:start;gap:10px}
+ .headline{font-size:clamp(36px,3.7vw,52px)}.cover-media{height:min(52vw,560px);min-height:400px;max-height:600px}
+ .intro .primary{max-width:none}.ux-secondary{justify-content:flex-start;padding-left:0}.ux-start-note{text-align:left}
+ .question-wrap{padding-top:28px}.question-title{font-size:38px}
+ #course-seq{grid-template-columns:repeat(3,minmax(0,1fr))}#course-area{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ux-quickfacts{grid-template-columns:repeat(4,minmax(0,1fr))}.ux-fact{border-bottom:0;border-right:1px solid var(--line)}.ux-fact:last-child{border-right:0}
+ .place-name,.result-wrap[data-grade="detail"] .place-name{font-size:42px}.result-head{padding-top:22px}
+ .magazine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}.magazine-card:first-child{grid-column:auto}
+ .course-step .ux-quickfacts{grid-template-columns:repeat(4,minmax(0,1fr))}.course-step .ux-fact{padding:12px}
+ .dual-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .result-layout{display:grid;grid-template-columns:1.1fr 1fr}.explore-grid{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr)}
+ .explore-list{max-height:600px}
+}
+@media(prefers-reduced-motion:reduce){html,.explore-list{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+</style>
+<script id="ondo-decision-flow-2026-12-02">
+/* Presentation-only additions. VENUES, ONDO_DETAILS, tracking and scoring stay in the original source. */
+(() => {
+ 'use strict';
+ if(document.documentElement.dataset.ondoUx==='20261202')return;
+ document.documentElement.dataset.ondoUx='20261202';
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+ const scrollMode=()=>reduced.matches?'auto':'smooth';
+ const intro=$('screen-intro'),copy=$('intro-heading').parentElement;
+ copy.classList.add('ux-hero-copy');
+ // Reuse all original copy and controls; move secondary material below the hero.
+ const actions=el('div','ux-hero-actions'),more=el('div','ux-intro-more');
+ actions.id='ondo-hero-actions';more.id='ondo-intro-more';intro.append(actions,more);
+ const courseNote=$('course-open').nextElementSibling,startNote=$('start').nextElementSibling;
+ const sentence=el('p','intro-copy');sentence.id='ondo-purpose';sentence.textContent=courseNote.textContent;
+ copy.append(sentence);actions.append($('course-open'),$('start'),startNote);startNote.className='ux-start-note';
+ $('start').className='ux-secondary';
+ more.append($('intro-copy'),courseNote,$('magazine-open'),intro.querySelector('.intro-aux'),intro.querySelector('.intro-promise'),$('weather-now'),intro.querySelector('.cover-bottom'),$('share-site'));
+ more.querySelectorAll('br').forEach(n=>n.replaceWith(document.createTextNode(' ')));
+ intro.append(actions,more);
+ if(attribution.from==='busan_station'){sentence.textContent=$('intro-copy').textContent;more.append(courseNote);}
+ // No surprise 6-second rotation. Users can opt in; focus and reduced-motion pause it.
+ coverPlaying=false;updateCoverButton();scheduleCover();
+ const originalSchedule=scheduleCover;
+ scheduleCover=function(){clearInterval(coverTimer);coverTimer=null;if(coverPlaying&&!coverHovered&&!reduced.matches&&state.screen==='intro'&&coverPlaces.length>1)coverTimer=setInterval(()=>setCover(coverPosition+1),10000);};
+ $('cover-card').addEventListener('focusin',()=>{coverPlaying=false;updateCoverButton();scheduleCover();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){coverPlaying=false;updateCoverButton();scheduleCover();}});
+ reduced.addEventListener('change',()=>{if(reduced.matches){coverPlaying=false;updateCoverButton();scheduleCover();}});
+ const originalCover=setCover;
+ setCover=function(...args){const r=originalCover(...args);const v=coverPlaces[coverPosition];if(v)$('cover-photo').alt=v.name+'의 장소 사진';return r;};
+ document.querySelector('.footer-brand img')?.setAttribute('aria-hidden','true');
+
+ function progress(host,current,labels){
+  let list=host.querySelector('.ux-progress');if(!list){list=el('ol','ux-progress');host.append(list);}
+  list.setAttribute('aria-label',labels.length+'단계 중 '+current+'단계: '+labels[current-1]);
+  list.replaceChildren(...labels.map((label,i)=>{const n=el('li');n.setAttribute('aria-label',(i+1)+'. '+label);n.dataset.complete=String(i+1<current);if(i+1===current)n.setAttribute('aria-current','step');return n;}));
+ }
+ [['q1',1],['q2',2],['area',3]].forEach(([id,n])=>progress($('screen-'+id).querySelector('.question-meta'),n,['동행','자리','위치']));
+ const hints={연인:MODE==='field'?'연인·데이트 방문 기록을 우선해요':'가까운 거리와 장소 종류로 골라요',친구:MODE==='field'?'친구와 방문하기 좋은 기록을 우선해요':'가까운 거리와 장소 종류로 골라요','그 외':'동행 구분 없이 장소 종류로 골라요',dining:'식사할 수 있는 곳에서 골라요',bar:'한잔할 수 있는 곳에서 골라요',cafe:'카페·디저트 장소에서 골라요',shop:'구경·쇼핑 장소에서 골라요'};
+ document.querySelectorAll('[data-q1],[data-q2]').forEach(b=>b.append(el('span','ux-choice-note',hints[b.dataset.q1||b.dataset.q2])));
+ document.querySelectorAll('[data-area]').forEach(b=>b.append(el('span','ux-choice-note','이 동네 주변에서 고르기')));
+
+ // Region first: two common areas, one select for the rest, optional settings collapsed.
+ const form=$('course-form'),areaGroup=el('div','ux-course-region');
+ const originalSeqLabel=$('course-seq').previousElementSibling,areaLabelNode=$('course-area').previousElementSibling;
+ const fixedLabel=$('course-fixed').previousElementSibling,advanced=el('details','ux-course-fixed');
+ advanced.id='ondo-course-options';form.append(areaGroup,advanced);
+ const summary=el('summary','','코스 순서·정해 둔 가게 바꾸기');
+ const sequenceSelect=el('select','ux-course-select');sequenceSelect.id='ondo-course-sequence';sequenceSelect.setAttribute('aria-label','코스 순서');
+ COURSE_SEQS.forEach((seq,i)=>{const option=el('option','',seqLabel(seq));option.value=String(i);sequenceSelect.append(option);});
+ advanced.append(summary,originalSeqLabel,sequenceSelect,$('course-seq'),fixedLabel,$('course-fixed'),$('course-places'),$('course-go'));
+ $('course-seq').hidden=true;
+ areaGroup.append(areaLabelNode,$('course-area'));
+ const other=el('select','ux-course-select');other.id='ondo-course-other-area';other.setAttribute('aria-label','다른 지역을 선택하면 코스가 나옵니다');
+ other.append(el('option','','다른 지역에서 만나기'));
+ AREAS.forEach((area,i)=>{if(i<2)return;const o=el('option','',area[0]);o.value=String(i+1);other.append(o);});
+ other.firstChild.value='';
+ const near=el('button','ux-course-near','내 주변에서 찾기');near.type='button';
+ const regionOptions=el('div','ux-region-options');regionOptions.append(other,near);areaGroup.append(regionOptions);
+ const flow=el('div','ux-course-progress');form.insertBefore(flow,form.firstChild);
+ form.append(areaGroup,advanced);
+ form.after($('course-msg'));
+ const help=el('p','ux-course-help');areaGroup.insertBefore(help,$('course-area'));
+ let courseBusy=false;
+ function resetCourseForm(){
+  progress(flow,1,['지역 선택','오늘의 코스']);advanced.open=false;other.value='';
+  help.textContent=seqLabel(COURSE_SEQS[course.seq])+' · 지역을 고르면 코스가 바로 나와요.';
+ }
+ const oldChips=courseChips;
+ courseChips=function(){oldChips();$('course-seq').hidden=true;
+  $('course-area').querySelectorAll('button').forEach((b,i)=>{b.hidden=i!==1&&i!==2;if(!b.hidden){b.setAttribute('aria-pressed','false');b.append(el('span','','이 지역 코스 받기'));}});
+  sequenceSelect.value=String(course.seq);help.textContent=seqLabel(COURSE_SEQS[course.seq])+' · 지역을 고르면 코스가 바로 나와요.';
+ };
+ const originalMakeCourse=makeCourse;
+ makeCourse=async function(){if(courseBusy||state.locked)return;courseBusy=true;form.setAttribute('aria-busy','true');try{await originalMakeCourse();}finally{courseBusy=false;form.removeAttribute('aria-busy');}};
+ $('course-area').addEventListener('click',e=>{if(e.target.closest('.course-chip'))makeCourse();});
+ other.addEventListener('change',()=>{if(!other.value||courseBusy)return;course.area=Number(other.value);courseChips();makeCourse();});
+ near.addEventListener('click',()=>{if(courseBusy)return;course.area=0;courseChips();makeCourse();});
+ sequenceSelect.addEventListener('change',()=>{course.seq=Number(sequenceSelect.value);courseChips();});
+ $('course-edit').addEventListener('click',resetCourseForm);
+ $('course-back').addEventListener('click',()=>{if(!form.hidden)resetCourseForm();});
+ $('course-again').addEventListener('click',()=>{if(!form.hidden)resetCourseForm();});
+ resetCourseForm();
+
+ // One tab's recommendation history. No store records, IDs, tracking names or URLs are changed.
+ const seenKey='ondo_ux_seen_20261202';let seen;
+ try{const saved=JSON.parse(sessionStorage.getItem(seenKey)||'[]');seen=new Set(Array.isArray(saved)?saved.filter(x=>typeof x==='string'):[]);}catch(e){seen=new Set();}
+ const identity=p=>['id:'+String(p.venueId||p.id),'name:'+clean(p.name).replace(/\s+/g,'').toLowerCase()];
+ const wasShown=p=>identity(p).some(k=>seen.has(k));
+ function remember(p){identity(p).forEach(k=>seen.add(k));try{sessionStorage.setItem(seenKey,JSON.stringify([...seen]));}catch(e){}}
+ choose=function(){const fresh=state.pool.filter(v=>!wasShown(v));if(!fresh.length)return null;
+  state.nowMinute=seoulMinutes();const timely=fresh.filter(v=>matchesTime(v,state.nowMinute)),choices=timely.length?timely:fresh;
+  const picked=choices[Math.floor(Math.random()*choices.length)];state.seen.push(picked.id);return picked;
+ };
+ const originalPick=pickAndShow;
+ pickAndShow=async function(){if(!state.pool.some(v=>!wasShown(v))){clearInterval(locateSpin);$('locate-pulse').hidden=true;state.locked=false;
+  if(state.screen==='result')showExhaustion();else{setScreen('q2');$('q2-sub').textContent='이 조건의 새로운 후보를 모두 보셨어요. 다른 장소 종류를 골라 주세요.';}
+  return;
+ }return originalPick();};
+ function showExhaustion(){let n=$('ondo-exhaustion');if(!n){n=el('p','ux-exhaustion');n.id='ondo-exhaustion';n.setAttribute('role','status');document.querySelector('.result-verdict').after(n);}n.textContent='이 조건의 새로운 후보를 모두 보셨어요. 질문을 다시 골라 보세요.';n.hidden=false;}
+ pickNear=function(cat,lat,lng,used,first){
+  const usedNames=new Set(coursePlaces().filter(p=>used.has(p.id)).map(p=>identity(p)[1]));
+  const list=coursePlaces().filter(p=>p.category===cat&&!used.has(p.id)&&!usedNames.has(identity(p)[1])&&!wasShown(p)).map(p=>({p,d:distM(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d);
+  const rnd=a=>a[Math.floor(Math.random()*a.length)],near=first?900:600,far=first?1500:1000;
+  let pool=list.filter(x=>x.p.visited&&x.d<=near);if(pool.length)return rnd(first?pool.slice(0,8):pool.slice(0,4));
+  pool=list.filter(x=>x.p.visited&&x.d<=far);if(pool.length)return rnd(pool.slice(0,3));
+  pool=list.filter(x=>x.d<=near);if(pool.length)return rnd(pool.slice(0,4));
+  return list.find(x=>x.d<=far)||null;
+ };
+ const originalBuild=buildCourse;
+ buildCourse=function(...args){for(let attempt=0;attempt<12;attempt++){const stops=originalBuild(...args);if(stops)return stops;}return null;};
+ const originalCourseMsg=courseMsg;
+ courseMsg=function(t){if(t==='이 근처에서는 코스를 이을 곳을 찾지 못했어요. 다른 지역이나 순서를 골라 주세요.')t='앞서 보여드린 곳을 제외하면 이 근처에서 새 코스를 잇기 어려워요. 지역이나 순서를 바꿔 주세요.';originalCourseMsg(t);};
+ // Keep full original facts available; summaries never invent a time, price or parking claim.
+ function quickFacts(v){
+  const dl=el('dl','ux-quickfacts');dl.setAttribute('aria-label','가격 · 웨이팅 · 주차 · 동행');
+  [['가격대',v.price],['웨이팅',v.wait],['주차',v.parking],['동행',v.companion]].forEach(([label,raw])=>{
+   const value=clean(raw)||'기록 없음',box=el('div','ux-fact'),dt=el('dt','',label),dd=el('dd');
+   if(value.length>24){let excerpt=value;
+    if(label==='웨이팅'){const clause=value.split(/[,·]/).map(clean).find(t=>/웨이팅|대기/.test(t));if(clause)excerpt=clause;}
+    if(label==='주차'&&/^(불가|가능)\s*\(/.test(value))excerpt=value.startsWith('가능')?'가능 · 조건 확인':(/인근/.test(value)?'불가 · 인근 주차장':'불가 · 상세 기록');
+    if(excerpt.length>24)excerpt=excerpt.slice(0,23)+'…';
+    const d=el('details'),summary=el('summary'),brief=el('span','',excerpt);summary.setAttribute('aria-label',label+' 전체 기록 보기');summary.append(brief);d.append(summary,el('p','',value));dd.append(d);}
+   else dd.textContent=value;
+   box.append(dt,dd);dl.append(box);
+  });return dl;
+ }
+ function splitSentences(text,max=2){
+  const s=String(text||'');if(!s.trim())return [s,''];
+  const re=/[.!?。！？](?:[”’"']?)(?=\s|$)/g;let m,count=0,end=0;
+  while((m=re.exec(s))){if(++count===max){end=m.index+m[0].length;break;}}
+  return end&&s.slice(end).trim()?[s.slice(0,end),s.slice(end)]:[s,''];
+ }
+ function foldParagraph(p,max=2){
+  if(!p||p.dataset.uxFolded)return;p.dataset.uxFolded='true';
+  const [lead,rest]=splitSentences(p.textContent,max);if(!rest)return;
+  p.textContent=lead;const more=el('details','ux-more');more.append(el('summary','','이유 더 읽기'),el('p','',rest));p.after(more);
+ }
+ const oldResult=renderResult;
+ renderResult=function(...args){
+  const out=oldResult(...args),v=state.venue,head=document.querySelector('.result-head');
+  document.querySelectorAll('#screen-result .ux-quickfacts,#screen-result .ux-distance,#screen-result .result-verdict>.ux-more').forEach(n=>n.remove());
+  const facts=quickFacts(v);facts.id='ondo-result-facts';head.after(facts);
+  if(Number.isFinite(v.dist)){const distance=el('p','ux-distance','기준 위치에서 '+fmtDist(v.dist)+' · 직선거리');facts.before(distance);}
+  const links=document.querySelector('#screen-result .ux-result-links')||el('div','ux-result-links');links.append($('map-link-top'),$('share-place'));document.querySelector('.result-verdict').after(links);
+  $('verdict').removeAttribute('data-ux-folded');foldParagraph($('verdict'),1);
+  document.querySelectorAll('#result-story .field').forEach(section=>{if(section.querySelector('h2')?.textContent==='왜 이곳인가요')foldParagraph(section.querySelector('p'),2);});
+  // Full editorial text remains intact and readable in the magazine path.
+  if(state.resultOrigin!=='magazine')document.querySelectorAll('#detail-editorial .editorial-text:not(.not-for) p').forEach(p=>foldParagraph(p,2));
+  if(state.resultOrigin!=='magazine'){remember(v);const fresh=state.pool.some(p=>!wasShown(p));$('reroll').disabled=!fresh;$('reroll-sticky').disabled=!fresh;if(!fresh)showExhaustion();else if($('ondo-exhaustion'))$('ondo-exhaustion').hidden=true;}else if($('ondo-exhaustion'))$('ondo-exhaustion').hidden=true;
+  return out;
+ };
+ const oldCourseResult=renderCourse;
+ renderCourse=function(...args){const out=oldCourseResult(...args);
+  let route=$('ondo-course-route');if(!route){route=el('p','ux-course-route');route.id='ondo-course-route';$('course-title').after(route);}route.textContent=course.stops.map(s=>s.p.name).join(' → ');
+  const cards=[...$('course-steps').querySelectorAll('.course-step')];
+  cards.forEach((card,i)=>{const v=courseVenue(course.stops[i].p)||{},body=card.lastElementChild,name=card.querySelector('.course-name');
+   const facts=quickFacts(v);name.after(facts);foldParagraph(card.querySelector('.course-why'),2);
+  });
+  // Put the decision list before the optional map, while keeping the map and all original notes.
+  $('course-steps').after($('course-map'));
+  let resultFlow=$('ondo-course-result-progress');if(!resultFlow){resultFlow=el('div','ux-course-progress');resultFlow.id='ondo-course-result-progress';$('course-result').prepend(resultFlow);}
+  progress(resultFlow,2,['지역 선택','오늘의 코스']);$('course-share').className='ux-secondary';course.stops.forEach(s=>remember(s.p));return out;
+ };
+ const oldMagazine=makeMagazineCard;
+ makeMagazineCard=function(...args){const card=oldMagazine(...args),verdict=card.querySelector('.magazine-card-verdict');
+  const [lead,rest]=splitSentences(verdict.textContent,1);if(rest){verdict.textContent=lead;card.title=clean(lead+rest);}
+  card.querySelector('.magazine-card-content').prepend(verdict);return card;
+ };
+ const oldSelect=selectExplore;
+ selectExplore=function(id){const out=oldSelect(id),list=$('explore-list'),row=[...list.querySelectorAll('[data-place-id]')].find(n=>n.dataset.placeId===id);
+  if(row){const box=list.getBoundingClientRect(),rect=row.getBoundingClientRect();list.scrollTo({top:list.scrollTop+rect.top-box.top-(list.clientHeight-rect.height)/2,behavior:scrollMode()});}
+  return out;
+ };
+ const oldScreen=setScreen;
+ setScreen=function(name){const out=oldScreen(name);
+  document.body.dataset.ondoScreen=name;
+  if(name==='course'&&!form.hidden)resetCourseForm();
+  if(name==='q1'||name==='q2'||name==='area'){const h=$(name+'-heading');h.tabIndex=-1;h.focus({preventScroll:true});}
+  return out;
+ };
+ document.body.dataset.ondoScreen=state.screen;
+})();
+
+</script>
+<!-- ONDO UX 2026-12-02 END -->
 </body>
 </html>
