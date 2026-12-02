@@ -1092,6 +1092,7 @@
     },
     "v29": {
       "grade": "detail",
+      "instagram": "https://www.instagram.com/p/DgXP0HBIHjS/",
       "region": "gwangan",
       "visits": {
         "last": "2026-11",
@@ -1510,7 +1511,98 @@
         ],
         "notRecommended": "저녁 데이트 코스로는 맞지 않아요. 저녁 식사를 하지 않아 점심에만 갈 수 있습니다."
       }
+    },
+    "v45": {
+      "grade": "detail",
+      "instagram": "https://www.instagram.com/p/DgZ1xXTIKNx/",
+      "visits": {
+        "last": "2026-12",
+        "paid": true,
+        "lastLabel": "2026년 12월 1일"
+      },
+      "detail": {
+        "owned": true,
+        "photos": [
+          {
+            "src": "./img/v45/1.webp",
+            "alt": "더빌리지샵 — 입구 앞 트리와 칠판 안내",
+            "caption": "입구 앞 트리와 칠판 안내",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          },
+          {
+            "src": "./img/v45/2.webp",
+            "alt": "더빌리지샵 — 외벽의 2층 안내 글씨",
+            "caption": "외벽의 2층 안내 글씨",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          },
+          {
+            "src": "./img/v45/3.webp",
+            "alt": "더빌리지샵 — 쇼케이스의 블루베리 케이크와 머랭 롤케이크",
+            "caption": "쇼케이스의 블루베리 케이크와 머랭 롤케이크",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1239
+          },
+          {
+            "src": "./img/v45/4.webp",
+            "alt": "더빌리지샵 — 포장해 온 머랭 롤케이크",
+            "caption": "포장해 온 머랭 롤케이크",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          },
+          {
+            "src": "./img/v45/5.webp",
+            "alt": "더빌리지샵 — 트리로 꾸민 실내",
+            "caption": "트리로 꾸민 실내",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1600
+          },
+          {
+            "src": "./img/v45/6.webp",
+            "alt": "더빌리지샵 — 창밖 테라스 자리",
+            "caption": "창밖 테라스 자리",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          },
+          {
+            "src": "./img/v45/7.webp",
+            "alt": "더빌리지샵 — 테라스 쪽 외관",
+            "caption": "테라스 쪽 외관",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          },
+          {
+            "src": "./img/v45/8.webp",
+            "alt": "더빌리지샵 — 포장 상자",
+            "caption": "포장 상자",
+            "month": "2026-12",
+            "width": 960,
+            "height": 1440
+          }
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "title": "머랭 롤케이크를 먹으러 가는 곳",
+            "text": "라즈베리 머랭롤과 롤케이크가 대표 메뉴인 베이커리 카페입니다. 추천 메뉴는 머랭 롤케이크이고, 지금까지 시킨 빵은 모두 맛이 좋았어요. 포장도 되지만 추가 비용 500원이 붙습니다."
+          },
+          {
+            "type": "text",
+            "title": "빈티지 숍과 이어지는 동선",
+            "text": "분위기가 힙하고 인테리어가 트렌디합니다. 아래층에 빈티지 숍이 있어 데이트 코스로 묶기 좋아요. 웨이팅이 다소 있는 편이라, 기다리기 싫으면 점심시간이나 늦은 저녁에 가는 걸 추천합니다."
+          }
+        ],
+        "notRecommended": "차를 가져가거나 기다리기 싫은 날에는 맞지 않아요. 주차 지원이 안 되고, 인기가 많아 웨이팅을 해야 할 수 있습니다."
+      }
     }
   },
-  "rev": "20261129-details26"
+  "rev": "20261202-details27"
 }
