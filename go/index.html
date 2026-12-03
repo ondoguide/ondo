@@ -564,7 +564,7 @@ for(const kind of ['portrait','landscape']){
 
 function setScreen(name) {
   document.querySelectorAll('.screen').forEach(el=>{el.hidden=el.id!=='screen-'+name;el.classList.remove('leaving');});
-  state.screen=name; if(!window.__ondoPop&&name!=='loading'){try{if(!history.state||!history.state.s)history.replaceState({s:name},'');else if(history.state.s!==name)history.pushState({s:name,p:history.state.s},'');}catch(e){}} $('sticky').hidden=name!=='result';$('topnote-copy').textContent=name==='explore'?'부산의 장소를 둘러보세요':(MODE==='field'?'직접 다녀온 곳을 소개합니다':'부산의 장소를 둘러보세요');scheduleCover();window.scrollTo(0,0);
+  state.screen=name; if(!window.__ondoPop&&name!=='loading'){try{if(!history.state||!history.state.s)history.replaceState({s:name},'');else if(history.state.s!==name)history.pushState({s:name,p:history.state.s},'',location.pathname+location.search+'#'+name);}catch(e){}} $('sticky').hidden=name!=='result';$('topnote-copy').textContent=name==='explore'?'부산의 장소를 둘러보세요':(MODE==='field'?'직접 다녀온 곳을 소개합니다':'부산의 장소를 둘러보세요');scheduleCover();window.scrollTo(0,0);
 }
 function move(name,delay=160) {
   return new Promise(resolve=>{const current=$('screen-'+state.screen);current.classList.add('leaving');setTimeout(()=>{setScreen(name);resolve();},reduced.matches?0:delay);});
@@ -1179,19 +1179,21 @@ async function makeCourse(){
     if(far&&!fixed){courseMsg('이 지역에는 걸어서 이을 만한 곳이 아직 부족해요. 다른 지역을 골라 주세요.');return;}
     course.fixedId=fixed?fixed.id:null;course.shared=false;courseRemember(stops);
     track('course_made',{note:seq.join('-')+'|'+(fixed?'fixed':(course.area===0?'gps':AREAS[course.area-1][0]))+'|v'+stops.filter(s=>s.p.visited).length+'/'+stops.length});
-    renderCourse(stops);window.scrollTo(0,0);$('course-title').focus({preventScroll:true});
+    const wasForm=$('course-result').hidden;renderCourse(stops);if(wasForm&&history.state&&history.state.s==='course'&&!history.state.r){try{history.pushState({s:'course',p:history.state.p,r:1},'',location.pathname+location.search+'#course-result');}catch(e){}}window.scrollTo(0,0);$('course-title').focus({preventScroll:true});
   }finally{state.locked=false;busy(false);}
 }
 async function openCourse(){if(state.locked)return;state.locked=true;track('course_open');courseChips();$('course-form').hidden=false;$('course-result').hidden=true;courseMsg('');await move('course');state.locked=false;$('course-heading').focus({preventScroll:true});}
 $('course-open').addEventListener('click',openCourse);
-$('course-back').addEventListener('click',async()=>{if(state.locked)return;if(!$('course-result').hidden&&!course.shared){showCourseForm();return;}course.shared=false;state.locked=true;await move('intro');state.locked=false;});
+$('course-back').addEventListener('click',async()=>{if(state.locked)return;if(!$('course-result').hidden&&!course.shared){courseToForm();return;}course.shared=false;state.locked=true;await move('intro');state.locked=false;});
 $('course-seq').addEventListener('click',e=>{const b=e.target.closest('.co-tile');if(!b)return;if(course.pick.length>=5){courseMsg('한 코스에 5곳까지 넣을 수 있어요. 아래 순서에서 뺄 곳을 눌러 주세요.');return;}course.pick.push(b.dataset.c);courseMsg('');courseChips();});
 $('course-preview').addEventListener('click',e=>{const b=e.target.closest('.co-pv');if(!b)return;course.pick.splice(+b.dataset.i,1);courseMsg('');courseChips();});
 $('course-area').addEventListener('click',e=>{const b=e.target.closest('.course-chip');if(!b)return;if(b.dataset.more){course.more=true;}else course.area=+b.dataset.i;courseMsg('');courseChips();});
 $('course-go').addEventListener('click',makeCourse);
 $('course-fixed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();makeCourse();}});
 $('course-again').addEventListener('click',()=>{if(course.shared){showCourseForm();return;}makeCourse();});
-$('course-edit').addEventListener('click',showCourseForm);
+const courseToForm=()=>{if(history.state&&history.state.s==='course'&&history.state.r){history.back();setTimeout(()=>{if(state.screen==='course'&&!$('course-result').hidden)showCourseForm();},450);}else showCourseForm();};
+window.addEventListener('popstate',e=>{if(state.screen!=='course')return;const r=!!(e.state&&e.state.r)&&course.stops.length>0;if(r){$('course-form').hidden=true;$('course-result').hidden=false;}else if(!course.shared||!$('course-form').hidden){showCourseForm();}});
+$('course-edit').addEventListener('click',courseToForm);
 $('course-again-top').addEventListener('click',()=>{track('course_again_top');$('course-again').click();});$('course-share-top').addEventListener('click',()=>$('course-share').click());
 $('course-walk').addEventListener('click',()=>track('course_walk'));
 $('course-share').addEventListener('click',()=>{if(!course.stops.length)return;const names=course.stops.map(s=>s.p.name).join(' → ');shareLink(siteBase()+'?course='+course.stops.map(s=>encodeURIComponent(s.p.id)).join(','),'온도가 이은 코스',names,'course');});
@@ -1211,7 +1213,7 @@ track('view_intro');
 
 <script>
 (function(){
-  try{history.replaceState({s:'intro'},'');}catch(e){}
+  try{history.replaceState({s:'intro'},'',location.pathname+location.search);}catch(e){}
   window.addEventListener('popstate',function(e){
     var s=(e.state&&e.state.s)||'intro'; if(!document.getElementById('screen-'+s))s='intro';
     window.__ondoPop=true; try{ if(typeof state!=='undefined')state.locked=false; setScreen(s); if(s==='magazine'&&typeof renderMagazine==='function')renderMagazine();}finally{window.__ondoPop=false;}
