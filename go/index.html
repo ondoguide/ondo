@@ -6,6 +6,20 @@
 <link rel="icon" href="/go/favicon.ico?v=ondo-20261105b" sizes="any"><link rel="icon" type="image/svg+xml" href="/go/favicon.svg?v=ondo-20261105b"><link rel="apple-touch-icon" sizes="180x180" href="/go/apple-touch-icon.png?v=ondo-20261105b">
 <meta name="theme-color" content="#f0ece3">
 <meta name="description" content="맛과 분위기 모두 최적의 코스로. 온도가 직접 먹어보고 맛있었던 곳만.">
+<link rel="canonical" href="https://ondoguide.com/go/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온도 ONDO">
+<meta property="og:url" content="https://ondoguide.com/go/">
+<meta property="og:title" content="온도 | 부산 데이트 코스, 직접 가 본 곳만">
+<meta property="og:description" content="맛과 분위기 모두 최적의 코스로. 온도가 직접 먹어보고 맛있었던 곳만 이어 드려요.">
+<meta property="og:image" content="https://ondoguide.com/go/img/og/ondo-share.jpg?v=20261211b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="온도 | 부산 데이트 코스, 직접 가 본 곳만">
+<meta name="twitter:description" content="맛과 분위기 모두 최적의 코스로. 온도가 직접 먹어보고 맛있었던 곳만 이어 드려요.">
+<meta name="twitter:image" content="https://ondoguide.com/go/img/og/ondo-share.jpg?v=20261211b">
 <title>온도 | 맛과 분위기 모두 최적의 코스로</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -355,7 +369,9 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
 <script>
 'use strict';
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxyR6KFarFY0_MlgUckV_FgEaMJfSFdSxTTiq8xTGJnF2A-NprWWYPPpZpKwyo7scLz/exec";
-const LIVE = location.hostname === 'ondoguide.com';
+/* 운영자 기기 제외: 주소 뒤에 ?ondo_internal=1 을 붙여 한 번 열면 이 브라우저의 방문은 집계하지 않습니다. ?ondo_internal=0 으로 해제합니다. */
+const ONDO_INTERNAL=(function(){try{const p=new URLSearchParams(location.search).get('ondo_internal');if(p==='1')localStorage.setItem('ondo_internal','1');if(p==='0')localStorage.removeItem('ondo_internal');return localStorage.getItem('ondo_internal')==='1';}catch(e){return false;}})();
+const LIVE = location.hostname === 'ondoguide.com' && !ONDO_INTERNAL;
 const params = new URLSearchParams(location.search);
 /* 모드: 판넬 QR(?mode=field)로 들어오면 직접 검증한 곳만 추천하는 현장 검증 모드, 그 외는 거리 기반 사용성 모드입니다. */
 const MODE = params.get('mode')==='field' ? 'field' : 'general';
@@ -1040,9 +1056,9 @@ async function shareLink(url,title,text,kind){
   try{await navigator.clipboard.writeText(url);toast('링크를 복사했어요. 붙여넣어 보내세요.');}
   catch(e){window.prompt('아래 링크를 복사해 보내세요.',url);}
 }
-const shareSite=()=>shareLink(siteBase(),'온도 ONDO','맛과 분위기 모두 최적의 코스로. 온도가 직접 먹어보고 맛있었던 곳만.','site');
+const shareSite=()=>shareLink(siteBase()+'?utm_source=ondo_share&utm_medium=share&utm_campaign=site','온도 ONDO','맛과 분위기 모두 최적의 코스로. 온도가 직접 먹어보고 맛있었던 곳만.','site');
 $('share-top').addEventListener('click',()=>{if(state.screen==='course'&&!$('course-result').hidden&&course.stops.length)$('course-share').click();else if(state.screen==='result'&&state.venue)$('share-place').click();else shareSite();});
-$('share-place').addEventListener('click',()=>{const v=state.venue;if(!v)return;const known=VENUES.some(x=>x.id===v.id);shareLink(known?siteBase()+'?v='+encodeURIComponent(v.id):siteBase(),v.name+' · 온도',v.verdict||'온도가 기록한 장소예요.','place');});
+$('share-place').addEventListener('click',()=>{const v=state.venue;if(!v)return;const known=VENUES.some(x=>x.id===v.id);shareLink((known?siteBase()+'?v='+encodeURIComponent(v.id)+'&':siteBase()+'?')+'utm_source=ondo_share&utm_medium=share&utm_campaign=place',v.name+' · 온도',v.verdict||'온도가 기록한 장소예요.','place');});
 
 /* ===== 코스 받기 ===== */
 const COURSE_WORD={dining:'밥',cafe:'카페',bar:'술',shop:'구경'};
@@ -1236,7 +1252,7 @@ window.addEventListener('popstate',e=>{if(state.screen!=='course')return;const r
 $('course-edit').addEventListener('click',courseToForm);
 $('course-again-top').addEventListener('click',()=>{track('course_again_top');$('course-again').click();});$('course-share-top').addEventListener('click',()=>$('course-share').click());
 $('course-walk').addEventListener('click',()=>track('course_walk'));
-$('course-share').addEventListener('click',()=>{if(!course.stops.length)return;const names=course.stops.map(s=>s.p.name).join(' → ');shareLink(siteBase()+'?course='+course.stops.map(s=>encodeURIComponent(s.p.id+(s.c&&s.c!==s.p.category?'~'+s.c:''))).join(','),'온도가 이은 코스',names,'course');});
+$('course-share').addEventListener('click',()=>{if(!course.stops.length)return;const names=course.stops.map(s=>s.p.name).join(' → ');shareLink(siteBase()+'?course='+course.stops.map(s=>encodeURIComponent(s.p.id+(s.c&&s.c!==s.p.category?'~'+s.c:''))).join(',')+'&utm_source=ondo_share&utm_medium=share&utm_campaign=course','온도가 이은 코스',names,'course');});
 
 /* 공유 링크로 들어온 경우: ?course=…, ?v=… */
 (async function openShared(){
@@ -1249,6 +1265,7 @@ $('course-share').addEventListener('click',()=>{if(!course.stops.length)return;c
   }catch(e){}
 })();
 track('view_intro');
+(function(){const p=params.get('ondo_internal');if(p==='1'||p==='0'){setTimeout(()=>toast(p==='1'?'이 기기는 이제 집계에서 제외돼요.':'이 기기를 다시 집계해요.'),400);try{params.delete('ondo_internal');const q=params.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:''));}catch(e){}}else if(ONDO_INTERNAL){setTimeout(()=>toast('운영자 기기: 집계 제외 중'),400);}})();
 </script>
 
 <script>
