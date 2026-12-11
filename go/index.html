@@ -1265,6 +1265,8 @@ $('course-share').addEventListener('click',()=>{if(!course.stops.length)return;c
   }catch(e){}
 })();
 track('view_intro');
+/* ?open=course 로 들어오면 코스 받기 화면을 바로 엽니다(하이라이트·광고 진입용). */
+if(params.get('open')==='course'&&!params.get('course')&&!params.get('v')){setTimeout(()=>{try{openCourse();}catch(e){}},50);}
 (function(){const p=params.get('ondo_internal');if(p==='1'||p==='0'){setTimeout(()=>toast(p==='1'?'이 기기는 이제 집계에서 제외돼요.':'이 기기를 다시 집계해요.'),400);try{params.delete('ondo_internal');const q=params.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:''));}catch(e){}}else if(ONDO_INTERNAL){setTimeout(()=>toast('운영자 기기: 집계 제외 중'),400);}})();
 </script>
 
