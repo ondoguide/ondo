@@ -1538,14 +1538,11 @@ document.querySelectorAll("[data-brand-target]").forEach(button=>button.addEvent
   dv.muted=true;if(reduce){dv.removeAttribute('autoplay');dv.pause();}dv.addEventListener('timeupdate',()=>{const t=dv.currentTime;let i=0;for(let k=0;k<STARTS.length;k++)if(t>=STARTS[k]-.02)i=k;if(i!==cur)mark(i);});
   steps.forEach((b,k)=>b.addEventListener('click',()=>{mark(k);const seek=()=>{try{dv.currentTime=STARTS[k]+.03;}catch(e){}playDv();};if(dv.readyState>0)seek();else{dv.addEventListener('loadedmetadata',seek,{once:true});dv.load();}tr('landing_demo_step',{step:k+1});}));
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){playDv();if(!seen){seen=true;tr('landing_demo_view');}}else dv.pause();}),{threshold:.25}).observe(stage);
-  /* 캐릭터 말풍선: 누르면 열리고, 가만히 두면 3.5초마다 차례로 말을 겁니다 */
-  const ms=[...ld.querySelectorAll('.ld-m')];let auto=null,ai=0,quiet=0,stageOn=false;
+  /* 캐릭터 말풍선: 눌렀을 때만 열립니다 */
+  const ms=[...ld.querySelectorAll('.ld-m')];
   const say=i=>ms.forEach((x,k)=>x.setAttribute('aria-expanded',k===i?'true':'false'));
-  ms.forEach((m,i)=>m.addEventListener('click',e=>{e.stopPropagation();const on=m.getAttribute('aria-expanded')==='true';say(on?-1:i);quiet=Date.now()+9000;ai=(i+1)%ms.length;if(!on)tr('landing_mascot',{who:m.className.replace(/.*ld-m-/,'')});}));
-  document.addEventListener('click',()=>{if(stageOn){say(-1);quiet=Date.now()+3500;}});
-  function autoOn(){if(auto||reduce)return;auto=setInterval(()=>{if(Date.now()<quiet)return;say(ai);ai=(ai+1)%ms.length;},3500);}
-  function autoOff(){if(auto){clearInterval(auto);auto=null;}say(-1);}
-  new IntersectionObserver(es=>es.forEach(e=>{stageOn=e.isIntersecting;if(stageOn){autoOn();if(!reduce&&Date.now()>=quiet){say(ai);ai=(ai+1)%ms.length;}}else autoOff();}),{threshold:.35}).observe(stage);
+  ms.forEach((m,i)=>m.addEventListener('click',e=>{e.stopPropagation();const on=m.getAttribute('aria-expanded')==='true';say(on?-1:i);if(!on)tr('landing_mascot',{who:m.className.replace(/.*ld-m-/,'')});}));
+  document.addEventListener('click',()=>say(-1));
   /* 떠 있는 코스 버튼: 첫 화면에서 큰 버튼이 화면 밖으로 나가면 보임 */
   const fc=document.getElementById('float-cta'),hc=document.getElementById('course-open');
   if(fc&&hc){fc.addEventListener('click',()=>{tr('landing_cta',{pos:'float'});fc.hidden=true;openCourse();});const si=document.getElementById('screen-intro');new MutationObserver(()=>{if(si.hidden)fc.hidden=true;}).observe(si,{attributes:true,attributeFilter:['hidden']});new IntersectionObserver(es=>es.forEach(e=>{fc.hidden=e.isIntersecting||document.getElementById('screen-intro').hidden;}),{threshold:0}).observe(hc);}
