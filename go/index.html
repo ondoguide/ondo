@@ -409,6 +409,54 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
 .hero-cap-l{left:calc(50% - min(50vw - 32px,660px) + 18px)}.hero-cap-r{right:calc(50% - min(50vw - 32px,660px) + 18px)}
 }
 .hero-cap{display:none}
+/* 지도 탐색 화면 */
+.explore-total small.pre{margin:0 6px 0 0}
+.explore-badge{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--white);font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.01em;vertical-align:2px;white-space:nowrap}
+.explore-list{scrollbar-width:thin;scrollbar-color:#D7CEC2 transparent}
+.explore-list::-webkit-scrollbar{width:5px}
+.explore-list::-webkit-scrollbar-track{background:transparent}
+.explore-list::-webkit-scrollbar-thumb{background:#D7CEC2;border-radius:999px}
+.explore-bar{display:flex;align-items:center;gap:4px;min-height:58px;padding:5px 8px 5px 20px;border:1px solid var(--line);border-radius:999px;background:#FFFDF8;box-shadow:0 10px 24px -18px rgba(53,39,31,.5);transition:box-shadow .2s,border-color .2s}
+.explore-bar:focus-within{border-color:#b9a898;box-shadow:0 14px 28px -16px rgba(53,39,31,.6)}
+.explore-bar .explore-search{flex:1;min-width:0;min-height:46px;padding:0;border:0;border-radius:0;background:none;outline:0}
+.explore-bar .explore-search:focus-within{outline:0}
+.explore-bar .explore-search input{font-size:14.5px;min-width:0}
+.explore-bar input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.explore-clear{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:#EFE8DD;color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
+.explore-clear[hidden]{display:none}
+.explore-bar-sep{flex:none;width:1px;height:26px;margin:0 8px;background:var(--line)}
+.explore-bar .explore-select{flex:none;min-width:0;width:auto;height:44px;padding:0 26px 0 6px;border:0;border-radius:999px;background-color:transparent;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.explore-switch{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 4px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.explore-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.explore-switch i{position:relative;width:38px;height:22px;border-radius:999px;background:#D7CEC2;transition:background .2s}
+.explore-switch i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 3px rgba(53,39,31,.35);transition:transform .2s}
+.explore-switch input:checked+i{background:var(--accent)}.explore-switch input:checked+i:after{transform:translateX(16px)}
+.explore-switch input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.explore-keys{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0 14px}
+.explore-keys button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(215,206,194,.45);color:var(--soft-text,#5C5248);font-family:var(--serif);font-size:12px;font-weight:600;cursor:pointer;transition:background .18s,color .18s}
+.explore-keys button:hover{background:var(--ink);color:var(--white)}
+.explore-filter-panel .map-jump{align-items:center;flex-wrap:wrap;gap:8px;margin-top:11px;padding:0;border:0;background:none;overflow:visible}
+.map-jump-label{font-size:11px;color:var(--soft);margin-right:4px}
+.explore-filter-panel .map-jump button{min-height:36px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:600}
+.og-pin .og-dot,.og-cluster circle{transition:fill .15s,stroke .15s,transform .18s;transform-box:fill-box;transform-origin:center}
+.og-pin.is-hover .og-dot{fill:#A45F3C;stroke:#FFFDF8;transform:scale(2)}
+.og-cluster.is-hover circle{fill:#A45F3C;stroke:#FFFDF8;transform:scale(1.25)}.og-cluster.is-hover text{fill:#FFFDF8}
+@media(min-width:1024px){
+.explore-wrap{width:min(100vw - 64px,1480px);margin-inline:calc(50% - min(50vw - 32px,740px))}
+.explore-grid{grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
+.explore-list{max-height:max(520px,calc(100svh - 120px))}
+.explore-map-panel{position:sticky;top:14px}
+.explore-map-wrap{height:clamp(480px,calc(100svh - 190px),820px)}
+}
+@media(max-width:700px){
+.explore-bar{flex-wrap:wrap;border-radius:26px;padding:6px 10px 8px 16px;gap:2px}
+.explore-bar .explore-search{flex:1 1 calc(100% - 40px)}
+.explore-bar-sep{display:none}
+.explore-bar .explore-select{flex:1 1 130px;min-width:130px;height:40px;padding-left:0;border-top:1px solid var(--line);border-radius:0}
+.explore-switch{min-height:40px;border-top:1px solid var(--line);padding-left:10px}
+.explore-keys{margin-left:4px}
+.explore-filter-panel .map-jump{flex-wrap:nowrap;overflow-x:auto}.map-jump-label{flex:none}
+}
 .brand-nav{align-items:center}
 .brand-nav button[data-brand-target="magazine-open"]{padding:8px 18px;border-radius:999px;background:#1F1713;color:#F3EFE7;font-weight:700;line-height:1.4;transition:transform .2s,background .2s}
 .brand-nav button[data-brand-target="magazine-open"]:after{display:none}
@@ -576,7 +624,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
   </div>
 </section>
 
-<section class="screen" id="screen-explore" aria-labelledby="explore-heading" hidden><div class="explore-wrap"><button class="back" id="explore-back" type="button"><span class="arrow" aria-hidden="true">←</span> 돌아가기</button><div class="explore-head"><div><p class="explore-kicker">온도가 모은 부산의 장소</p><h1 class="explore-title" id="explore-heading" tabindex="-1">오늘은 조금 더,<br>천천히 둘러봐도 좋아요.</h1><p class="explore-desc">직접 방문한 기록과 기존 지도 목록을 함께 보여드립니다. 방문 기록이 확인된 곳은 따로 표시해요.</p></div><div class="explore-total"><span id="explore-total"></span><small>개 기록</small></div></div><div class="explore-filter-panel"><div class="explore-search-row"><label class="explore-search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span class="sr-only">메뉴, 가게 이름 또는 주소 검색</span><input id="explore-search" data-clarity-mask="true" type="search" placeholder="메뉴·가게 이름·동네 (예: 돈가스, 라멘)" autocomplete="off"></label><label class="sr-only" for="explore-subcategory">음식 종류</label><select class="explore-select" id="explore-subcategory"><option value="">음식 종류 전체</option></select></div><div class="explore-filter-row" id="explore-categories"><button class="explore-chip" type="button" data-explore-cat="all" aria-pressed="true">전체</button><button class="explore-chip" type="button" data-explore-cat="dining" aria-pressed="false">식사</button><button class="explore-chip" type="button" data-explore-cat="cafe" aria-pressed="false">카페</button><button class="explore-chip" type="button" data-explore-cat="bar" aria-pressed="false">한잔</button><button class="explore-chip" type="button" data-explore-cat="shop" aria-pressed="false">구경</button><label class="explore-visit-filter"><input id="explore-visited" type="checkbox">직접 방문 기록만 보기</label></div><div class="explore-filter-row explore-subchips" id="explore-subchips" aria-label="세부 종류" hidden></div></div><div class="explore-grid"><div class="explore-list-panel"><div class="explore-list-head"><strong>장소 기록</strong><span id="explore-count" aria-live="polite"></span></div><ul class="explore-list" id="explore-list" aria-label="장소 목록"></ul></div><div class="explore-map-panel"><div class="map-journal-header"><div class="map-journal-caption"><span class="map-journal-number">01 /</span><span class="map-journal-copy">온도의 장소 지도</span></div></div><div class="map-jump" id="map-jump" role="group" aria-label="동네로 이동"><button type="button" data-jump="all">전체</button><button type="button" data-jump="gwangan">광안리</button><button type="button" data-jump="seomyeon">서면·전포</button><button type="button" data-jump="haeundae">해운대</button><button type="button" data-jump="nampo">남포</button><button type="button" data-jump="yeongdo">영도</button><button type="button" data-jump="gijang">기장</button></div><div class="explore-map-wrap"><div class="explore-map" id="explore-map" role="region" aria-label="부산 장소 지도"></div><div class="map-scale" id="map-scale" aria-hidden="true"><i></i><span></span></div><span class="map-north" aria-hidden="true">N ↑</span><div class="explore-map-actions" aria-label="지도 조작"><button id="explore-zoom-in" type="button" aria-label="지도 확대">+</button><button id="explore-zoom-out" type="button" aria-label="지도 축소">−</button><button id="explore-locate" class="locate" type="button">내 위치</button></div></div><div class="explore-legend" aria-label="지도 표식 안내"><span><i class="legend-pin visited-dot" aria-hidden="true"></i>직접 방문 기록</span><span><i class="legend-pin" aria-hidden="true"></i>방문 기록 미확인</span></div><p class="explore-map-message" id="explore-map-message">온도가 직접 그린 약도예요. 정확한 위치와 길은 장소를 눌러 네이버 지도에서 확인해 주세요.</p><p class="map-source">지도 자료 © OpenStreetMap 기여자</p><article class="explore-detail no-photo" id="explore-detail" aria-labelledby="explore-detail-name" tabindex="-1" hidden><img class="explore-detail-img" id="explore-detail-img" alt="" hidden><div><p class="explore-detail-kicker" id="explore-detail-kicker"></p><h2 id="explore-detail-name"></h2><p id="explore-detail-copy"></p><p id="explore-detail-location"></p><div class="ex-actions"><button type="button" class="ex-read" id="explore-detail-read" hidden>온도의 기록 보기 <span class="ar" aria-hidden="true">→</span></button><span class="ex-links"><a id="explore-detail-insta" class="ex-insta" target="_blank" rel="noopener noreferrer" hidden>인스타 매거진 ↗</a><a id="explore-detail-link" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></span></div></div></article></div></div></div></section>
+<section class="screen" id="screen-explore" aria-labelledby="explore-heading" hidden><div class="explore-wrap"><button class="back" id="explore-back" type="button"><span class="arrow" aria-hidden="true">←</span> 돌아가기</button><div class="explore-head"><div><p class="explore-kicker">온도가 모은 부산의 장소</p><h1 class="explore-title" id="explore-heading" tabindex="-1">오늘은 조금 더,<br>천천히 둘러봐도 좋아요.</h1><p class="explore-desc">직접 방문한 기록과 기존 지도 목록을 함께 보여드립니다. 방문 기록이 확인된 곳은 따로 표시해요.</p></div><div class="explore-total"><small class="pre">총</small><span id="explore-total"></span><small>곳</small></div></div><div class="explore-filter-panel"><div class="explore-bar"><label class="explore-search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span class="sr-only">메뉴, 가게 이름 또는 주소 검색</span><input id="explore-search" data-clarity-mask="true" type="search" placeholder="메뉴·가게 이름·동네 (예: 돈가스, 라멘)" autocomplete="off"></label><button class="explore-clear" id="explore-clear" type="button" aria-label="검색어 지우기" hidden>×</button><span class="explore-bar-sep" aria-hidden="true"></span><label class="sr-only" for="explore-subcategory">음식 종류</label><select class="explore-select" id="explore-subcategory"><option value="">음식 종류 전체</option></select><span class="explore-bar-sep" aria-hidden="true"></span><label class="explore-switch"><input id="explore-visited" type="checkbox" role="switch"><i aria-hidden="true"></i><span>ONDO 방문만</span></label></div><div class="explore-keys" id="explore-keys" role="group" aria-label="추천 검색어"><button type="button" data-q="전포 카페">#전포카페</button><button type="button" data-q="광안">#광안리</button><button type="button" data-q="이자카야">#이자카야</button><button type="button" data-q="양식">#양식</button></div><div class="explore-filter-row" id="explore-categories"><button class="explore-chip" type="button" data-explore-cat="all" aria-pressed="true">전체</button><button class="explore-chip" type="button" data-explore-cat="dining" aria-pressed="false">식사</button><button class="explore-chip" type="button" data-explore-cat="cafe" aria-pressed="false">카페</button><button class="explore-chip" type="button" data-explore-cat="bar" aria-pressed="false">한잔</button><button class="explore-chip" type="button" data-explore-cat="shop" aria-pressed="false">구경</button></div><div class="explore-filter-row explore-subchips" id="explore-subchips" aria-label="세부 종류" hidden></div><div class="map-jump" id="map-jump" role="group" aria-label="동네로 이동"><span class="map-jump-label">동네로 이동</span><button type="button" data-jump="all">전체</button><button type="button" data-jump="gwangan">광안리</button><button type="button" data-jump="seomyeon">서면·전포</button><button type="button" data-jump="haeundae">해운대</button><button type="button" data-jump="nampo">남포</button><button type="button" data-jump="yeongdo">영도</button><button type="button" data-jump="gijang">기장</button></div></div><div class="explore-grid"><div class="explore-list-panel"><div class="explore-list-head"><strong>장소 기록</strong><span id="explore-count" aria-live="polite"></span></div><ul class="explore-list" id="explore-list" aria-label="장소 목록"></ul></div><div class="explore-map-panel"><div class="map-journal-header"><div class="map-journal-caption"><span class="map-journal-number">01 /</span><span class="map-journal-copy">온도의 장소 지도</span></div></div><div class="explore-map-wrap"><div class="explore-map" id="explore-map" role="region" aria-label="부산 장소 지도"></div><div class="map-scale" id="map-scale" aria-hidden="true"><i></i><span></span></div><span class="map-north" aria-hidden="true">N ↑</span><div class="explore-map-actions" aria-label="지도 조작"><button id="explore-zoom-in" type="button" aria-label="지도 확대">+</button><button id="explore-zoom-out" type="button" aria-label="지도 축소">−</button><button id="explore-locate" class="locate" type="button">내 위치</button></div></div><div class="explore-legend" aria-label="지도 표식 안내"><span><i class="legend-pin visited-dot" aria-hidden="true"></i>ONDO 방문</span><span><i class="legend-pin" aria-hidden="true"></i>그 외 장소</span></div><p class="explore-map-message" id="explore-map-message">온도가 직접 그린 약도예요. 정확한 위치와 길은 장소를 눌러 네이버 지도에서 확인해 주세요.</p><p class="map-source">지도 자료 © OpenStreetMap 기여자</p><article class="explore-detail no-photo" id="explore-detail" aria-labelledby="explore-detail-name" tabindex="-1" hidden><img class="explore-detail-img" id="explore-detail-img" alt="" hidden><div><p class="explore-detail-kicker" id="explore-detail-kicker"></p><h2 id="explore-detail-name"></h2><p id="explore-detail-copy"></p><p id="explore-detail-location"></p><div class="ex-actions"><button type="button" class="ex-read" id="explore-detail-read" hidden>온도의 기록 보기 <span class="ar" aria-hidden="true">→</span></button><span class="ex-links"><a id="explore-detail-insta" class="ex-insta" target="_blank" rel="noopener noreferrer" hidden>인스타 매거진 ↗</a><a id="explore-detail-link" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></span></div></div></article></div></div></div></section>
 </main>
 <footer class="footer"><span class="footer-brand"><img src="./assets/ondo-symbol.png" width="34" height="34" alt=""><span>고민은 짧게, 시간은 따뜻하게.</span></span><span>부산의 오늘을 고릅니다.</span><span class="footer-contact">문의·제보 <a data-contact="dm" href="https://ig.me/m/ondo.guide" target="_blank" rel="noopener noreferrer">인스타그램 DM</a> · <a data-contact="email" href="mailto:startree2020@gmail.com">startree2020@gmail.com</a></span></footer>
 </div>
@@ -974,10 +1022,10 @@ function exploreText(p){
   EXP_TEXT.set(p.id,t);return t;
 }
 function filteredExplore(){
-  const query=exp.query.toLocaleLowerCase('ko-KR').replace(/\s+/g,'');
+  const toks=exp.query.toLocaleLowerCase('ko-KR').replace(/#/g,' ').split(/\s+/).filter(Boolean), query=toks.length;
   return EXPLORE_PLACES.filter(p=>{
     const text=exploreText(p);
-    return (exp.category==='all'||hasCat(p,exp.category))&&(!exp.subcategory||p.subcategory===exp.subcategory)&&(!exp.visitedOnly||p.visited)&&(!query||text.includes(query));
+    return (exp.category==='all'||hasCat(p,exp.category))&&(!exp.subcategory||p.subcategory===exp.subcategory)&&(!exp.visitedOnly||p.visited)&&(!query||toks.every(t=>text.includes(t)));
   });
 }
 function refreshSubcategories(){
@@ -997,13 +1045,13 @@ function refreshSubcategories(){
 function renderExploreList(places){
   const list=$('explore-list');list.replaceChildren();
   const pinCount=places.filter(hasMapPoint).length;
-  $('explore-count').textContent=places.length+'개 기록 · 좌표 '+pinCount+'개';
+  $('explore-count').textContent='총 '+places.length+'곳';
   if(!places.length){const li=document.createElement('li');li.className='explore-empty';li.textContent='조건에 맞는 장소가 없어요.';list.append(li);return;}
   places.forEach((place,index)=>{
     const li=document.createElement('li');const button=document.createElement('button');button.type='button';button.className='explore-list-button';button.dataset.placeId=place.id;button.setAttribute('aria-current',String(exp.selected===place.id));
     const number=document.createElement('span');number.className='explore-list-number';number.textContent=String(index+1).padStart(2,'0');
-    const text=document.createElement('span');text.className='explore-list-text';const name=document.createElement('span');name.className='explore-list-name';name.textContent=place.name;
-    const meta=document.createElement('span');meta.className='explore-list-meta'+(place.visited?' is-visited':'');meta.textContent=(EXP_LABELS[place.category]||'장소')+' · '+(place.visited?'직접 방문 기록':'방문 기록 미확인')+(hasMapPoint(place)?(exp.me?' · '+fmtDist(distM(exp.me.lat,exp.me.lng,place.lat,place.lng)):''):' · 좌표 미확인');
+    const text=document.createElement('span');text.className='explore-list-text';const name=document.createElement('span');name.className='explore-list-name';name.textContent=place.name;if(place.visited){const bd=document.createElement('span');bd.className='explore-badge';bd.textContent='ONDO 방문';name.append(' ',bd);}
+    const meta=document.createElement('span');meta.className='explore-list-meta';meta.textContent=[EXP_LABELS[place.category]||'장소',place.kind&&place.kind!==(EXP_LABELS[place.category]||'')?place.kind:'',hasMapPoint(place)?(exp.me?fmtDist(distM(exp.me.lat,exp.me.lng,place.lat,place.lng)):''):'지도 표시 없음'].filter(Boolean).join(' · ');
     const arrow=document.createElement('span');arrow.className='explore-list-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';text.append(name,meta);button.append(number,text,arrow);button.addEventListener('click',()=>selectExplore(place.id));li.append(button);list.append(li);
   });
 }
@@ -1041,8 +1089,12 @@ $('explore-from-result').addEventListener('click',openExplore);
 $('explore-back').addEventListener('click',closeExplore);
 $('intro-instagram').addEventListener('click',()=>track('instagram_click'));
 let exploreSearchTimer=0;
-$('explore-search').addEventListener('input',e=>{exp.query=e.target.value.trim();refreshExplore();clearTimeout(exploreSearchTimer);const q=exp.query;if(q.length>=2)exploreSearchTimer=setTimeout(()=>track('explore_search',{note:q.slice(0,20)+'|'+filteredExplore().length}),1500);});
+$('explore-search').addEventListener('input',e=>{$('explore-clear').hidden=!e.target.value;exp.query=e.target.value.trim();refreshExplore();clearTimeout(exploreSearchTimer);const q=exp.query;if(q.length>=2)exploreSearchTimer=setTimeout(()=>track('explore_search',{note:q.slice(0,20)+'|'+filteredExplore().length}),1500);});
 $('explore-subcategory').addEventListener('change',e=>{exp.subcategory=e.target.value;refreshExplore();});
+$('explore-clear').addEventListener('click',()=>{const i=$('explore-search');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.focus();});
+$('explore-keys').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=$('explore-search');i.value=b.dataset.q;i.dispatchEvent(new Event('input',{bubbles:true}));track('explore_key',{note:b.textContent});});
+/* 리스트에 올리면 지도 마커 강조 */
+(function(){const list=$('explore-list');let last=null;const clear=()=>{if(last){last.classList.remove('is-hover');last=null;}};const mark=id=>{clear();const map=$('explore-map');let el=map.querySelector('[data-pid="'+id+'"]');if(!el)el=[...map.querySelectorAll('[data-cluster]')].find(c=>c.dataset.cluster.split(',').includes(id));if(el){el.classList.add('is-hover');last=el;}};list.addEventListener('mouseover',e=>{const b=e.target.closest('[data-place-id]');if(b)mark(b.dataset.placeId);});list.addEventListener('focusin',e=>{const b=e.target.closest('[data-place-id]');if(b)mark(b.dataset.placeId);});list.addEventListener('mouseleave',clear);list.addEventListener('focusout',clear);})();
 $('explore-subchips').addEventListener('click',e=>{const btn=e.target.closest('[data-explore-sub]');if(!btn)return;exp.subcategory=btn.dataset.exploreSub;$('explore-subcategory').value=exp.subcategory;document.querySelectorAll('[data-explore-sub]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));refreshExplore();track('explore_subcategory',{note:exp.subcategory||'all'});});
 $('explore-visited').addEventListener('change',e=>{exp.visitedOnly=e.target.checked;refreshExplore();});
 $('explore-categories').addEventListener('click',e=>{const btn=e.target.closest('[data-explore-cat]');if(!btn)return;exp.category=btn.dataset.exploreCat;exp.subcategory='';document.querySelectorAll('[data-explore-cat]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));refreshSubcategories();refreshExplore();});
@@ -1088,7 +1140,7 @@ function emDraw(){
     if(x<v.x-m||x>v.x+v.w+m||y<v.y-m||y>v.y+v.h+m)continue;
     let b=null;if(R)for(const c of buckets){if(Math.abs(c.x/c.n-x)<R&&Math.abs(c.y/c.n-y)<R&&Math.hypot(c.x/c.n-x,c.y/c.n-y)<R){b=c;break;}}if(!b){b={n:0,x:0,y:0,vis:0,list:[]};buckets.push(b);}b.n++;b.x+=x;b.y+=y;if(p.visited)b.vis++;b.list.push({p,x,y});
   }
-  const single=(o,selected)=>{const p=o.p,gg=svgN('g',{class:'og-pin'+(p.visited?' is-visited':'')+(selected?' is-selected':''),'data-pid':p.id,role:'button','aria-label':p.name+', '+(p.visited?'직접 방문 기록':'방문 기록 미확인')});
+  const single=(o,selected)=>{const p=o.p,gg=svgN('g',{class:'og-pin'+(p.visited?' is-visited':'')+(selected?' is-selected':''),'data-pid':p.id,role:'button','aria-label':p.name+(p.visited?', ONDO 방문':'')});
     gg.append(svgN('circle',{class:'og-hit',cx:o.x.toFixed(1),cy:o.y.toFixed(1),r:(15*k).toFixed(2)}));
     if(selected)gg.append(svgN('circle',{class:'og-ring',cx:o.x.toFixed(1),cy:o.y.toFixed(1),r:(13*k).toFixed(2),'stroke-width':(1.4*k).toFixed(2)}));
     gg.append(svgN('circle',{class:'og-dot',cx:o.x.toFixed(1),cy:o.y.toFixed(1),r:((p.visited?6.2:4.2)*(selected?1.25:1)*k).toFixed(2),'stroke-width':((p.visited?1.6:1.4)*k).toFixed(2)}));
