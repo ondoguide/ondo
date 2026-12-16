@@ -409,6 +409,14 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
 .hero-cap-l{left:calc(50% - min(50vw - 32px,660px) + 18px)}.hero-cap-r{right:calc(50% - min(50vw - 32px,660px) + 18px)}
 }
 .hero-cap{display:none}
+.brand-nav{align-items:center}
+.brand-nav button[data-brand-target="magazine-open"]{padding:8px 18px;border-radius:999px;background:#1F1713;color:#F3EFE7;font-weight:700;line-height:1.4;transition:transform .2s,background .2s}
+.brand-nav button[data-brand-target="magazine-open"]:after{display:none}
+@media(hover:hover){.brand-nav button[data-brand-target="magazine-open"]:hover{background:#35271F;transform:translateY(-1px)}}
+.magazine-sort{display:inline-flex;margin-left:auto;padding:3px;border:1px solid #cdbcae;border-radius:999px;background:rgba(255,253,248,.5)}
+.magazine-sort button{min-height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:var(--soft);font-family:var(--serif);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.magazine-sort button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+@media(max-width:700px){.magazine-sort{margin-left:0;width:100%;margin-top:6px}.magazine-sort button{flex:1;min-height:40px}}
 @media(min-width:1024px){.hero-cap{display:block}}
 .hero-mq{align-self:center;width:100vw;max-width:none;margin:14px 0 0;overflow:hidden;opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .hero-mq-track{display:flex;gap:10px;width:max-content;animation:mq-run 45s linear infinite;will-change:transform}
@@ -537,6 +545,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
       <button class="magazine-filter" type="button" data-magazine-area="gwangan" aria-pressed="false">광안·민락</button>
       <button class="magazine-filter" type="button" data-magazine-area="seomyeon" aria-pressed="false">서면·전포</button>
       <button class="magazine-filter" type="button" data-magazine-area="other" aria-pressed="false" hidden>부산 다른 지역</button>
+      <div class="magazine-sort" role="group" aria-label="기록 보는 순서"><button type="button" data-magazine-sort="random" aria-pressed="true">랜덤 추천순</button><button type="button" data-magazine-sort="recent" aria-pressed="false">최신 기록순</button></div>
     </div>
     <div class="magazine-grid" id="magazine-grid" aria-live="polite"><div class="magazine-empty"><p>온도의 기록을 불러오고 있어요.</p></div></div>
     <div class="magazine-bottom-note"><span>직접 방문한 장소를 기록합니다.</span><span>방문 당시의 경험으로, 현재 정보는 달라질 수 있어요.</span></div>
@@ -1155,7 +1164,12 @@ $('tier2-review-send').addEventListener('click',()=>{const t=$('tier2-review-tex
 $('checkin').addEventListener('click',()=>track(state.resultOrigin==='magazine'?'magazine_checkin_link':'checkin_link',{vid:state.venue.id,store:state.venue.name}));
 $('talk').addEventListener('click',()=>track(state.resultOrigin==='magazine'?'magazine_talk_click':'talk_click',{vid:state.venue.id,store:state.venue.name}));
 /* 상세 기록만 읽는 매거진. 추천 퍼널과 클릭 이벤트는 별도로 기록합니다. */
-let magazineArea='all';
+let magazineArea='all', magazineSort='random';
+/* 매거진 순서: 페이지를 열 때마다 한 번 섞고(Fisher-Yates), 그 순서를 이 방문 동안 유지합니다. */
+const magazineRank=new Map();
+function magazineShuffleRank(ids){const fresh=ids.filter(id=>!magazineRank.has(id));for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]];}let n=magazineRank.size;fresh.forEach(id=>magazineRank.set(id,n++));}
+function magazineVisitKey(item){const m=String(item.venue.visited||'').match(/(\d{4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/);if(m)return (+m[1])*10000+(+m[2])*100+(+(m[3]||0));const l=String(item.entry&&item.entry.visits&&item.entry.visits.last||'').match(/(\d{4})\D+(\d{1,2})/);return l?(+l[1])*10000+(+l[2])*100:0;}
+function magazineOrdered(all){magazineShuffleRank(all.map(x=>x.venue.id));const list=all.slice();if(magazineSort==='recent')list.sort((a,b)=>magazineVisitKey(b)-magazineVisitKey(a)||a.i-b.i);else list.sort((a,b)=>magazineRank.get(a.venue.id)-magazineRank.get(b.venue.id));return list;}
 function magazineRegion(venue,entry){
   const explicit=String(entry.region||'').trim().toLowerCase();
   if(/^(gwangan|minrak|광안|광안리|민락|광안·민락|민락광안)$/.test(explicit))return 'gwangan';
@@ -1195,7 +1209,8 @@ function makeMagazineCard(item,index){
 function renderMagazine(){
   if(detailLoadStatus==='loading'){magazineMessage('온도의 기록을 불러오고 있어요.',false);return;}
   if(detailLoadStatus==='error'){ $('magazine-count').textContent='—';magazineMessage('기록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',true);return;}
-  const all=magazineVenues(), items=magazineArea==='all'?all:all.filter(x=>x.area===magazineArea);
+  const all=magazineOrdered(magazineVenues()), items=magazineArea==='all'?all:all.filter(x=>x.area===magazineArea);
+  document.querySelectorAll('[data-magazine-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.magazineSort===magazineSort)));
   $('magazine-count').textContent=String(all.length).padStart(2,'0');
   const other=document.querySelector('[data-magazine-area="other"]');other.hidden=!all.some(x=>x.area==='other');
   document.querySelectorAll('[data-magazine-area]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.magazineArea===magazineArea)));
@@ -1244,7 +1259,7 @@ $('magazine-open').addEventListener('click',openMagazine);
 $('magazine-back').addEventListener('click',closeMagazine);
 $('magazine-article-back').addEventListener('click',returnToMagazine);
 $('magazine-return-end').addEventListener('click',returnToMagazine);
-$('magazine-filters').addEventListener('click',e=>{const b=e.target.closest('[data-magazine-area]');if(!b)return;magazineArea=b.dataset.magazineArea;renderMagazine();track('magazine_filter',{note:magazineArea});});
+$('magazine-filters').addEventListener('click',e=>{const so=e.target.closest('[data-magazine-sort]');if(so){if(magazineSort!==so.dataset.magazineSort){magazineSort=so.dataset.magazineSort;renderMagazine();track('magazine_sort',{note:magazineSort});}return;}const b=e.target.closest('[data-magazine-area]');if(!b)return;magazineArea=b.dataset.magazineArea;renderMagazine();track('magazine_filter',{note:magazineArea});});
 
 
 document.querySelectorAll('.venue-count').forEach(el=>el.textContent=VENUES.length);
