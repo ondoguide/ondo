@@ -413,6 +413,24 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
 .brand-nav button[data-brand-target="magazine-open"]{padding:8px 18px;border-radius:999px;background:#1F1713;color:#F3EFE7;font-weight:700;line-height:1.4;transition:transform .2s,background .2s}
 .brand-nav button[data-brand-target="magazine-open"]:after{display:none}
 @media(hover:hover){.brand-nav button[data-brand-target="magazine-open"]:hover{background:#35271F;transform:translateY(-1px)}}
+.magazine-break{flex-basis:100%;height:0}
+#magazine-grid.magazine-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:640px){#magazine-grid.magazine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){#magazine-grid.magazine-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#magazine-grid .magazine-empty{grid-column:1/-1}
+#magazine-grid .magazine-card,#magazine-grid .magazine-card:first-child{grid-column:auto;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--white);overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+#magazine-grid .magazine-card-media,#magazine-grid .magazine-card:first-child .magazine-card-media{width:100%;aspect-ratio:16/10;min-height:0;border-radius:0}
+#magazine-grid .magazine-card-content,#magazine-grid .magazine-card:first-child .magazine-card-content{padding:18px 20px 18px;justify-content:flex-start;flex:1;width:100%}
+.magazine-card-badge{position:absolute;z-index:1;top:12px;left:12px;padding:4px 11px;border-radius:999px;background:rgba(255,253,248,.94);color:var(--ink);font-size:11.5px;font-weight:700;line-height:1.5;box-shadow:0 4px 10px -6px rgba(53,39,31,.5)}
+#magazine-grid .magazine-card-top{font-size:11px;font-weight:650}
+#magazine-grid .magazine-card-name{margin:8px 0 8px;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.05em}
+#magazine-grid .magazine-card-verdict{font-size:13.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.4em}
+#magazine-grid .magazine-card-location{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+#magazine-grid .magazine-card-read{margin-top:auto;padding-top:13px;border-top:0;gap:6px;width:auto;font-size:12.5px;font-weight:700;color:var(--accent-text,#8F5029);opacity:.75;transition:opacity .2s,gap .2s}
+#magazine-grid .magazine-card-read span:last-child{margin-left:0;font-size:14px;color:inherit}
+@media(hover:hover){#magazine-grid .magazine-card:hover{transform:translateY(-5px);border-color:#b9a898;box-shadow:0 18px 30px -20px rgba(53,39,31,.55)}#magazine-grid .magazine-card:hover .magazine-card-read{opacity:1;gap:11px}}
+#magazine-grid .magazine-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#magazine-grid .magazine-card{transition:none}}
 .magazine-sort{display:inline-flex;margin-left:auto;padding:3px;border:1px solid #cdbcae;border-radius:999px;background:rgba(255,253,248,.5)}
 .magazine-sort button{min-height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:var(--soft);font-family:var(--serif);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
 .magazine-sort button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
@@ -545,6 +563,12 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
       <button class="magazine-filter" type="button" data-magazine-area="gwangan" aria-pressed="false">광안·민락</button>
       <button class="magazine-filter" type="button" data-magazine-area="seomyeon" aria-pressed="false">서면·전포</button>
       <button class="magazine-filter" type="button" data-magazine-area="other" aria-pressed="false" hidden>부산 다른 지역</button>
+      <span class="magazine-break" aria-hidden="true"></span>
+      <span class="magazine-filters-label">업종별로 보기</span>
+      <button class="magazine-filter" type="button" data-magazine-cat="all" aria-pressed="true">전체</button>
+      <button class="magazine-filter" type="button" data-magazine-cat="dining" aria-pressed="false">밥</button>
+      <button class="magazine-filter" type="button" data-magazine-cat="cafe" aria-pressed="false">카페</button>
+      <button class="magazine-filter" type="button" data-magazine-cat="bar" aria-pressed="false">술</button>
       <div class="magazine-sort" role="group" aria-label="기록 보는 순서"><button type="button" data-magazine-sort="random" aria-pressed="true">랜덤 추천순</button><button type="button" data-magazine-sort="recent" aria-pressed="false">최신 기록순</button></div>
     </div>
     <div class="magazine-grid" id="magazine-grid" aria-live="polite"><div class="magazine-empty"><p>온도의 기록을 불러오고 있어요.</p></div></div>
@@ -1164,7 +1188,7 @@ $('tier2-review-send').addEventListener('click',()=>{const t=$('tier2-review-tex
 $('checkin').addEventListener('click',()=>track(state.resultOrigin==='magazine'?'magazine_checkin_link':'checkin_link',{vid:state.venue.id,store:state.venue.name}));
 $('talk').addEventListener('click',()=>track(state.resultOrigin==='magazine'?'magazine_talk_click':'talk_click',{vid:state.venue.id,store:state.venue.name}));
 /* 상세 기록만 읽는 매거진. 추천 퍼널과 클릭 이벤트는 별도로 기록합니다. */
-let magazineArea='all', magazineSort='random';
+let magazineArea='all', magazineSort='random', magazineCat='all';
 /* 매거진 순서: 페이지를 열 때마다 한 번 섞고(Fisher-Yates), 그 순서를 이 방문 동안 유지합니다. */
 const magazineRank=new Map();
 function magazineShuffleRank(ids){const fresh=ids.filter(id=>!magazineRank.has(id));for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]];}let n=magazineRank.size;fresh.forEach(id=>magazineRank.set(id,n++));}
@@ -1193,28 +1217,31 @@ function magazineMessage(message,retry){
   if(retry){const button=document.createElement('button');button.type='button';button.textContent='다시 불러오기 →';button.addEventListener('click',async()=>{detailsReady=loadDetails();renderMagazine();await detailsReady;renderMagazine();});box.append(button);}
   $('magazine-grid').replaceChildren(box);
 }
+const MAG_CAT={dining:'식사',cafe:'카페',bar:'술',shop:'소품'};
 function makeMagazineCard(item,index){
   const {venue:v,entry,area}=item, d=entry.detail;
   const card=document.createElement('button');card.type='button';card.className='magazine-card';card.setAttribute('aria-label',v.name+' 상세 기록 읽기');
   const media=document.createElement('div');media.className='magazine-card-media';const fallback=document.createElement('span');fallback.className='magazine-image-fallback';fallback.textContent='사진을 불러오지 못했어요.';fallback.hidden=true;
-  const image=document.createElement('img');const photo=d.photos.find(p=>Number(p.width)>=Number(p.height))||d.photos[0];image.src=photoUrl(photo);image.alt=photo.alt;image.loading=index?'lazy':'eager';image.decoding='async';image.onerror=()=>{image.hidden=true;fallback.hidden=false;};media.append(image,fallback);
+  const image=document.createElement('img');const photo=d.photos.find(p=>Number(p.width)>=Number(p.height))||d.photos[0];image.src=photoUrl(photo);image.alt=photo.alt;image.loading=index<3?'eager':'lazy';image.decoding='async';image.onerror=()=>{image.hidden=true;fallback.hidden=false;};media.append(image,fallback);
+  if(MAG_CAT[v.category]){const badge=document.createElement('span');badge.className='magazine-card-badge';badge.textContent=MAG_CAT[v.category];media.append(badge);}
   const body=document.createElement('div');body.className='magazine-card-content';
-  const top=document.createElement('div');top.className='magazine-card-top';const label=document.createElement('span');label.textContent=area==='gwangan'?'광안 · 민락':area==='seomyeon'?'서면 · 전포':'부산';const no=document.createElement('small');no.textContent=' / '+String(index+1).padStart(2,'0');top.append(label,no);
+  const top=document.createElement('div');top.className='magazine-card-top';const label=document.createElement('span');label.textContent=area==='gwangan'?'광안 · 민락':area==='seomyeon'?'서면 · 전포':'부산';top.append(label);
   const name=document.createElement('h2');name.className='magazine-card-name';name.textContent=v.name;
   const verdict=document.createElement('p');verdict.className='magazine-card-verdict';verdict.textContent=v.verdict;
-  const location=document.createElement('p');location.className='magazine-card-location';location.textContent=v.location||v.address||'';
-  const read=document.createElement('span');read.className='magazine-card-read';const text=document.createElement('span');text.textContent='이곳의 이야기 읽기';const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';read.append(text,arrow);
-  body.append(top,name,verdict,location,read);card.append(media,body);card.addEventListener('click',()=>openMagazineDetail(v));return card;
+  const meta=document.createElement('p');meta.className='magazine-card-location';const loc=v.location||v.address||'';const price=String(v.price||'').trim();meta.textContent=[loc,price?'1인 '+price:''].filter(Boolean).join(' · ');
+  const read=document.createElement('span');read.className='magazine-card-read';const text=document.createElement('span');text.textContent='읽기';const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';read.append(text,arrow);
+  body.append(top,name,verdict,meta,read);card.append(media,body);card.addEventListener('click',()=>openMagazineDetail(v));return card;
 }
 function renderMagazine(){
   if(detailLoadStatus==='loading'){magazineMessage('온도의 기록을 불러오고 있어요.',false);return;}
   if(detailLoadStatus==='error'){ $('magazine-count').textContent='—';magazineMessage('기록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',true);return;}
-  const all=magazineOrdered(magazineVenues()), items=magazineArea==='all'?all:all.filter(x=>x.area===magazineArea);
+  const all=magazineOrdered(magazineVenues()), items=all.filter(x=>(magazineArea==='all'||x.area===magazineArea)&&(magazineCat==='all'||x.venue.category===magazineCat));
+  document.querySelectorAll('[data-magazine-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.magazineCat===magazineCat)));
   document.querySelectorAll('[data-magazine-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.magazineSort===magazineSort)));
   $('magazine-count').textContent=String(all.length).padStart(2,'0');
   const other=document.querySelector('[data-magazine-area="other"]');other.hidden=!all.some(x=>x.area==='other');
   document.querySelectorAll('[data-magazine-area]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.magazineArea===magazineArea)));
-  if(!items.length){magazineMessage(magazineArea==='all'?'아직 공개된 상세 기록이 없어요.':'이 지역의 기록은 준비하고 있어요.',false);return;}
+  if(!items.length){magazineMessage(magazineArea==='all'&&magazineCat==='all'?'아직 공개된 상세 기록이 없어요.':'이 조건에 맞는 기록은 준비하고 있어요.',false);return;}
   $('magazine-grid').replaceChildren(...items.map(makeMagazineCard));
 }
 async function openMagazine(){
@@ -1259,7 +1286,7 @@ $('magazine-open').addEventListener('click',openMagazine);
 $('magazine-back').addEventListener('click',closeMagazine);
 $('magazine-article-back').addEventListener('click',returnToMagazine);
 $('magazine-return-end').addEventListener('click',returnToMagazine);
-$('magazine-filters').addEventListener('click',e=>{const so=e.target.closest('[data-magazine-sort]');if(so){if(magazineSort!==so.dataset.magazineSort){magazineSort=so.dataset.magazineSort;renderMagazine();track('magazine_sort',{note:magazineSort});}return;}const b=e.target.closest('[data-magazine-area]');if(!b)return;magazineArea=b.dataset.magazineArea;renderMagazine();track('magazine_filter',{note:magazineArea});});
+$('magazine-filters').addEventListener('click',e=>{const so=e.target.closest('[data-magazine-sort]');if(so){if(magazineSort!==so.dataset.magazineSort){magazineSort=so.dataset.magazineSort;renderMagazine();track('magazine_sort',{note:magazineSort});}return;}const ca=e.target.closest('[data-magazine-cat]');if(ca){magazineCat=ca.dataset.magazineCat;renderMagazine();track('magazine_filter',{note:'cat_'+magazineCat});return;}const b=e.target.closest('[data-magazine-area]');if(!b)return;magazineArea=b.dataset.magazineArea;renderMagazine();track('magazine_filter',{note:magazineArea});});
 
 
 document.querySelectorAll('.venue-count').forEach(el=>el.textContent=VENUES.length);
