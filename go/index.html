@@ -1968,7 +1968,7 @@ html.ex-m .explore-sheet .explore-detail.is-sheet .ex-back{top:-2px;right:14px}
   function measure(){
     const hdr=document.querySelector('.topbar'),t=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0;root.style.setProperty('--ex-top',t+'px');
     const vh=window.innerHeight,H=Math.max(300,vh-t),safe=probe.offsetHeight||0,fpb=Math.round(fp.getBoundingClientRect().bottom-scr.getBoundingClientRect().top);
-    P.bar=Math.max(60,fpb);P.peek=84+safe;P.full=Math.max(P.peek+120,Math.min(Math.round(vh*.85),H-P.bar-4));P.half=Math.max(P.peek+60,Math.min(Math.round(vh*.46),P.full-60));
+    P.bar=Math.max(60,fpb);const sb=document.getElementById('explore-savedbar');P.peek=84+safe+(sb&&!sb.hidden&&sb.closest('.explore-sheet')?sb.offsetHeight:0);P.full=Math.max(P.peek+120,Math.min(Math.round(vh*.85),H-P.bar-4));P.half=Math.max(P.peek+60,Math.min(Math.round(vh*.46),P.full-60));
     scr.style.setProperty('--ex-full',P.full+'px');scr.style.setProperty('--ex-bar',P.bar+'px');
   }
   function apply(h){cur=h;scr.style.setProperty('--ex-vis',h.toFixed(1)+'px');scr.classList.toggle('ex-full',h>P.half+40);}
@@ -2008,7 +2008,7 @@ html.ex-m .explore-sheet .explore-detail.is-sheet .ex-back{top:-2px;right:14px}
   $('explore-requery').addEventListener('click',()=>{if(on&&st==='peek')setState('half');});
   function enter(){if(on)return;on=true;moves.length=0;window.scrollTo(0,0);
     fp.prepend(topline);fp.append(chips);put($('explore-back'),topline);put(bar,topline);
-    put(scr.querySelector('.explore-switch'),chips);put($('explore-categories'),chips);put($('explore-subchips'),chips);put($('map-jump'),chips);
+    put(scr.querySelector('.explore-switch'),chips);put($('explore-saved-filter'),chips);put($('explore-categories'),chips);put($('explore-subchips'),chips);put($('map-jump'),chips);
     put(panel,body);if(det.parentNode!==body)body.append(det);
     root.classList.add('ex-m');measure();sheet.classList.toggle('has-detail',!det.hidden);setLabel();setState(det.hidden?'peek':'half',false);}
   function leave(){if(!on)return;on=false;
@@ -2019,7 +2019,202 @@ html.ex-m .explore-sheet .explore-detail.is-sheet .ex-back{top:-2px;right:14px}
   new MutationObserver(check).observe(scr,{attributes:true,attributeFilter:['hidden']});
   (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(check);
   let rt=0;addEventListener('resize',()=>{if(!on)return;clearTimeout(rt);rt=setTimeout(()=>{measure();setState(st,false);},120);});
+  window.exploreSheetRefresh=()=>{if(on){measure();setState(st,false);}};
   check();
+})();
+</script>
+
+<style>
+/* 장소 저장 · 여러 곳 고정 코스 · 지도에서 골라 넣기 (1220d) */
+.ex-save{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.ex-save svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ex-save[aria-pressed="true"]{background:#9a5632;border-color:#9a5632;color:#FFFDF8}
+.ex-save[aria-pressed="true"] svg{fill:currentColor}
+.explore-list li.has-save{position:relative}
+.explore-list li.has-save .explore-list-button{padding-right:66px}
+.explore-list li.has-save .explore-list-arrow{display:none}
+.explore-list li.has-save .ex-save-row{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;padding:0;width:44px;min-width:44px;height:44px}
+.explore-list li.has-save .ex-save-row span{display:none}
+.explore-list li.has-save .ex-save-row[aria-pressed="false"]{color:#8a7b6c}
+.explore-list li.has-save .ex-save-row[aria-pressed="true"]{background:transparent;color:#9a5632}
+.ex-course-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin:16px 0 2px;padding:0 18px;border:0;border-radius:0;background:#1F1713;color:#F3EFE7;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ex-course-cta.is-pick{background:#9a5632;color:#FFFDF8}
+.ex-pick-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:10px 10px 10px 16px;background:#9a5632;color:#FFFDF8;font-size:13.5px;font-weight:700}
+.ex-pick-banner[hidden]{display:none}
+.ex-pick-banner button{flex:none;min-height:36px;padding:0 14px;border:1px solid rgba(255,253,248,.6);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.explore-saved-filter{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.explore-saved-filter[aria-pressed="true"]{background:#9a5632;border-color:#9a5632;color:#FFFDF8}
+.explore-saved-filter[hidden]{display:none}
+.ex-savedbar{position:fixed;z-index:45;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100% - 28px);padding:8px 8px 8px 18px;background:#1F1713;color:#F3EFE7;box-shadow:0 14px 30px -14px rgba(31,23,19,.7);font-size:13px;white-space:nowrap;animation:ex-pop .22s ease both}
+.ex-savedbar[hidden]{display:none}
+.ex-savedbar b{font-family:var(--latin);font-weight:800}
+.ex-savedbar button{min-height:38px;padding:0 14px;border:0;background:#A45F3C;color:#FFFDF8;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.explore-sheet .ex-savedbar{position:static;transform:none;max-width:none;margin:0 14px 8px;justify-content:space-between;box-shadow:none;animation:none;background:#EFE8DD;color:var(--ink);padding:6px 6px 6px 14px}
+.explore-sheet .ex-savedbar button{min-height:34px;background:#3a2a20;color:#FBF7F0}
+.ex-pick-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(31,23,19,.42)}
+.ex-pick-modal[hidden]{display:none}
+.ex-pick-card{width:min(520px,100%);max-height:82dvh;display:flex;flex-direction:column;background:#FBF7F0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -18px rgba(31,23,19,.5)}
+@media(min-width:1024px){.ex-pick-modal{align-items:center}.ex-pick-card{max-height:76vh}}
+.ex-pick-card h2{font-size:19px;margin:0 0 4px}
+.ex-pick-card p{font-size:12.5px;color:var(--soft-text,#6f6155);margin:0 0 12px}
+.ex-pick-list{flex:1;min-height:0;overflow:auto;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ex-pick-list label{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px;font-weight:600}
+.ex-pick-list input{width:20px;height:20px;accent-color:#9a5632;flex:none}
+.ex-pick-list small{display:block;font-size:11.5px;font-weight:500;color:var(--soft-text,#6f6155)}
+.ex-pick-foot{display:flex;gap:8px;margin-top:14px}
+.ex-pick-foot button{min-height:48px;padding:0 16px;border:1px solid var(--line);background:transparent;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.ex-pick-foot .go{flex:1;border:0;background:#1F1713;color:#F3EFE7}
+.ex-pick-foot .go:disabled{opacity:.45;cursor:default}
+.co-fixed-list,.co-saved-chips{display:flex;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.co-fixed-list{flex-wrap:wrap}
+.co-saved-chips{overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.co-saved-chips::-webkit-scrollbar{display:none}
+.co-fx,.co-sv{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.co-fx{background:#3a2a20;border-color:#3a2a20;color:#FBF7F0}
+.co-fx i{font-style:normal;opacity:.8}
+.co-sv[aria-pressed="true"]{background:#9a5632;border-color:#9a5632;color:#FFFDF8}
+.co-sub-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--soft-text,#6f6155);margin:14px 0 0}
+.co-map-pick{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid #3a2a20;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.co-warn{margin:10px 0 0;padding:10px 14px;border-left:3px solid #A45F3C;background:#F3E9DE;color:var(--ink);font-size:13px;line-height:1.55}
+.co-warn[hidden]{display:none}
+.cs-links .ex-save{min-height:36px;min-width:0;padding:0 12px;font-size:12px}
+</style>
+<script>
+(function(){
+  const KEY='ondo_saved_places',MAX=50,FMAX=3;
+  const BM="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4h10v16l-5-3.6L7 20z'/></svg>";
+  const byId=id=>EXPLORE_PLACES.find(p=>p.id===id);
+  const areaOf=p=>{if(!p||!Number.isFinite(p.lat))return {i:-1,name:''};let b=0,bd=Infinity;AREAS.forEach((a,i)=>{const d=distM(p.lat,p.lng,a[1],a[2]);if(d<bd){bd=d;b=i;}});return {i:b,name:AREAS[b][0],d:bd};};
+  const read=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&byId(x.id)):[];}catch(e){return [];}};
+  let saved=read();
+  const isSaved=id=>saved.some(x=>x.id===id);
+  function emit(){document.dispatchEvent(new CustomEvent('ondo-saved'));}
+  function toggleSave(id,src){const p=byId(id);if(!p)return;
+    if(isSaved(id)){saved=saved.filter(x=>x.id!==id);track('place_unsave',{vid:p.venueId,store:p.name,note:src});}
+    else{if(saved.length>=MAX){toast('저장은 '+MAX+'곳까지 할 수 있어요. 안 쓰는 곳을 먼저 빼 주세요.');return;}saved.unshift({id:p.id,name:p.name,category:p.category,area:areaOf(p).name,savedAt:Date.now()});track('place_save',{vid:p.venueId,store:p.name,note:src});toast('저장했어요. 코스 받기에서 바로 넣을 수 있어요.');}
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){toast('이 브라우저에서는 저장할 수 없어요.');}
+    emit();}
+  function saveBtn(id,cls,name){const b=document.createElement('button');b.type='button';b.className='ex-save '+(cls||'');b.dataset.saveId=id;paint(b,name);
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleSave(id,cls==='ex-save-row'?'list':(cls==='ex-save-detail'?'detail':'course'));});
+    b.addEventListener('pointerdown',e=>e.stopPropagation());return b;}
+  function paint(b,name){const on=isSaved(b.dataset.saveId),p=byId(b.dataset.saveId),n=name||(p&&p.name)||'';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',n+(on?' 저장 취소':' 저장하기'));b.innerHTML=BM+'<span>'+(on?'저장됨 ✓':'저장')+'</span>';}
+  /* ---------- 고정한 곳(최대 3곳) ---------- */
+  course.fixed=[];
+  const fixedPlaces=()=>course.fixed.map(byId).filter(Boolean);
+  function addFixed(id,quiet){if(course.fixed.includes(id))return true;if(course.fixed.length>=FMAX){if(!quiet)toast('정해 둔 곳은 '+FMAX+'곳까지 넣을 수 있어요.');return false;}course.fixed.push(id);return true;}
+  function removeFixed(id){course.fixed=course.fixed.filter(x=>x!==id);}
+  /* 동네·종류를 고정한 곳에 맞춰 둡니다. */
+  function tuneForm(p){if(!p)return;const a=areaOf(p);if(a.i>=0){course.area=a.i+1;if(COURSE_AREA_MORE.includes(course.area))course.more=true;}
+    const c=p.category;if(['dining','cafe','bar'].includes(c)||c==='shop'){if(!course.pick.length)course.pick=[COURSE_WORD[c]?c:'dining'];else if(!course.pick.some(x=>hasCat(p,x))&&course.pick.length<5&&COURSE_WORD[c])course.pick.push(c);}}
+  /* 코스 폼: 고정한 곳 / 저장한 곳 / 지도에서 찾아 넣기 */
+  const wrap=$('course-fixed-wrap'),input=$('course-fixed');
+  wrap.querySelector('summary').innerHTML='이미 정한 곳이 있어요 <span id="course-fixed-n"></span>';
+  input.placeholder='가게 이름 입력 후 목록에서 선택';
+  const fxList=document.createElement('ul');fxList.className='co-fixed-list';fxList.id='course-fixed-list';
+  const svLabel=document.createElement('span');svLabel.className='co-sub-label';svLabel.textContent='저장한 곳에서 고르기';
+  const svRow=document.createElement('div');svRow.className='co-saved-chips';svRow.id='course-saved-chips';svRow.setAttribute('role','group');svRow.setAttribute('aria-label','저장한 곳');
+  const mapBtn=document.createElement('button');mapBtn.type='button';mapBtn.className='co-map-pick';mapBtn.id='course-map-pick';mapBtn.innerHTML='지도에서 찾아 넣기 <span aria-hidden="true">→</span>';
+  input.after(fxList);wrap.querySelector('.co-fixed-help').before(svLabel,svRow,mapBtn);
+  wrap.querySelector('.co-fixed-help').textContent='고른 곳은 그대로 두고 나머지만 가까운 곳으로 채워 드려요. 최대 3곳, 2곳 이상이면 걷기 좋은 순서로 이어요.';
+  function renderFixedUI(){
+    const fx=fixedPlaces();course.fixed=fx.map(p=>p.id);$('course-fixed-n').textContent=fx.length?'· '+fx.length+'곳':'';
+    fxList.replaceChildren(...fx.map(p=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='co-fx';b.setAttribute('aria-label',p.name+' 빼기');b.innerHTML='<span></span><i aria-hidden="true">×</i>';b.firstChild.textContent=p.name;b.addEventListener('click',()=>{removeFixed(p.id);courseChips();});li.append(b);return li;}));
+    fxList.hidden=!fx.length;
+    const sv=saved.map(x=>byId(x.id)).filter(p=>p&&Number.isFinite(p.lat));svLabel.hidden=svRow.hidden=!sv.length;
+    svRow.replaceChildren(...sv.map(p=>{const b=document.createElement('button');b.type='button';b.className='co-sv';const on=course.fixed.includes(p.id);b.setAttribute('aria-pressed',String(on));b.textContent=(on?'✓ ':'')+p.name;b.addEventListener('click',()=>{if(course.fixed.includes(p.id))removeFixed(p.id);else{if(!addFixed(p.id))return;if(course.fixed.length===1)tuneForm(p);}track('course_fixed_saved',{store:p.name,note:String(course.fixed.length)});courseChips();});return b;}));
+    if(fx.length&&!wrap.open)wrap.open=true;
+    const go=$('course-go');if(fx.length){go.disabled=false;if(!go.classList.contains('is-busy'))$('course-go-text').textContent=!course.pick.length?'고른 곳으로 코스 보기':(fx.length>1||course.pick.length>1?'코스 보기':'한 곳 추천 보기');const h=document.querySelector('#course-preview .co-pv-hint');if(h)h.textContent=course.pick.length?'정해 둔 곳은 맞는 순서에 넣고, 남는 순서만 채워요':'순서를 안 고르면 정해 둔 곳만으로 이어요';}
+  }
+  const _chips=courseChips;courseChips=function(){_chips();try{renderFixedUI();}catch(e){}};
+  input.addEventListener('change',()=>{const v=input.value.trim();if(!v)return;const p=findFixed(v);if(p){if(addFixed(p.id)){if(course.fixed.length===1)tuneForm(p);input.value='';courseChips();}}});
+  /* ---------- 코스 만들기: 여러 곳 고정 ---------- */
+  const pathLen=a=>a.reduce((t,p,i)=>i?t+distM(a[i-1].lat,a[i-1].lng,p.lat,p.lng):0,0);
+  function bestOrder(a){if(a.length<2)return a.slice();const perms=[];const go=(rest,acc)=>{if(!rest.length){perms.push(acc);return;}rest.forEach((x,i)=>go(rest.filter((_,j)=>j!==i),acc.concat([x])));};go(a,[]);return perms.reduce((b,x)=>pathLen(x)<pathLen(b)?x:b);}
+  function buildMulti(seq,fx){
+    const order=bestOrder(fx),slots=seq.map(c=>({c,p:null,fixed:false}));let last=-1;
+    for(const p of order){let i=-1;for(let k=last+1;k<slots.length;k++)if(!slots[k].p&&hasCat(p,slots[k].c)){i=k;break;}
+      if(i<0){i=last+1;slots.splice(i,0,{c:p.category,p:null,fixed:false});}slots[i].p=p;slots[i].fixed=true;last=i;}
+    const used=new Set(order.map(p=>p.id));
+    for(let i=0;i<slots.length;i++){if(slots[i].p)continue;const prev=slots.slice(0,i).reverse().find(s=>s.p),next=slots.slice(i+1).find(s=>s.p);
+      const a=prev&&next?{lat:(prev.p.lat+next.p.lat)/2,lng:(prev.p.lng+next.p.lng)/2}:(prev||next).p;const x=pickNear(slots[i].c,a.lat,a.lng,used,false);if(!x)return null;slots[i].p=x.p;used.add(x.p.id);}
+    return slots.map(s=>s.fixed?{p:s.p,fixed:true,c:hasCat(s.p,s.c)?s.c:s.p.category}:{p:s.p,c:s.c});
+  }
+  const _make=makeCourse;
+  makeCourse=async function(){
+    const v=input.value.trim();if(v){const p=findFixed(v);if(p===false){wrap.open=true;courseMsg('“'+v+'”은(는) 온도 지도에 없는 곳이에요. 목록에서 골라 주시거나 칸을 비워 주세요.');return;}if(p&&!addFixed(p.id))return;input.value='';renderFixedUI();}
+    const fx=fixedPlaces().filter(p=>Number.isFinite(p.lat));
+    if(!fx.length){if(course.pick.length<1)return;return _make();}
+    if(state.locked)return;courseMsg('');const seq=course.pick.slice();
+    const go=$('course-go'),label=$('course-go-text');go.classList.add('is-busy');label.textContent='코스를 잇는 중';state.locked=true;
+    try{
+      await Promise.all([Promise.race([detailsReady,new Promise(r=>setTimeout(r,1500))]),new Promise(r=>setTimeout(r,reduced.matches||!$('course-result').hidden?0:520))]);
+      const stops=fx.length===1?buildCourse(seq.length?seq:[fx[0].category],{lat:fx[0].lat,lng:fx[0].lng},fx[0]):buildMulti(seq,fx);
+      if(!stops){courseMsg('고른 곳 근처에서 코스를 이을 곳을 찾지 못했어요. 순서를 줄이거나 다른 곳을 골라 주세요.');return;}
+      course.fixedId=fx[0].id;course.shared=false;course.lock=new Set(fx.map(p=>p.id));courseRemember(stops);
+      track('course_made',{note:(seq.join('-')||'none')+'|fixed'+fx.length+'|v'+stops.filter(s=>s.p.visited).length+'/'+stops.length});
+      const wasForm=$('course-result').hidden;$('course-steps').classList.remove('is-quiet');renderCourse(stops);if(wasForm&&history.state&&history.state.s==='course'&&!history.state.r){try{history.pushState({s:'course',p:history.state.p,r:1},'',location.pathname+location.search+'#course-result');}catch(e){}}window.scrollTo(0,0);$('course-title').focus({preventScroll:true});
+    }finally{state.locked=false;go.classList.remove('is-busy');label.textContent=course.pick.length?courseGoWord():'고른 곳으로 코스 보기';}
+  };
+  {const g=$('course-go'),ng=g.cloneNode(true);g.replaceWith(ng);ng.addEventListener('click',()=>makeCourse());}
+  /* 다른 동네 안내 + 결과 카드 저장 버튼 */
+  const warn=document.createElement('p');warn.className='co-warn';warn.id='course-warn';warn.hidden=true;warn.textContent='동네가 다른 곳이 포함되어 있어요. 이동 시간을 넉넉히 잡아 보세요.';$('course-summary').after(warn);
+  const _render=renderCourse;
+  renderCourse=function(stops){_render(stops);
+    const fx=stops.filter(s=>s.fixed).map(s=>s.p),names=new Set(fx.map(p=>areaOf(p).name));warn.hidden=!(fx.length>=2&&names.size>1);
+    const cards=[...$('course-steps').querySelectorAll('li.cs')];cards.forEach((li,i)=>{const s=stops[i];if(!s)return;const links=li.querySelector('.cs-links');if(links)links.prepend(saveBtn(s.p.id,'ex-save-course',s.p.name));});};
+  /* ---------- 지도 탐색: 목록·상세 저장, 코스 CTA, 저장 필터, 하단 바 ---------- */
+  exp.savedOnly=false;exp.pickMode=false;
+  const _filt=filteredExplore;filteredExplore=function(){const a=_filt();if(!exp.savedOnly)return a;const ids=new Set(saved.map(x=>x.id));return a.filter(p=>ids.has(p.id));};
+  const _list=renderExploreList;renderExploreList=function(places){_list(places);document.querySelectorAll('#explore-list .explore-list-button').forEach(b=>{const li=b.parentNode;if(!li||li.querySelector('.ex-save'))return;li.classList.add('has-save');li.append(saveBtn(b.dataset.placeId,'ex-save-row'));});
+    if(exp.savedOnly&&!places.length){const e=document.querySelector('#explore-list .explore-empty');if(e)e.textContent='아직 저장한 곳이 없어요. 목록이나 상세의 ‘저장’을 눌러 보세요.';}};
+  const det=$('explore-detail'),acts=det.querySelector('.ex-actions');
+  const dSave=document.createElement('button');dSave.type='button';dSave.className='ex-save ex-save-detail';dSave.hidden=true;acts.prepend(dSave);
+  dSave.addEventListener('click',e=>{e.preventDefault();if(exp.selected)toggleSave(exp.selected,'detail');});
+  const cta=document.createElement('button');cta.type='button';cta.className='ex-course-cta';cta.id='explore-course-cta';acts.before(cta);
+  function paintDetail(){const id=exp.selected,p=id&&byId(id);if(!p)return;dSave.dataset.saveId=id;paint(dSave,p.name);dSave.hidden=false;
+    const ok=Number.isFinite(p.lat);cta.hidden=!ok;cta.classList.toggle('is-pick',exp.pickMode);cta.innerHTML=exp.pickMode?'이 가게 코스에 넣기 <span aria-hidden="true">✓</span>':'이 곳 포함해 코스 짜기 <span aria-hidden="true">→</span>';}
+  const _sel=selectExplore;selectExplore=function(id){_sel(id);paintDetail();};
+  async function toCourse(src){state.locked=true;exp.pickMode=false;syncPick();courseChips();$('course-form').hidden=false;$('course-result').hidden=true;courseMsg('');await move('course');state.locked=false;wrap.open=!!course.fixed.length;window.scrollTo(0,0);$('course-heading').focus({preventScroll:true});track('course_open',{note:src});}
+  cta.addEventListener('click',async()=>{const p=byId(exp.selected);if(!p||state.locked)return;
+    if(exp.pickMode){if(!addFixed(p.id))return;if(course.fixed.length===1)tuneForm(p);track('course_pick_add',{vid:p.venueId,store:p.name,note:String(course.fixed.length)});toast(p.name+'을(를) 코스에 넣었어요.');await toCourse('pick');return;}
+    if(!course.fixed.includes(p.id)){if(course.fixed.length>=FMAX)course.fixed.shift();course.fixed.push(p.id);}tuneForm(p);track('explore_course_cta',{vid:p.venueId,store:p.name});await toCourse('explore_cta');});
+  /* 저장한 곳 필터 칩 */
+  const sw=document.querySelector('#screen-explore .explore-switch'),fchip=document.createElement('button');fchip.type='button';fchip.className='explore-saved-filter';fchip.id='explore-saved-filter';fchip.setAttribute('aria-pressed','false');sw.after(fchip);
+  fchip.addEventListener('click',()=>{exp.savedOnly=!exp.savedOnly;fchip.setAttribute('aria-pressed',String(exp.savedOnly));if(exp.area)exp.area=null;refreshExplore();if(exp.savedOnly&&em.svg&&em.places.length)emFit(em.places,true,1.6);track('explore_saved_filter',{note:exp.savedOnly?'on':'off'});});
+  /* 하단 플로팅 바 + 고르기 창 */
+  const bar=document.createElement('div');bar.className='ex-savedbar';bar.id='explore-savedbar';bar.hidden=true;bar.innerHTML='<span>저장한 곳 <b id="explore-savedbar-n">0</b>곳</span><button type="button" id="explore-savedbar-go">저장한 곳으로 코스 짜기 →</button>';document.body.append(bar);
+  const modal=document.createElement('div');modal.className='ex-pick-modal';modal.hidden=true;modal.innerHTML='<div class="ex-pick-card" role="dialog" aria-modal="true" aria-labelledby="ex-pick-title"><h2 id="ex-pick-title">코스에 넣을 곳을 골라 주세요</h2><p>1~3곳까지 고를 수 있어요. 2곳 이상이면 걷기 좋은 순서로 이어 드려요.</p><ul class="ex-pick-list" id="ex-pick-list"></ul><div class="ex-pick-foot"><button type="button" id="ex-pick-cancel">닫기</button><button type="button" class="go" id="ex-pick-go" disabled>코스 짜기 →</button></div></div>';document.body.append(modal);
+  const mList=$('ex-pick-list'),mGo=$('ex-pick-go');
+  const mSel=()=>[...mList.querySelectorAll('input:checked')].map(i=>i.value);
+  function mSync(){const n=mSel().length;mGo.disabled=!n;mGo.textContent=n?n+'곳으로 코스 짜기 →':'코스 짜기 →';mList.querySelectorAll('input').forEach(i=>{i.disabled=!i.checked&&n>=FMAX;});}
+  function openModal(){const ps=saved.map(x=>byId(x.id)).filter(p=>p&&Number.isFinite(p.lat));mList.replaceChildren(...ps.map(p=>{const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=p.id;c.checked=course.fixed.includes(p.id);const t=document.createElement('span');t.textContent=p.name;const sm=document.createElement('small');sm.textContent=[EXP_LABELS[p.category]||'',areaOf(p).name].filter(Boolean).join(' · ');t.append(sm);l.append(c,t);li.append(l);return li;}));
+    mList.querySelectorAll('input').forEach((c,i)=>{if(i>=FMAX)c.checked=false;});mSync();modal.hidden=false;mGo.focus();track('explore_savedbar_open',{note:String(ps.length)});}
+  const closeModal=()=>{modal.hidden=true;};
+  mList.addEventListener('change',mSync);$('ex-pick-cancel').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
+  mGo.addEventListener('click',async()=>{const ids=mSel().slice(0,FMAX);if(!ids.length||state.locked)return;course.fixed=ids;tuneForm(byId(ids[0]));course.pick=course.pick.filter(()=>true);closeModal();track('course_from_saved',{note:String(ids.length)});
+    if(ids.length>=2){/* 순서를 따로 고르지 않았다면 고른 곳들로만 잇습니다. */const cats=ids.map(i=>byId(i).category);if(course.pick.length&&cats.every(c=>course.pick.includes(c))){}else course.pick=[];}
+    await toCourse('savedbar');});
+  $('explore-savedbar-go').addEventListener('click',openModal);
+  /* 지도에서 찾아 넣기(코스 선택 모드) */
+  const banner=document.createElement('div');banner.className='ex-pick-banner';banner.id='explore-pick-banner';banner.hidden=true;banner.innerHTML='<span>코스에 넣을 가게를 골라 주세요</span><button type="button" id="explore-pick-back">돌아가기</button>';
+  const fp=document.querySelector('#screen-explore .explore-filter-panel');fp.prepend(banner);
+  function syncPick(){banner.hidden=!exp.pickMode;paintBar();if(!det.hidden)paintDetail();if(window.exploreSheetRefresh)setTimeout(window.exploreSheetRefresh,30);}
+  mapBtn.addEventListener('click',async()=>{if(state.locked)return;exp.pickMode=true;syncPick();track('course_pick_mode');await openExplore();syncPick();});
+  $('explore-pick-back').addEventListener('click',()=>{if(!state.locked)toCourse('pick_back');});
+  const _close=closeExplore;closeExplore=async function(){if(exp.pickMode){if(!state.locked)await toCourse('pick_back');return;}return _close();};
+  { const back=$('explore-back'),nb=back.cloneNode(true);back.replaceWith(nb);nb.addEventListener('click',()=>closeExplore()); }
+  const scr=$('screen-explore'),root=document.documentElement;
+  function paintBar(){const n=saved.length;$('explore-savedbar-n').textContent=String(n);const show=n>0&&!scr.hidden&&!exp.pickMode;
+    const inSheet=root.classList.contains('ex-m'),sheet=$('explore-sheet');
+    if(inSheet&&sheet){if(bar.parentNode!==sheet)sheet.insertBefore(bar,$('explore-sheet-body'));}else if(bar.parentNode!==document.body)document.body.append(bar);
+    const was=bar.hidden;bar.hidden=!show;if(was!==bar.hidden&&inSheet&&window.exploreSheetRefresh)window.exploreSheetRefresh();
+    fchip.textContent='저장한 곳 ('+n+')';fchip.hidden=!n&&!exp.savedOnly;}
+  new MutationObserver(()=>{if(scr.hidden&&!modal.hidden)closeModal();if(scr.hidden&&exp.pickMode&&state.screen!=='explore'){/* 다른 길로 나가면 선택 모드를 끝냅니다 */}paintBar();if(window.exploreSheetRefresh)window.exploreSheetRefresh();}).observe(scr,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(paintBar).observe(root,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('ondo-saved',()=>{document.querySelectorAll('.ex-save[data-save-id]').forEach(b=>paint(b));paintBar();if(exp.savedOnly)refreshExplore();if(state.screen==='course'&&!$('course-form').hidden)renderFixedUI();});
+  addEventListener('storage',e=>{if(e.key===KEY){saved=read();emit();}});
+  paintBar();
 })();
 </script>
 
