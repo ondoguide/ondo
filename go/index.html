@@ -87,6 +87,49 @@ main{min-height:calc(100svh - 159px)}.screen[hidden]{display:none!important}.scr
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.show-on-scroll{opacity:1;transform:none}}
 .dual-heading{display:none!important}.dual-credit{display:none!important}.detail-gallery{margin-top:18px}
 .weather-now{display:inline-flex;align-items:center;gap:.4em;margin:.2em 0 .9em;padding:.32em .8em;border:1px solid currentColor;border-radius:999px;font-size:.82rem;opacity:.78;letter-spacing:.01em}
+
+/* ---------- 에디토리얼 부산 지도 (매거진) ---------- */
+.omap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 30px}
+.omap-figure{margin:0;padding:18px 22px 16px 0;border-right:1px solid var(--line);position:relative}
+.omap-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;font:italic 13px/1 var(--latin);letter-spacing:.14em;color:var(--soft);margin-bottom:10px}
+.omap-reset{min-height:32px;padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:11px;letter-spacing:0;font-style:normal;transition:border-color .18s,color .18s}
+.omap-reset:hover{border-color:var(--ink);color:var(--ink)}.omap-reset[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.omap-svg{display:block;width:100%;height:auto;aspect-ratio:560/320;overflow:hidden}
+.omap-sea{fill:#e7e3db}.omap-land{fill:#f8f2e7;stroke:#b8a794;stroke-width:.85;vector-effect:non-scaling-stroke}
+.omap-border{fill:none;stroke:#cdbfae;stroke-width:.75;stroke-dasharray:1 3;vector-effect:non-scaling-stroke}
+.omap-bay{fill:none;stroke:var(--accent);stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.omap-bridge{fill:none;stroke:var(--accent);stroke-opacity:.7;stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.omap-sub text{font-size:10.5px;fill:#9c8b79;text-anchor:middle;letter-spacing:.04em}
+.omap-north path{fill:none;stroke:var(--soft);stroke-width:.9}.omap-north text{font:italic 13px var(--latin);fill:var(--soft);text-anchor:middle}
+.omap-region{cursor:pointer;outline:none}
+.omap-area{fill:var(--accent);fill-opacity:0;stroke:var(--accent);stroke-opacity:0;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill-opacity .25s,stroke-opacity .25s}
+.omap-region.is-hover .omap-area{fill-opacity:.1;stroke-opacity:.55}
+.omap-region[aria-pressed="true"] .omap-area{fill-opacity:.15;stroke-opacity:.9;stroke-width:1.3}
+.omap-region:focus-visible .omap-area{stroke-opacity:1;stroke-width:2}
+.omap-label text.n{font-size:13px;fill:var(--ink);text-anchor:middle;letter-spacing:.02em}
+.omap-label rect{fill:var(--white);stroke:var(--line);stroke-width:.75;vector-effect:non-scaling-stroke;transition:stroke .2s}
+.omap-label text.c{font:italic 15px var(--latin);fill:var(--accent);text-anchor:middle}
+.omap-region[aria-pressed="true"] .omap-label rect,.omap-region.is-hover .omap-label rect{stroke:var(--accent)}
+.omap-region.is-empty{opacity:.45}
+.omap-hit{fill:transparent;stroke:none}.omap-leader{stroke:var(--accent);stroke-opacity:.5;stroke-width:.8;vector-effect:non-scaling-stroke}
+.omap-lab-in{transform-origin:0 0}
+.omap-brief{padding:22px 0 20px 26px;display:flex;flex-direction:column;min-height:100%}
+.omap-brief-kicker{margin:0 0 8px;font:italic 13px/1 var(--latin);letter-spacing:.16em;color:var(--soft)}
+.omap-brief-name{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.omap-brief-count{margin:10px 0 0;display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--soft)}
+.omap-brief-count strong{color:var(--accent);font:italic 30px/1 var(--latin)}
+.omap-brief-blurb{margin:12px 0 0;font-size:13px;line-height:1.75;color:var(--soft);min-height:3.5em}
+.omap-brief.is-preview .omap-brief-name{color:var(--accent)}
+.omap-brief .magazine-filters{padding:16px 0 0;margin-top:auto;border-top:1px solid var(--line)}
+.omap-brief .magazine-filters-label{width:100%;margin:0 0 2px}
+.omap-brief .magazine-break{display:block;width:100%;height:6px}
+.omap-brief .magazine-filter[data-magazine-area]{min-height:30px;padding:4px 2px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--soft);margin-right:8px}
+.omap-brief .magazine-filter[data-magazine-area][aria-pressed="true"]{background:transparent;color:var(--ink);border-bottom-color:var(--accent)}
+.omap-brief .magazine-sort{margin-left:0;width:100%;margin-top:8px}
+@media(min-width:1100px){#screen-magazine .magazine-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#screen-magazine .magazine-card:first-child{grid-column:auto}}
+@media(max-width:900px){.omap{grid-template-columns:1fr;border-bottom:0;margin-bottom:22px}.omap-figure{border-right:0;padding:14px 0 10px}.omap-brief{padding:16px 0 0;border-top:1px solid var(--line)}.omap-brief-blurb{min-height:0}.omap-brief-count strong{font-size:26px}}
+@media(max-width:700px){.omap-lab-in{transform:scale(1.45)}.omap-sub text{font-size:15px}.omap-north{transform:translate(578px,330px) scale(1.3)}.omap-cap{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.omap-area,.omap-label rect{transition:none}}
 </style>
 <style>
 .locate-pulse{width:46px;height:46px;margin:0 auto 24px;position:relative}.locate-pulse[hidden]{display:none}
@@ -754,19 +797,41 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
       </div>
       <div class="magazine-edition"><strong id="magazine-count">00</strong><span>개의 장소 기록</span></div>
     </div>
-    <div class="magazine-filters" role="group" aria-label="지역별 기록 보기" id="magazine-filters">
-      <span class="magazine-filters-label">지역별로 보기</span>
-      <button class="magazine-filter" type="button" data-magazine-area="all" aria-pressed="true">전체</button>
-      <button class="magazine-filter" type="button" data-magazine-area="gwangan" aria-pressed="false">광안·민락</button>
-      <button class="magazine-filter" type="button" data-magazine-area="seomyeon" aria-pressed="false">서면·전포</button>
-      <button class="magazine-filter" type="button" data-magazine-area="other" aria-pressed="false" hidden>부산 다른 지역</button>
-      <span class="magazine-break" aria-hidden="true"></span>
-      <span class="magazine-filters-label">업종별로 보기</span>
-      <button class="magazine-filter" type="button" data-magazine-cat="all" aria-pressed="true">전체</button>
-      <button class="magazine-filter" type="button" data-magazine-cat="dining" aria-pressed="false">밥</button>
-      <button class="magazine-filter" type="button" data-magazine-cat="cafe" aria-pressed="false">카페</button>
-      <button class="magazine-filter" type="button" data-magazine-cat="bar" aria-pressed="false">술</button>
-      <div class="magazine-sort" role="group" aria-label="기록 보는 순서"><button type="button" data-magazine-sort="random" aria-pressed="true">랜덤 추천순</button><button type="button" data-magazine-sort="recent" aria-pressed="false">최신 기록순</button></div>
+    <div class="omap" id="omap">
+      <figure class="omap-figure">
+        <figcaption class="omap-cap"><span>THE ONDO MAP / BUSAN</span><button class="omap-reset" id="omap-reset" type="button">전체 보기</button></figcaption>
+        <svg class="omap-svg" id="omap-svg" viewBox="40 64 560 320" aria-labelledby="omap-svg-title"><title id="omap-svg-title">온도 부산 지도: 권역을 눌러 기록을 골라 보세요</title>
+<rect class="omap-sea" x="0" y="0" width="600" height="420"/>
+<path class="omap-land" d="M0,0 H600 V78 L572,96 L548,104 L528,122 L516,142 L500,160 L482,176 L462,184 L440,186 L418,184 L404,190 L396,204 L386,196 L374,182 L360,180 L348,190 L338,204 L328,214 L318,228 L312,250 L318,272 L306,290 L292,282 L282,262 L272,268 L274,292 L262,300 L248,282 L240,262 L226,254 L208,258 L194,270 L180,284 L162,298 L140,300 L118,292 L96,282 L72,284 L48,276 L24,282 L0,276 Z"/>
+<path class="omap-land" d="M186,312 C196,300 222,300 236,312 C248,324 246,346 232,356 C216,366 192,362 182,348 C174,336 176,322 186,312 Z"/>
+<path class="omap-border" d="M150,0 L166,112 L188,262 M262,0 L254,104 M254,104 L272,150 L296,224 M392,0 L398,128 L404,190 M480,0 L486,120 L482,176"/>
+<path class="omap-bay" d="M404,190 L396,204 L386,196 L374,182 L360,180 L348,190 L338,204 L328,214 L318,228"/>
+<path class="omap-bridge" d="M316,238 Q356,240 398,204"/>
+<g class="omap-sub" aria-hidden="true"><text x="128" y="318">남포</text><text x="268" y="344">영도</text><text x="446" y="206">해운대</text><text x="540" y="170">송정</text><text x="456" y="252">광안대교</text></g>
+<g id="omap-regions"></g>
+<g class="omap-north" aria-hidden="true" transform="translate(578,330)"><path d="M0,14 L0,-10 M-4,-4 L0,-12 L4,-4"/><text x="0" y="30">N</text></g>
+</svg>
+      </figure>
+      <aside class="omap-brief" id="omap-brief" aria-live="polite">
+        <p class="omap-brief-kicker" id="omap-en">ALL BUSAN</p>
+        <h2 class="omap-brief-name" id="omap-name">부산 전체</h2>
+        <p class="omap-brief-count"><strong id="omap-num">00</strong><span>곳의 기록</span></p>
+        <p class="omap-brief-blurb" id="omap-blurb">온도가 직접 다녀온 부산의 모든 기록이에요.</p>
+        <div class="magazine-filters" role="group" aria-label="기록 필터" id="magazine-filters">
+          <span class="magazine-filters-label omap-tabs-label">지역 바로가기</span>
+          <button class="magazine-filter" type="button" data-magazine-area="all" aria-pressed="true">전체</button>
+          <button class="magazine-filter" type="button" data-magazine-area="gwangan" aria-pressed="false">광안·민락</button>
+          <button class="magazine-filter" type="button" data-magazine-area="seomyeon" aria-pressed="false">서면·전포</button>
+          <button class="magazine-filter" type="button" data-magazine-area="other" aria-pressed="false" hidden>부산 다른 지역</button>
+          <span class="magazine-break" aria-hidden="true"></span>
+          <span class="magazine-filters-label">업종별로 보기</span>
+          <button class="magazine-filter" type="button" data-magazine-cat="all" aria-pressed="true">전체</button>
+          <button class="magazine-filter" type="button" data-magazine-cat="dining" aria-pressed="false">밥</button>
+          <button class="magazine-filter" type="button" data-magazine-cat="cafe" aria-pressed="false">카페</button>
+          <button class="magazine-filter" type="button" data-magazine-cat="bar" aria-pressed="false">술</button>
+          <div class="magazine-sort" role="group" aria-label="기록 보는 순서"><button type="button" data-magazine-sort="random" aria-pressed="true">랜덤 추천순</button><button type="button" data-magazine-sort="recent" aria-pressed="false">최신 기록순</button></div>
+        </div>
+      </aside>
     </div>
     <div class="magazine-grid" id="magazine-grid" aria-live="polite"><div class="magazine-empty"><p>온도의 기록을 불러오고 있어요.</p></div></div>
     <div class="magazine-bottom-note"><span>직접 방문한 장소를 기록합니다.</span><span>방문 당시의 경험으로, 현재 정보는 달라질 수 있어요.</span></div>
@@ -2240,5 +2305,62 @@ html.ex-m .explore-sheet .explore-detail.is-sheet h2{padding-right:0}
 })();
 </script>
 
+<script>
+/* ---------- 에디토리얼 부산 지도: 권역을 늘리려면 REGION_META에 항목을 더하고, 지역 판별(magazineRegion)에 규칙을 더하세요. ----------
+   shapes: viewBox 0 0 600 420 기준의 SVG path(여러 개 가능), label: 라벨 중심 좌표 */
+const REGION_META={
+  all:{name:'부산 전체',en:'ALL BUSAN',blurb:'온도가 직접 다녀온 부산의 모든 기록이에요.'},
+  gwangan:{name:'광안·민락',en:'GWANGAN · MILLAK',blurb:'광안대교를 곁에 두고 바다를 따라 천천히 걷기 좋은 동네.',label:{x:340,y:254},leader:[340,232,328,204],
+    shapes:['M282,146 L352,136 L388,160 L392,190 L386,196 L374,182 L360,180 L348,190 L338,204 L328,214 L318,228 L298,224 L284,196 Z']},
+  seomyeon:{name:'서면·전포',en:'SEOMYEON · JEONPO',blurb:'골목마다 작은 가게가 숨어 있는, 부산 도심의 한가운데.',label:{x:200,y:152},
+    shapes:['M170,112 L248,104 L270,150 L262,200 L214,218 L172,196 L160,150 Z']},
+  other:{name:'부산 다른 지역',en:'ELSEWHERE IN BUSAN',blurb:'남포·영도·해운대·송정, 일부러 찾아가 볼 만한 곳들.',label:{x:452,y:106},leader:[452,128,446,150],
+    shapes:['M86,238 L170,228 L192,262 L180,284 L162,298 L140,300 L118,292 L92,282 Z','M186,312 C196,300 222,300 236,312 C248,324 246,346 232,356 C216,366 192,362 182,348 C174,336 176,322 186,312 Z','M402,128 L474,118 L486,176 L462,184 L440,186 L418,184 L404,190 Z','M498,92 L566,86 L548,104 L528,122 L516,142 L500,160 L488,140 Z']}
+};
+(function(){
+  const svg=document.getElementById('omap-svg');if(!svg)return;
+  const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n;};
+  const host=document.getElementById('omap-regions'),brief=document.getElementById('omap-brief'),reset=document.getElementById('omap-reset');
+  const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups={};let counts={all:0},hoverKey=null;
+  Object.entries(REGION_META).forEach(([key,m])=>{if(!m.shapes)return;
+    const g=el('g',{class:'omap-region','data-region':key,role:'button',tabindex:'0','aria-pressed':'false','aria-label':m.name});
+    m.shapes.forEach(d=>g.append(el('path',{class:'omap-area',d})));
+    if(m.leader){const[a,b,c2,d]=m.leader;g.append(el('path',{class:'omap-leader',d:`M${a},${b} L${c2},${d}`}));}
+    const lb=el('g',{class:'omap-label',transform:`translate(${m.label.x},${m.label.y})`}),inner=el('g',{class:'omap-lab-in'});
+    const w=Math.max(64,m.name.length*13+44);
+    inner.append(el('circle',{class:'omap-hit',r:Math.max(30,w/2+6)}));
+    inner.append(el('rect',{x:-w/2,y:-15,width:w,height:30,rx:15}));
+    const t=el('text',{class:'n',x:-11,y:4.5});t.textContent=m.name;inner.append(t);
+    const c=el('text',{class:'c',x:w/2-17,y:5});c.textContent='0';inner.append(c);
+    lb.append(inner);g.append(lb);host.append(g);groups[key]={g,c,t,w};
+  });
+  function computeCounts(){counts={all:0};Object.keys(REGION_META).forEach(k=>counts[k]=0);
+    try{magazineVenues().forEach(x=>{if(magazineCat!=='all'&&x.venue.category!==magazineCat)return;counts.all++;counts[x.area]=(counts[x.area]||0)+1;});}catch(e){}}
+  function paintBrief(key,preview){const m=REGION_META[key]||REGION_META.all;
+    document.getElementById('omap-en').textContent=m.en;document.getElementById('omap-name').textContent=m.name;
+    document.getElementById('omap-num').textContent=String(counts[key]||0).padStart(2,'0');document.getElementById('omap-blurb').textContent=m.blurb;
+    brief.classList.toggle('is-preview',!!preview);}
+  function paint(){computeCounts();
+    Object.entries(groups).forEach(([k,o])=>{o.c.textContent=String(counts[k]||0);o.g.setAttribute('aria-pressed',String(magazineArea===k));o.g.classList.toggle('is-empty',!counts[k]);o.g.setAttribute('aria-label',REGION_META[k].name+', 기록 '+(counts[k]||0)+'곳');});
+    reset.setAttribute('aria-pressed',String(magazineArea==='all'));reset.hidden=false;
+    paintBrief(hoverKey||magazineArea,!!hoverKey&&hoverKey!==magazineArea);}
+  const grid=document.getElementById('magazine-grid');
+  const _rm=renderMagazine;let last=null;
+  renderMagazine=function(){const key=magazineArea+'|'+magazineCat;_rm();paint();
+    if(last!==null&&last!==key&&!reduce()&&grid.animate){grid.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});}
+    last=key;};
+  function select(key,src){const next=(magazineArea===key&&key!=='all')?'all':key;magazineArea=next;hoverKey=null;renderMagazine();
+    try{track('magazine_filter',{note:'map_'+next});}catch(e){}
+    if(src==='tap'&&window.innerWidth<900){const r=brief.getBoundingClientRect(),vh=window.innerHeight;if(r.top>vh*.55){window.scrollBy({top:Math.min(r.top-vh*.35,260),behavior:reduce()?'auto':'smooth'});}}}
+  const canHover=()=>window.matchMedia('(hover: hover)').matches;
+  host.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!canHover())return;const g=e.target.closest('.omap-region');if(!g)return;hoverKey=g.dataset.region;Object.values(groups).forEach(o=>o.g.classList.toggle('is-hover',o.g===g));paintBrief(hoverKey,hoverKey!==magazineArea);});
+  host.addEventListener('pointerleave',()=>{hoverKey=null;Object.values(groups).forEach(o=>o.g.classList.remove('is-hover'));paintBrief(magazineArea,false);});
+  host.addEventListener('click',e=>{const g=e.target.closest('.omap-region');if(!g)return;select(g.dataset.region,canHover()?'click':'tap');});
+  host.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.omap-region');if(!g)return;e.preventDefault();select(g.dataset.region,'key');});
+  reset.addEventListener('click',()=>{magazineArea='all';hoverKey=null;renderMagazine();try{track('magazine_filter',{note:'map_all'});}catch(e){}});
+  paint();
+})();
+</script>
 </body>
 </html>
