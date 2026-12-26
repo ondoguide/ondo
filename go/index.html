@@ -747,7 +747,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
     <div class="ld-acc" id="ld-acc">
     <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a1" id="ld-q1"><span>정말 가게한테 돈 받고 추천하는 곳은 없나요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a1" role="region" aria-labelledby="ld-q1"><div><p>없어요. 온도는 광고·협찬을 받지 않아요. 기록이 있는 곳은 모두 직접 결제하고 다녀왔어요.</p><p class="ld-more"><span>더 알아보기</span><button type="button" data-go="magazine">매거진에서 기록 보기</button></p></div></div></div>
     <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a2" id="ld-q2"><span>코스 추천이랑 매거진 이용은 무료인가요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a2" role="region" aria-labelledby="ld-q2"><div><p>네, 모두 무료예요. 가입 없이 바로 쓸 수 있어요.</p><p class="ld-more"><span>더 알아보기</span><button type="button" data-go="course">코스 추천받기</button></p></div></div></div>
-    <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a3" id="ld-q3"><span>부산 어느 동네까지 추천해 주나요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a3" role="region" aria-labelledby="ld-q3"><div><p>광안리, 서면·전포, 해운대, 남포·광복을 중심으로 추천해요. 경성대·부경대, 부산역·초량, 영도, 동래, 부산대, 기장도 고를 수 있어요. 동네마다 기록 수는 달라요.</p><p class="ld-more"><span>더 알아보기</span><button type="button" data-go="explore">전체 지도 보기</button></p></div></div></div>
+    <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a3" id="ld-q3"><span>부산 어느 동네까지 추천해 주나요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a3" role="region" aria-labelledby="ld-q3"><div><p>광안리, 서면·전포, 해운대, 남포·광복을 중심으로 추천해요. 경성대·부경대, 부산역·초량, 영도, 동래, 부산대도 고를 수 있어요. 동네마다 기록 수는 달라요.</p><p class="ld-more"><span>더 알아보기</span><button type="button" data-go="explore">전체 지도 보기</button></p></div></div></div>
     <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a4" id="ld-q4"><span>'직접 방문 기록'과 일반 지도 장소는 뭐가 다른가요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a4" role="region" aria-labelledby="ld-q4"><div><p>직접 방문 기록은 온도가 결제하고 다녀와 사진과 글을 남긴 곳이에요. 지도 장소는 가 볼 만한 곳을 직접 추려 둔 목록이고, 아직 다녀오지 않은 곳도 있어요.</p><p class="ld-more"><span>더 알아보기</span><button type="button" data-go="magazine">직접 방문 기록 보기</button><button type="button" data-go="explore">지도 장소 보기</button></p></div></div></div>
     <div class="ld-q"><button type="button" aria-expanded="false" aria-controls="ld-a5" id="ld-q5"><span>제가 아는 좋은 가게를 온도에 제보할 수도 있나요?</span><i aria-hidden="true"></i></button><div class="ld-a" id="ld-a5" role="region" aria-labelledby="ld-q5"><div><p>네, 환영해요. 인스타그램 DM이나 이메일로 알려 주세요. 직접 다녀온 뒤에 실을지 정하고, 돈은 받지 않아요.</p><p class="ld-more"><span>더 알아보기</span><a data-contact="dm" href="https://ig.me/m/ondo.guide" target="_blank" rel="noopener noreferrer">인스타그램 DM</a><a data-contact="email" href="mailto:startree2020@gmail.com?subject=%5B%EC%98%A8%EB%8F%84%5D%20%EC%A0%9C%EB%B3%B4">이메일</a></p></div></div></div>
    </div>
@@ -944,11 +944,28 @@ if (LIVE) {
     clarity('set','screen','intro');if(attribution.from)clarity('set','source',String(attribution.from));}catch(e){}
 }
 function clarityScreen(name){try{if(window.clarity)window.clarity('set','screen',name);}catch(e){}}
+/* Clarity 필터용 태그와 이벤트. 검색어 원문은 보내지 않고, 알아본 동네 이름과 결과 수만 보냅니다. */
+const CL={n:{},seen:new Set(),EV:{course_open:'코스 열기',course_made:'코스 결과 봄',course_single:'한 곳 결과 봄',course_swap:'가게 바꾸기',course_again_keep:'고정하고 다시 보기',course_detail:'코스에서 상세 봄',course_map_click:'네이버 지도 이동',course_walk:'길찾기 이동',map_click:'네이버 지도 이동',explore_map_click:'네이버 지도 이동',magazine_map_click:'네이버 지도 이동',course_save:'코스 저장',share:'공유',explore_open:'지도 열기',explore_near_detail:'가까운 상세로 이동',explore_hood_go:'다른 동네로 이동',course_thin_go:'다른 동네 코스로 변경',explore_course_cta:'이 곳 포함 코스',magazine_open:'매거진 열기',magazine_detail_open:'상세 봄'}};
+function clarityTrack(evt,data){try{
+  if(!window.clarity)return;
+  const tag=(k,v)=>{v=String(v||'').slice(0,60);const id=k+'|'+v;if(!v||CL.seen.has(id)||CL.seen.size>=100)return;CL.seen.add(id);window.clarity('set',k,v);};
+  const count=(k,steps)=>{const n=CL.n[k]=(CL.n[k]||0)+1;if(steps.includes(n))tag(k,n+'회 이상');};
+  if(CL.EV[evt])window.clarity('event',CL.EV[evt]);
+  const note=String(data.note||'');
+  if(evt==='course_made'||evt==='course_single'){const [seq,area,v]=note.split('|');tag('코스 구성',seq.split('-').map(c=>({dining:'밥',cafe:'카페',bar:'술',shop:'구경'}[c]||c)).join('→'));tag('코스 동네',area==='gps'?'내 주변':/^fixed/.test(area)?'정한 가게 기준':area);const m=/^v(\d+)\/(\d+)$/.exec(v||'');if(m)tag('직접 방문 비율',m[1]===m[2]?'전부':m[1]==='0'?'없음':'일부');count('코스 받은 횟수',[1,3,6]);}
+  else if(evt==='course_swap'){count('바꾸기 횟수',[1,3,6,10]);tag('바꾼 가게',note.split('>')[0]);}
+  else if(evt==='area_pick')tag('코스 동네',note);
+  else if(evt==='explore_search'){const i=note.lastIndexOf('|'),n=+note.slice(i+1);tag('검색 결과',n===0?'0곳':n<=5?'1~5곳':'6곳 이상');note.slice(0,i).toLocaleLowerCase('ko-KR').split(/\s+/).forEach(t=>{const h=hoodOf(t);if(h)tag('검색한 동네',h[0][0]);});}
+  else if(evt==='explore_select'){const p=EXPLORE_PLACES.find(x=>x.id===exp.selected);if(p)tag('지도에서 연 가게',placeDetailed(p)?'상세 있음':p.visited?'방문만':'방문 전');}
+  if(/^(course_detail|magazine_detail_open)$/.test(evt))tag('본 상세',data.store);
+  if(/^(map_click|course_map_click|explore_map_click|magazine_map_click)$/.test(evt))tag('지도로 간 가게',data.store);
+}catch(e){}}
 function track(evt, data={}) {
   const magazineEvent=evt.startsWith('magazine_');
   const safe={...data,...attribution,mode:MODE};
   try { const log=JSON.parse(localStorage.getItem('ondo_log')||'[]');log.push({evt,data:safe,ts:Date.now()});if(log.length>300)log.splice(0,log.length-300);localStorage.setItem('ondo_log',JSON.stringify(log)); } catch(e) {}
   if (!LIVE) return;
+  clarityTrack(evt,data);
   if (window.gtag) { const ga={}; if(data.vid)ga.vid=data.vid;if(data.q1)ga.q1=data.q1;if(data.q2)ga.q2=data.q2;if(!magazineEvent&&state.q2)ga.category=state.q2;if(!magazineEvent&&state.mood)ga.mood=state.mood;if(attribution.from)ga.source_channel=attribution.from;ga.mode=MODE;if(data.note)ga.note=data.note;window.gtag('event',evt,ga); }
   const body=new URLSearchParams({timestamp:new Date().toLocaleString('ko-KR'),event:evt,store:data.store||'',q1:data.q1||(magazineEvent?'':state.q1)||'',q2:data.q2||(magazineEvent?'':state.q2)||'',category:magazineEvent?'':state.q2||'',mood:magazineEvent?'':state.mood||'',visited:'',satisfaction:'',reasons:'',vid:data.vid||'',from:attribution.from,utm_source:attribution.utm_source,utm_campaign:attribution.utm_campaign,mode:MODE,note:data.note||'',r:data.vid&&state.venue&&data.vid===state.venue.id?state.token||'':'',grade:data.vid&&state.venue&&data.vid===state.venue.id?state.venue.grade||'':''});
   try {if(!navigator.sendBeacon || !navigator.sendBeacon(GAS_URL,body))fetch(GAS_URL,{method:'POST',mode:'no-cors',body,keepalive:true}).catch(()=>{});} catch(e) {}
@@ -1249,11 +1266,22 @@ function exploreText(p){
   t=[p.name,p.address,p.location,p.kind,SUB_LABELS[p.subcategory]||'',EXP_LABELS[p.category]||'',v?v.order:'',v?v.verdict:'',v?v.reason:'',v?v.tags:''].join(' ').toLocaleLowerCase('ko-KR').replace(/\s+/g,'');
   EXP_TEXT.set(p.id,t);return t;
 }
+/* 동네 이름으로 찾기: 상호·주소에 글자가 없어도 그 동네 위치에 있으면 나옵니다. [위도, 경도, 반경 m] */
+const HOOD=[
+  [['광안','광안리','광안동','광안역','금련산'],35.1545,129.1170,1100],[['민락','민락동','민락수변'],35.1560,129.1270,900],[['남천','남천동'],35.1420,129.1090,900],[['수영','수영역'],35.1655,129.1145,800],
+  [['서면','서면역','부전','부전동'],35.1577,129.0592,800],[['전포','전포동','전리단길','전포카페거리'],35.1555,129.0655,800],
+  [['남포','남포동','남포역','광복','광복동','광복로','비프광장','비프','국제시장','부평','부평동','깡통시장','자갈치','중앙동'],35.0990,129.0300,1200],
+  [['해운대','해운대역','구남로','해운대해변'],35.1625,129.1620,1300],[['해리단길'],35.1655,129.1585,650],[['센텀','센텀시티'],35.1690,129.1310,1000],[['달맞이','달맞이길','청사포','미포'],35.1590,129.1790,1100],[['송정','송정해변'],35.1790,129.2000,1500],
+  [['경성대','부경대','대연','대연동'],35.1378,129.1003,1200],[['부산역','초량','초량동'],35.1151,129.0410,1200],[['영도','흰여울','봉래동','동삼동','태종대'],35.0800,129.0600,3200],
+  [['동래','온천장','명륜'],35.2100,129.0800,1600],[['부산대','장전','장전동'],35.2310,129.0840,1300],[['기장','일광'],35.2440,129.2220,6000]];
+const hoodOf=t=>HOOD.find(h=>h[0].includes(t))||null;
+const inHood=(p,h)=>!!h&&Number.isFinite(p.lat)&&distM(p.lat,p.lng,h[1],h[2])<=h[3];
+const placeDetailed=p=>{try{const v=p&&p.venueId?VENUES.find(x=>x.id===p.venueId):null;return !!(v&&registeredDetail(v));}catch(e){return false;}};
 function filteredExplore(){
-  const toks=exp.query.toLocaleLowerCase('ko-KR').replace(/#/g,' ').split(/\s+/).filter(Boolean), query=toks.length;
+  const toks=exp.query.toLocaleLowerCase('ko-KR').replace(/#/g,' ').split(/\s+/).filter(Boolean), query=toks.length, hoods=toks.map(hoodOf);
   return EXPLORE_PLACES.filter(p=>{
     const text=exploreText(p);
-    return (exp.category==='all'||hasCat(p,exp.category))&&(!exp.subcategory||p.subcategory===exp.subcategory)&&(!exp.visitedOnly||p.visited)&&(!query||toks.every(t=>text.includes(t)));
+    return (exp.category==='all'||hasCat(p,exp.category))&&(!exp.subcategory||p.subcategory===exp.subcategory)&&(!exp.visitedOnly||p.visited)&&(!query||toks.every((t,i)=>text.includes(t)||inHood(p,hoods[i])));
   });
 }
 function refreshSubcategories(){
@@ -1283,7 +1311,8 @@ function renderExploreList(places){
     const arrow=document.createElement('span');arrow.className='explore-list-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';text.append(name,meta);button.append(number,text,arrow);button.addEventListener('click',()=>selectExplore(place.id));li.append(button);list.append(li);
   });
 }
-function sortByMe(places){if(!exp.me)return places;const d=p=>hasMapPoint(p)?distM(exp.me.lat,exp.me.lng,p.lat,p.lng):Infinity;return places.map(p=>[d(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+/* 위치를 켜면 가까운 순, 아니면 상세 기록 → 직접 방문 → 그 외 순으로 보여 줍니다. */
+function sortByMe(places){if(!exp.me){const k=p=>placeDetailed(p)?0:p.visited?1:2;return places.map((p,i)=>[k(p),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);}const d=p=>hasMapPoint(p)?distM(exp.me.lat,exp.me.lng,p.lat,p.lng):Infinity;return places.map(p=>[d(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
 function refreshExplore(){
   const places=sortByMe(filteredExplore());
   if(exp.selected&&!places.some(p=>p.id===exp.selected)){exp.selected=null;$('explore-detail').hidden=true;}
@@ -1294,7 +1323,7 @@ function selectExplore(id){
   document.querySelectorAll('#explore-list [data-place-id]').forEach(el=>el.setAttribute('aria-current',String(el.dataset.placeId===id)));
   
   $('explore-detail').hidden=false;$('explore-detail-kicker').textContent=place.visited?'직접 방문 기록':'기존 지도 목록 · 방문 미확인';$('explore-detail-name').textContent=place.name;
-  $('explore-detail-copy').textContent=place.visited?(place.verdict||'직접 다녀온 장소입니다.'):'기존 지도에 있던 장소예요. 직접 방문 여부와 현재 정보는 확인되지 않았습니다.';
+  $('explore-detail-copy').textContent=place.visited?(place.verdict||'직접 다녀온 곳이에요. 자세한 기록은 준비하고 있어요.'):'온도가 아직 가 보지 않은 곳이에요. 영업 정보는 네이버 지도에서 확인해 주세요.';
   let location=place.address?'기존 주소: '+place.address:(place.location||'상세 위치는 지도 검색에서 확인해 주세요.');
   if(!hasMapPoint(place))location+=' · 지도 좌표 미확인';
   $('explore-detail-location').textContent=location;
@@ -1633,7 +1662,7 @@ function pickNear(cat,lat,lng,used,first){
   if(!list.length)return null;
   const rnd=a=>a[Math.floor(Math.random()*a.length)];
   /* 방금 보여 준 곳은 건너뛰고, 후보를 다 돌았을 때만 처음부터 다시 돕니다. 사진 있는 곳은 조금 더 자주 고를 뿐 걸러내지는 않습니다. */
-  const choose=(a,n)=>{let f=a.filter(x=>!course.seen.has(x.p.id));if(!f.length){a.forEach(x=>course.seen.delete(x.p.id));f=a;}if(n)f=f.slice(0,n);const w=f.filter(x=>coursePhoto(x.p));return rnd(w.length&&Math.random()<.65?w:f);};
+  const choose=(a,n)=>{let f=a.filter(x=>!course.seen.has(x.p.id));if(!f.length){a.forEach(x=>course.seen.delete(x.p.id));f=a;}if(n)f=f.slice(0,n);/* 상세 기록이 있는 곳을 조금 더 자주 고릅니다 */const dt=f.filter(x=>placeDetailed(x.p));if(dt.length&&Math.random()<.6)return rnd(dt);const w=f.filter(x=>coursePhoto(x.p));return rnd(w.length&&Math.random()<.65?w:f);};
   const near=first?900:600, far=first?1500:1000, fresh=a=>a.filter(x=>!course.seen.has(x.p.id));
   const vNear=list.filter(x=>x.p.visited&&x.d<=near), nNear=list.filter(x=>!x.p.visited&&x.d<=near);
   /* 1순위 가까운 직접 방문 → 2순위 가까운 2등급(사진 있는 곳 우선) → 3순위 조금 먼 직접 방문 → 다 봤으면 처음부터 다시 */
@@ -1713,7 +1742,7 @@ function renderCourse(stops){
     {const pr=stopPrice(p,v);if(pr){lo+=pr.lo;hi+=pr.hi;priced++;if(pr.est)guessed++;const e=document.createElement('p');e.className='cs-price';e.textContent=(pr.est?'1인 예상 약 ':'1인 약 ')+fmtWon(pr.lo,pr.hi);body.append(e);}}const where=document.createElement('p');where.className='cs-where';where.textContent=(p.address||'').replace(/^부산(광역시)?\s*/,'')||p.location||'';if(where.textContent)body.append(where);
     const links=document.createElement('div');links.className='cs-links';
     if(v&&registeredDetail(v)){const b=document.createElement('button');b.type='button';b.className='cs-read';b.setAttribute('aria-label',p.name+' — 온도의 기록 보기');b.innerHTML="온도의 기록 보기 <span class='ar' aria-hidden='true'>→</span>";b.addEventListener('click',()=>{track('course_detail',{vid:v.id,store:v.name});openMagazineDetail(v);});links.append(b);}
-    const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent='네이버 지도 ↗';a.href=p.sid?'https://map.naver.com/p/entry/place/'+encodeURIComponent(p.sid):'https://map.naver.com/p/search/'+encodeURIComponent(p.name+' '+(p.address||'부산'));links.append(a);
+    const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent='네이버 지도 ↗';a.href=p.sid?'https://map.naver.com/p/entry/place/'+encodeURIComponent(p.sid):'https://map.naver.com/p/search/'+encodeURIComponent(p.name+' '+(p.address||'부산'));a.addEventListener('click',()=>track('course_map_click',{vid:p.venueId,store:p.name}));links.append(a);
     body.append(links);li.append(fig,body);ol.append(li);
     if(i<stops.length-1){const n=stops[i+1].p,d=distM(p.lat,p.lng,n.lat,n.lng);total+=d;const lg=document.createElement('li');lg.className='cs-leg';lg.style.setProperty('--i',i);lg.innerHTML="<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='13' cy='4.5' r='1.8'/><path d='M9 21l2.5-6-2-3 1-5 3 1 2 3 3 1M11 15l3 2 1 4M10.5 7L7 9l-1 3'/></svg>";const t=document.createElement('span');const b=document.createElement('b');b.textContent='걸어서 약 '+walkMin(d)+'분';t.append(b,document.createTextNode(' · '+fmtDist(walkM(d))));lg.append(t);ol.append(lg);}
   });
@@ -2049,7 +2078,7 @@ html.ex-m .explore-sheet .explore-detail.is-sheet .ex-back{top:-2px;right:14px}
   function measure(){
     const hdr=document.querySelector('.topbar'),t=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom)):0;root.style.setProperty('--ex-top',t+'px');
     const vh=window.innerHeight,H=Math.max(300,vh-t),safe=probe.offsetHeight||0,fpb=Math.round(fp.getBoundingClientRect().bottom-scr.getBoundingClientRect().top);
-    P.bar=Math.max(60,fpb);const sb=document.getElementById('explore-savedbar');P.peek=84+safe+(sb&&!sb.hidden&&sb.closest('.explore-sheet')?sb.offsetHeight:0);P.full=Math.max(P.peek+120,Math.min(Math.round(vh*.85),H-P.bar-4));P.half=Math.max(P.peek+60,Math.min(Math.round(vh*.46),P.full-60));
+    P.bar=Math.max(60,fpb);const sb=document.getElementById('explore-savedbar');P.peek=84+safe+(sb&&!sb.hidden&&sb.closest('.explore-sheet')?sb.offsetHeight:0);P.full=Math.max(P.peek+120,Math.min(Math.round(vh*.85),H-P.bar-4));P.half=Math.max(P.peek+60,Math.min(Math.round(vh*(det.classList.contains('is-thin')?.64:.46)),P.full-60));
     scr.style.setProperty('--ex-full',P.full+'px');scr.style.setProperty('--ex-bar',P.bar+'px');
   }
   function apply(h){cur=h;scr.style.setProperty('--ex-vis',h.toFixed(1)+'px');scr.classList.toggle('ex-full',h>P.half+40);}
@@ -2085,7 +2114,7 @@ html.ex-m .explore-sheet .explore-detail.is-sheet .ex-back{top:-2px;right:14px}
   emFocus=function(place){if(!on||!em.svg)return _focus(place);const [x,y]=ogXY(place.lat,place.lng),w=em.vb.w>520?260:em.vb.w;emView(x,offY(y,w,P.half),w,true);};
   function closeDet(){if(det.hidden)return;exp.selected=null;det.hidden=true;document.querySelectorAll('#explore-list [data-place-id]').forEach(el=>el.setAttribute('aria-current','false'));if(em.svg)emDraw();}
   window.exploreEmptyTap=()=>{if(!on)return;if(!det.hidden)closeDet();if(st!=='peek')setState('peek');};
-  new MutationObserver(()=>{setLabel();if(!on)return;measure();if(!det.hidden){body.scrollTop=0;setState('half');}else setState(st,true);}).observe(det,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{if(det.hidden)det.classList.remove('is-thin');setLabel();if(!on)return;measure();if(!det.hidden){body.scrollTop=0;setState('half');}else setState(st,true);}).observe(det,{attributes:true,attributeFilter:['hidden']});
   new MutationObserver(setLabel).observe($('explore-count'),{childList:true,characterData:true,subtree:true});
   new MutationObserver(setLabel).observe($('explore-detail-name'),{childList:true,characterData:true,subtree:true});
   const backToList=()=>{const b=$('explore-detail-back');if(b&&!det.hidden)b.click();};
@@ -2378,6 +2407,70 @@ const REGION_META={
   host.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.omap-region');if(!g)return;e.preventDefault();select(g.dataset.region,'key');});
   reset.addEventListener('click',()=>{magazineArea='all';hoverKey=null;renderMagazine();try{track('magazine_filter',{note:'map_all'});}catch(e){}});
   paint();
+})();
+</script>
+<style>
+.ex-near{grid-column:1/-1;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.ex-near-t{margin:0 0 10px!important;font-size:13px!important;font-weight:700;color:var(--ink)!important;letter-spacing:-.02em}
+.ex-near-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;margin:0;padding:0}
+.ex-near-l button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.ex-near-l img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#e8dfd2}
+.ex-near-l b{display:block;margin-top:7px;font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-near-l span{display:block;margin-top:2px;font-size:11px;line-height:1.4;color:var(--soft-t,var(--soft))}
+.ex-near-l button:focus-visible,.hood-go button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.explore-hood{list-style:none;padding:20px 10px 24px;font-size:13px;line-height:1.7;color:var(--ink)}
+.explore-hood p,.co-thin p{margin:0}
+.hood-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hood-go button{min-height:40px;padding:0 15px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.hood-go button:first-child{background:var(--ink);color:var(--white)}
+.co-thin{margin-top:14px;padding:13px 15px;border-left:2px solid var(--accent);background:rgba(255,252,246,.6);font-size:13px;line-height:1.7;color:var(--ink)}
+</style>
+<script>
+/* 기록이 적은 곳에서 막히지 않게 (1226): 가까운 상세 기록, 동네 안내, 코스 동네 안내 */
+(function(){
+  const det=$('explore-detail'),list=$('explore-list');if(!det||!list)return;
+  const RICH=[['광안리',35.1545,129.1190,1],['전포',35.1570,129.0630,2]];
+  const detailed=()=>EXPLORE_PLACES.filter(p=>Number.isFinite(p.lat)&&placeDetailed(p));
+  const venue=p=>VENUES.find(x=>x.id===p.venueId);
+  const photo=p=>{try{return photoUrl(ONDO_DETAILS[p.venueId].detail.photos[0]);}catch(e){return '';}};
+  const box=document.createElement('section');box.className='ex-near';box.hidden=true;det.append(box);
+  function near(place){
+    box.replaceChildren();box.hidden=true;if(!place||placeDetailed(place)||!Number.isFinite(place.lat))return;
+    const c=detailed().map(p=>({p,d:distM(place.lat,place.lng,p.lat,p.lng)})).sort((a,b)=>a.d*(a.p.category===place.category?1:1.6)-b.d*(b.p.category===place.category?1:1.6)).slice(0,3);
+    if(!c.length)return;
+    const t=document.createElement('p');t.className='ex-near-t';t.textContent=c[0].d<=2000?'근처에서 온도가 자세히 기록한 곳':'온도가 자세히 기록한 곳';
+    const ul=document.createElement('ul');ul.className='ex-near-l';
+    c.forEach(({p,d})=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.near=p.id;b.setAttribute('aria-label',p.name+' — 온도의 기록 보기');
+      const src=photo(p);if(src){const im=document.createElement('img');im.alt='';im.decoding='async';im.onerror=()=>{im.style.visibility='hidden';};im.src=src;b.append(im);}
+      const n=document.createElement('b');n.textContent=p.name;const m=document.createElement('span');m.textContent=(EXP_LABELS[p.category]||'장소')+' · '+fmtDist(d);b.append(n,m);
+      b.addEventListener('click',()=>{track('explore_near_detail',{vid:p.venueId,store:p.name,note:place.name.slice(0,30)});openMagazineDetail(venue(p));});li.append(b);ul.append(li);});
+    box.append(t,ul);box.hidden=false;
+  }
+  const _sel=selectExplore;
+  selectExplore=function(id){const p=EXPLORE_PLACES.find(x=>x.id===id);det.classList.toggle('is-thin',!!p&&!placeDetailed(p)&&Number.isFinite(p.lat));if(window.exploreSheetRefresh)window.exploreSheetRefresh();near(p);_sel(id);};
+  /* 검색 결과가 없거나 적은 동네 */
+  function setQuery(q){const i=$('explore-search');exp.category='all';exp.subcategory='';exp.visitedOnly=false;$('explore-visited').checked=false;document.querySelectorAll('[data-explore-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exploreCat==='all')));refreshSubcategories();i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));if(em.svg&&em.places.length)emFit(em.places,true,1.3);}
+  const BIG=[['해운대',35.1625,129.1620],['남포',35.0990,129.0300]];
+  const _list=renderExploreList;
+  renderExploreList=function(places){_list(places);
+    if(exp.savedOnly||exp.area||!exp.query)return;
+    const toks=exp.query.toLocaleLowerCase('ko-KR').replace(/#/g,' ').split(/\s+/).filter(Boolean),tk=toks.find(hoodOf),h=tk&&hoodOf(tk),n=places.length;
+    if(n&&(!h||n>5))return;
+    const e=list.querySelector('.explore-empty');if(e)e.remove();
+    const li=document.createElement('li');li.className='explore-hood';const p=document.createElement('p');
+    const only=toks.length===1&&exp.category==='all'&&!exp.subcategory&&!exp.visitedOnly;
+    p.textContent=h&&only?'‘'+tk+'’ 쪽에는 아직 기록이 적어요. 가까운 동네를 볼까요?':'조건에 맞는 곳이 '+(n?'적어요':'없어요')+'. 온도의 기록이 많은 동네를 볼까요?';
+    const go=document.createElement('div');go.className='hood-go';
+    const opts=[];if(h){const km=x=>distM(h[1],h[2],x[1],x[2]);const b=BIG.slice().sort((a,c)=>km(a)-km(c))[0];if(!h[0].includes(b[0])&&km(b)<6000)opts.push(b[0]);RICH.slice().sort((a,c)=>km(a)-km(c)).forEach(x=>{if(!h[0].includes(x[0]))opts.push(x[0]);});}else opts.push('광안리','전포');
+    opts.slice(0,2).forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q+' 보기';b.addEventListener('click',()=>{track('explore_hood_go',{note:exp.query.slice(0,20)+'>'+q});setQuery(q);});go.append(b);});
+    li.append(p,go);list.append(li);
+  };
+  /* 코스: 직접 방문한 곳이 적은 동네를 고르면 먼저 알려 줍니다. 5곳이 넘으면 저절로 사라집니다. */
+  const host=$('course-area'),note=document.createElement('div');note.className='co-thin';note.id='course-thin';note.hidden=true;host.after(note);
+  function thin(){note.hidden=true;note.replaceChildren();if(!(course.area>0))return;const a=AREAS[course.area-1],n=EXPLORE_PLACES.filter(p=>p.visited&&Number.isFinite(p.lat)&&distM(p.lat,p.lng,a[1],a[2])<=1200).length;if(n>=5)return;
+    const p=document.createElement('p');p.textContent=a[0]+(n?'에는 온도가 직접 다녀온 곳이 아직 '+n+'곳이에요.':'에는 온도가 직접 다녀온 곳이 아직 없어요.')+' 방문 기록 없는 곳도 함께 나와요.';
+    const r=RICH.slice().sort((x,y)=>distM(a[1],a[2],x[1],x[2])-distM(a[1],a[2],y[1],y[2]))[0],go=document.createElement('div');go.className='hood-go';const b=document.createElement('button');b.type='button';const nm=AREAS[r[3]-1][0];b.textContent=nm+' 코스로 바꾸기';b.addEventListener('click',()=>{track('course_thin_go',{note:a[0]+'>'+nm});course.area=r[3];courseMsg('');courseChips();});go.append(b);note.append(p,go);note.hidden=false;}
+  const _chips=courseChips;courseChips=function(){_chips();thin();};
 })();
 </script>
 </body>
