@@ -854,7 +854,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.02
   </div>
 </section>
 
-<section class="screen" id="screen-explore" aria-labelledby="explore-heading" hidden><div class="explore-wrap"><button class="back" id="explore-back" type="button"><span class="arrow" aria-hidden="true">←</span> 돌아가기</button><div class="explore-head"><div><p class="explore-kicker">온도가 모은 부산의 장소</p><h1 class="explore-title" id="explore-heading" tabindex="-1">오늘은 조금 더, 천천히 둘러봐도 좋아요.</h1><p class="explore-desc">직접 방문한 기록과 기존 지도 목록을 함께 보여드립니다. 방문 기록이 확인된 곳은 따로 표시해요.</p></div><div class="explore-total"><small class="pre">총</small><span id="explore-total"></span><small>곳</small></div></div><div class="explore-filter-panel"><div class="explore-bar"><label class="explore-search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span class="sr-only">메뉴, 가게 이름 또는 주소 검색</span><input id="explore-search" data-clarity-mask="true" type="search" placeholder="메뉴·가게 이름·동네 (예: 돈가스, 라멘)" autocomplete="off"></label><button class="explore-clear" id="explore-clear" type="button" aria-label="검색어 지우기" hidden>×</button><span class="explore-bar-sep" aria-hidden="true"></span><label class="sr-only" for="explore-subcategory">음식 종류</label><select class="explore-select" id="explore-subcategory"><option value="">음식 종류 전체</option></select><span class="explore-bar-sep" aria-hidden="true"></span><label class="explore-switch"><input id="explore-visited" type="checkbox" role="switch"><i aria-hidden="true"></i><span>ONDO 방문만</span></label></div><div class="explore-keys" id="explore-keys" role="group" aria-label="추천 검색어"><button type="button" data-q="전포 카페">#전포카페</button><button type="button" data-q="광안">#광안리</button><button type="button" data-q="이자카야">#이자카야</button><button type="button" data-q="양식">#양식</button></div><div class="explore-filter-row" id="explore-categories"><button class="explore-chip" type="button" data-explore-cat="all" aria-pressed="true">전체</button><button class="explore-chip" type="button" data-explore-cat="dining" aria-pressed="false">식사</button><button class="explore-chip" type="button" data-explore-cat="cafe" aria-pressed="false">카페</button><button class="explore-chip" type="button" data-explore-cat="bar" aria-pressed="false">한잔</button><button class="explore-chip" type="button" data-explore-cat="shop" aria-pressed="false">구경</button></div><div class="explore-filter-row explore-subchips" id="explore-subchips" aria-label="세부 종류" hidden></div><div class="map-jump" id="map-jump" role="group" aria-label="동네로 이동"><span class="map-jump-label">동네로 이동</span><button type="button" data-jump="all">전체</button><button type="button" data-jump="gwangan">광안리</button><button type="button" data-jump="seomyeon">서면·전포</button><button type="button" data-jump="haeundae">해운대</button><button type="button" data-jump="nampo">남포</button><button type="button" data-jump="yeongdo">영도</button><button type="button" data-jump="gijang">기장</button></div></div><div class="explore-grid"><div class="explore-list-panel"><div class="explore-list-head"><strong>장소 기록</strong><span><span id="explore-count" aria-live="polite"></span><button class="explore-area-reset" id="explore-area-reset" type="button" hidden>전체 보기</button></span></div><ul class="explore-list" id="explore-list" aria-label="장소 목록"></ul></div><div class="explore-map-panel"><div class="map-journal-header"><div class="map-journal-caption"><span class="map-journal-number">01 /</span><span class="map-journal-copy">온도의 장소 지도</span></div></div><div class="explore-map-wrap"><div class="explore-map" id="explore-map" role="region" aria-label="부산 장소 지도"></div><button class="map-requery" id="explore-requery" type="button" hidden></button><div class="map-scale" id="map-scale" aria-hidden="true"><i></i><span></span></div><span class="map-north" aria-hidden="true">N ↑</span><div class="explore-map-actions" aria-label="지도 조작"><button id="explore-zoom-in" type="button" aria-label="지도 확대">+</button><button id="explore-zoom-out" type="button" aria-label="지도 축소">−</button><button id="explore-locate" class="locate" type="button">내 위치</button></div></div><div class="explore-legend" aria-label="지도 표식 안내"><span><i class="legend-pin visited-dot" aria-hidden="true"></i>ONDO 방문</span><span><i class="legend-pin" aria-hidden="true"></i>그 외 장소</span></div><p class="explore-map-message" id="explore-map-message">지도를 움직이면 보이는 지역의 장소가 목록에 나와요. 온도가 직접 그린 약도라, 정확한 위치와 길은 네이버 지도에서 확인해 주세요.</p><p class="map-source">지도 자료 © OpenStreetMap 기여자</p><article class="explore-detail no-photo" id="explore-detail" aria-labelledby="explore-detail-name" tabindex="-1" hidden><span class="ex-grip" aria-hidden="true"></span><button type="button" class="ex-back" id="explore-detail-back">← 목록으로</button><img class="explore-detail-img" id="explore-detail-img" alt="" hidden><div><p class="explore-detail-kicker" id="explore-detail-kicker"></p><h2 id="explore-detail-name"></h2><p id="explore-detail-copy"></p><p class="ex-extra" id="explore-detail-extra" hidden></p><p id="explore-detail-location"></p><div class="ex-actions"><button type="button" class="ex-copy" id="explore-detail-copyaddr" hidden>주소 복사</button><button type="button" class="ex-read" id="explore-detail-read" hidden>온도의 기록 보기 <span class="ar" aria-hidden="true">→</span></button><span class="ex-links"><a id="explore-detail-insta" class="ex-insta" target="_blank" rel="noopener noreferrer" hidden>인스타 매거진 ↗</a><a id="explore-detail-link" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></span></div></div></article></div></div></div></section>
+<section class="screen" id="screen-explore" aria-labelledby="explore-heading" hidden><div class="explore-wrap"><button class="back" id="explore-back" type="button"><span class="arrow" aria-hidden="true">←</span> 돌아가기</button><div class="explore-head"><div><p class="explore-kicker">온도가 모은 부산의 장소</p><h1 class="explore-title" id="explore-heading" tabindex="-1">오늘은 조금 더, 천천히 둘러봐도 좋아요.</h1><p class="explore-desc">직접 방문한 기록과 기존 지도 목록을 함께 보여드립니다. 방문 기록이 확인된 곳은 따로 표시해요.</p></div><div class="explore-total"><small class="pre">총</small><span id="explore-total"></span><small>곳</small></div></div><div class="explore-filter-panel"><div class="explore-bar"><label class="explore-search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span class="sr-only">메뉴, 가게 이름 또는 주소 검색</span><button class="search-tag" id="explore-tag" type="button" hidden></button><input id="explore-search" data-clarity-mask="true" type="search" placeholder="메뉴·가게 이름·동네 (예: 돈가스, 라멘)" autocomplete="off"></label><button class="explore-clear" id="explore-clear" type="button" aria-label="검색어 지우기" hidden>×</button><span class="explore-bar-sep" aria-hidden="true"></span><label class="sr-only" for="explore-subcategory">음식 종류</label><select class="explore-select" id="explore-subcategory"><option value="">음식 종류 전체</option></select><span class="explore-bar-sep" aria-hidden="true"></span><label class="explore-switch"><input id="explore-visited" type="checkbox" role="switch"><i aria-hidden="true"></i><span>ONDO 방문만</span></label></div><div class="explore-keys" id="explore-keys" role="group" aria-label="추천 검색어"><span class="keys-label" aria-hidden="true">추천 검색</span><button type="button" data-q="전포 카페">#전포카페</button><button type="button" data-q="광안">#광안리</button><button type="button" data-q="이자카야">#이자카야</button><button type="button" data-q="양식">#양식</button></div><div class="explore-filter-row" id="explore-categories"><button class="explore-chip" type="button" data-explore-cat="all" aria-pressed="true">전체</button><button class="explore-chip" type="button" data-explore-cat="dining" aria-pressed="false">식사</button><button class="explore-chip" type="button" data-explore-cat="cafe" aria-pressed="false">카페</button><button class="explore-chip" type="button" data-explore-cat="bar" aria-pressed="false">한잔</button><button class="explore-chip" type="button" data-explore-cat="shop" aria-pressed="false">구경</button></div><div class="explore-filter-row explore-subchips" id="explore-subchips" aria-label="세부 종류" hidden></div><div class="map-jump" id="map-jump" role="group" aria-label="동네로 이동"><span class="map-jump-label">동네로 이동</span><button type="button" data-jump="all">전체</button><button type="button" data-jump="gwangan">광안리</button><button type="button" data-jump="seomyeon">서면·전포</button><button type="button" data-jump="haeundae">해운대</button><button type="button" data-jump="nampo">남포</button><button type="button" data-jump="yeongdo">영도</button><button type="button" data-jump="gijang">기장</button></div></div><div class="explore-grid"><div class="explore-list-panel"><div class="explore-list-head"><strong>장소 기록</strong><span><span id="explore-count" aria-live="polite"></span><button class="explore-area-reset" id="explore-area-reset" type="button" hidden>전체 보기</button></span></div><div class="explore-sort" id="explore-sort" role="group" aria-label="목록 정렬"><button type="button" data-sort="record" aria-pressed="true">온도 기록 순</button><button type="button" data-sort="near" aria-pressed="false">가까운 순</button></div><ul class="explore-list" id="explore-list" aria-label="장소 목록"></ul></div><div class="explore-map-panel"><div class="map-journal-header"><div class="map-journal-caption"><span class="map-journal-number">01 /</span><span class="map-journal-copy">온도의 장소 지도</span></div><button class="map-query" id="explore-map-query" type="button" hidden></button></div><div class="explore-map-wrap"><div class="explore-map" id="explore-map" role="region" aria-label="부산 장소 지도"></div><button class="map-requery" id="explore-requery" type="button" hidden></button><div class="map-scale" id="map-scale" aria-hidden="true"><i></i><span></span></div><span class="map-north" aria-hidden="true">N ↑</span><div class="explore-map-actions" aria-label="지도 조작"><button id="explore-zoom-in" type="button" aria-label="지도 확대">+</button><button id="explore-zoom-out" type="button" aria-label="지도 축소">−</button><button id="explore-locate" class="locate" type="button">내 위치</button></div></div><div class="explore-legend" aria-label="지도 표식 안내"><span><i class="legend-pin visited-dot" aria-hidden="true"></i>ONDO 방문</span><span><i class="legend-pin" aria-hidden="true"></i>그 외 장소</span></div><p class="explore-map-message" id="explore-map-message">지도를 움직이면 보이는 지역의 장소가 목록에 나와요. 온도가 직접 그린 약도라, 정확한 위치와 길은 네이버 지도에서 확인해 주세요.</p><p class="map-source">지도 자료 © OpenStreetMap 기여자</p><article class="explore-detail no-photo" id="explore-detail" aria-labelledby="explore-detail-name" tabindex="-1" hidden><span class="ex-grip" aria-hidden="true"></span><button type="button" class="ex-back" id="explore-detail-back"><svg class="ex-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M6.8 3.7 2.5 8l4.3 4.3"/></svg><span>목록으로</span></button><img class="explore-detail-img" id="explore-detail-img" alt="" hidden><div><p class="explore-detail-kicker" id="explore-detail-kicker"></p><h2 id="explore-detail-name"></h2><p id="explore-detail-copy"></p><div class="ex-extra" id="explore-detail-extra" hidden></div><div class="ex-addr"><p id="explore-detail-location"></p><button type="button" class="ex-copy" id="explore-detail-copyaddr" aria-label="주소 복사" title="주소 복사" hidden><svg class="ex-i i-copy" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg><svg class="ex-i i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m2.8 8.4 3.4 3.4 7-7.4"/></svg><span aria-hidden="true">복사됨</span></button></div><div class="ex-actions"><button type="button" class="ex-read" id="explore-detail-read" hidden><span>온도의 기록 보기</span><svg class="ex-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.2 3.7 13.5 8l-4.3 4.3"/></svg></button><span class="ex-links"><a id="explore-detail-insta" class="ex-insta" target="_blank" rel="noopener noreferrer" hidden><span>인스타 매거진</span><svg class="ex-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.6 4H12v6.4"/></svg></a><a id="explore-detail-link" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></span></div></div></article></div></div></div></section>
 </main>
 <footer class="footer"><span class="footer-brand"><img src="./assets/ondo-symbol.png" width="34" height="34" alt=""><span>고민은 짧게, 시간은 따뜻하게.</span></span><span>부산의 오늘을 고릅니다.</span><span class="footer-contact">문의·제보 <a data-contact="dm" href="https://ig.me/m/ondo.guide" target="_blank" rel="noopener noreferrer">인스타그램 DM</a> · <a data-contact="email" href="mailto:startree2020@gmail.com">startree2020@gmail.com</a></span></footer>
 </div>
@@ -1255,7 +1255,7 @@ async function pickAndShow(){
   $('locate-pulse').hidden=true;await Promise.race([detailsReady,new Promise(resolve=>setTimeout(resolve,1200))]);renderResult(next);await move('result',reduced.matches?0:80);state.locked=false;$('place-name').focus({preventScroll:true});
 }
 /* 전체 탐색에는 이전 지도 기록이 포함됩니다. 직접 방문 추천과 별도입니다. */
-const exp={origin:'intro',category:'all',subcategory:'',query:'',visitedOnly:false,selected:null,map:null,markers:[],myLocation:null,me:null,loading:false,attempt:0,timer:null};
+const exp={sort:'record',center:null,origin:'intro',category:'all',subcategory:'',query:'',visitedOnly:false,selected:null,map:null,markers:[],myLocation:null,me:null,loading:false,attempt:0,timer:null};
 const EXP_LABELS={dining:'식사',cafe:'카페',bar:'한잔',shop:'구경'};
 const SUB_LABELS={korean:'한식',japanese:'일식',chinese:'중식',western:'양식',etc:'기타',etc_dining:'기타 식사',cafe:'카페',bakery:'베이커리',izakaya:'이자카야',sojuhouse:'한식 주점',bar:'바',cocktail:'칵테일',winebar:'와인',whiskybar:'위스키',beerhall:'맥주',club:'클럽',bar_etc:'기타 주점',goods:'소품샵',fashion:'패션 · 편집숍',books:'서점 · 문구',spot:'핫플 · 전시'};
 function hasMapPoint(place){return Number.isFinite(place.lat)&&Number.isFinite(place.lng);}
@@ -1307,13 +1307,18 @@ function renderExploreList(places){
     const li=document.createElement('li');const button=document.createElement('button');button.type='button';button.className='explore-list-button';button.dataset.placeId=place.id;button.setAttribute('aria-current',String(exp.selected===place.id));
     const number=document.createElement('span');number.className='explore-list-number';number.textContent=String(index+1).padStart(2,'0');
     const text=document.createElement('span');text.className='explore-list-text';const name=document.createElement('span');name.className='explore-list-name';name.textContent=place.name;if(place.visited){const bd=document.createElement('span');bd.className='explore-badge';bd.textContent='ONDO 방문';name.append(' ',bd);}
-    const meta=document.createElement('span');meta.className='explore-list-meta';meta.textContent=[EXP_LABELS[place.category]||'장소',place.kind&&place.kind!==(EXP_LABELS[place.category]||'')?place.kind:'',hasMapPoint(place)?(exp.me?fmtDist(distM(exp.me.lat,exp.me.lng,place.lat,place.lng)):''):'지도 표시 없음'].filter(Boolean).join(' · ');
+    const meta=document.createElement('span');meta.className='explore-list-meta';meta.textContent=listMeta(place);
     const arrow=document.createElement('span');arrow.className='explore-list-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';text.append(name,meta);button.append(number,text,arrow);button.addEventListener('click',()=>selectExplore(place.id));li.append(button);list.append(li);
   });
 }
 /* 상세 기록 → 한 줄 평이 있는 방문지 → 방문지 → 그 외 순. 위치를 켜면 같은 단계 안에서 가까운 순입니다. */
 function placeRank(p){if(placeDetailed(p))return 0;if(!p.visited)return 3;const v=p.venueId?VENUES.find(x=>x.id===p.venueId):null;return p.verdict||(v&&v.verdict)?1:2;}
-function sortByMe(places){const d=p=>exp.me?(hasMapPoint(p)?distM(exp.me.lat,exp.me.lng,p.lat,p.lng):Infinity):0;return places.map((p,i)=>[placeRank(p),d(p),i,p]).sort((a,b)=>a[0]-b[0]||(a[1]===b[1]?0:a[1]-b[1])||a[2]-b[2]).map(x=>x[3]);}
+/* 가까운 순: 지금 보이는 지도의 한가운데에서 잰 거리만으로 줄을 세웁니다. */
+function sortCenter(){if(window.exploreCenter&&em.svg)return window.exploreCenter();if(exp.me)return [exp.me.lat,exp.me.lng];return null;}
+function sortByMe(places){const c=exp.sort==='near'?sortCenter():(exp.me?[exp.me.lat,exp.me.lng]:null),near=exp.sort==='near'&&!!c,d=p=>c?(hasMapPoint(p)?distM(c[0],c[1],p.lat,p.lng):Infinity):0;exp.center=near?c:null;
+  return places.map((p,i)=>[near?0:placeRank(p),d(p),i,p]).sort((a,b)=>a[0]-b[0]||(a[1]===b[1]?0:a[1]-b[1])||a[2]-b[2]).map(x=>x[3]);}
+function listMeta(place){const kind=place.kind&&place.kind!==(EXP_LABELS[place.category]||'')?place.kind:'';
+  return [EXP_LABELS[place.category]||'장소',kind,hasMapPoint(place)?(exp.center?'지도 중심에서 '+fmtDist(distM(exp.center[0],exp.center[1],place.lat,place.lng)):exp.me?fmtDist(distM(exp.me.lat,exp.me.lng,place.lat,place.lng)):''):'지도 표시 없음'].filter(Boolean).join(' · ');}
 function refreshExplore(){
   const places=sortByMe(filteredExplore());
   if(exp.selected&&!places.some(p=>p.id===exp.selected)){exp.selected=null;$('explore-detail').hidden=true;}
@@ -1325,10 +1330,10 @@ function selectExplore(id){
   
   $('explore-detail').hidden=false;$('explore-detail-kicker').textContent=place.visited?'직접 방문 기록':'기존 지도 목록 · 방문 미확인';$('explore-detail-name').textContent=place.name;
   $('explore-detail-copy').textContent=place.visited?(place.verdict||'직접 다녀온 곳이에요. 자세한 기록은 준비하고 있어요.'):'온도가 아직 가 보지 않은 곳이에요. 영업 정보는 네이버 지도에서 확인해 주세요.';
-  let location=place.address?'기존 주소: '+place.address:(place.location||'상세 위치는 지도 검색에서 확인해 주세요.');
+  let location=place.address?place.address:(place.location||'상세 위치는 지도 검색에서 확인해 주세요.');
   if(!hasMapPoint(place))location+=' · 지도 좌표 미확인';
   $('explore-detail-location').textContent=location;
-  const query=place.name+' '+(place.address||'부산');$('explore-detail-link').textContent=place.mapUrl?'인스타그램 ↗':'네이버 지도 ↗';$('explore-detail-link').href=place.mapUrl?place.mapUrl:place.sid?'https://map.naver.com/p/entry/place/'+encodeURIComponent(place.sid):'https://map.naver.com/p/search/'+encodeURIComponent(query);
+  const query=place.name+' '+(place.address||'부산');$('explore-detail-link').innerHTML='<span>'+(place.mapUrl?'인스타그램':'네이버 지도')+'</span><svg class="ex-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.6 4H12v6.4"/></svg>';$('explore-detail-link').href=place.mapUrl?place.mapUrl:place.sid?'https://map.naver.com/p/entry/place/'+encodeURIComponent(place.sid):'https://map.naver.com/p/search/'+encodeURIComponent(query);
   const detail=$('explore-detail'),img=$('explore-detail-img');img.hidden=true;detail.classList.add('no-photo');img.onload=null;img.onerror=null;
   {const v=place.venueId?VENUES.find(x=>x.id===place.venueId):null,reg=v&&registeredDetail(v),ent=v&&ONDO_DETAILS[v.id],ig=ent&&ent.instagram,rb=$('explore-detail-read'),ib=$('explore-detail-insta');rb.hidden=!reg;rb.onclick=reg?()=>{track('explore_detail',{vid:v.id,store:v.name});openMagazineDetail(v);}:null;ib.hidden=!ig;if(ig){ib.href=ig;ib.onclick=()=>track('explore_instagram',{vid:v.id,store:v.name});}else ib.removeAttribute('href');}
   if(place.visited && place.photo){img.alt=place.name+'의 장소 사진';loadPhoto(img,place.photo,()=>exp.selected===id,()=>{img.hidden=false;detail.classList.remove('no-photo');},()=>{img.hidden=true;detail.classList.add('no-photo');});}
@@ -1347,15 +1352,22 @@ $('explore-from-result').addEventListener('click',openExplore);
 $('explore-back').addEventListener('click',closeExplore);
 $('intro-instagram').addEventListener('click',()=>track('instagram_click'));
 let exploreSearchTimer=0;
-$('explore-search').addEventListener('input',e=>{$('explore-clear').hidden=!e.target.value;exp.query=e.target.value.trim();exp.area=null;refreshExplore();if(!exp.query&&window.exploreAreaSync)exploreAreaSync(0);clearTimeout(exploreSearchTimer);const q=exp.query;if(q.length>=2)exploreSearchTimer=setTimeout(()=>track('explore_search',{note:q.slice(0,20)+'|'+filteredExplore().length}),1500);});
+$('explore-search').addEventListener('input',e=>{$('explore-clear').hidden=!e.target.value;exp.query=((exp.tag?exp.tag.q+' ':'')+e.target.value).trim();exp.area=null;refreshExplore();if(!exp.query&&window.exploreAreaSync)exploreAreaSync(0);clearTimeout(exploreSearchTimer);const q=exp.query;if(q.length>=2)exploreSearchTimer=setTimeout(()=>track('explore_search',{note:q.slice(0,20)+'|'+filteredExplore().length}),1500);});
 $('explore-subcategory').addEventListener('change',e=>{exp.subcategory=e.target.value;refreshExplore();});
 $('explore-clear').addEventListener('click',()=>{const i=$('explore-search');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.focus();});
-$('explore-keys').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=$('explore-search');i.value=b.dataset.q;i.dispatchEvent(new Event('input',{bubbles:true}));track('explore_key',{note:b.textContent});});
+/* 추천 검색어는 검색창 안의 태그로 들어갑니다. 태그를 누르거나, 빈 검색창에서 지우기 키를 누르면 풀립니다. */
+function setExploreTag(tag,text){const i=$('explore-search'),t=$('explore-tag');exp.tag=tag||null;if(text!==undefined)i.value=text;t.hidden=!tag;
+  if(tag){t.innerHTML='<span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>';t.firstChild.textContent=tag.label;t.setAttribute('aria-label',tag.label+' 검색 해제');}
+  if(!i.dataset.ph)i.dataset.ph=i.placeholder;i.placeholder=tag?'이 안에서 더 찾기':i.dataset.ph;i.closest('.explore-bar').classList.toggle('has-tag',!!tag);
+  document.querySelectorAll('#explore-keys [data-q]').forEach(b=>b.setAttribute('aria-pressed',String(!!tag&&b.dataset.q===tag.q)));i.dispatchEvent(new Event('input',{bubbles:true}));}
+$('explore-keys').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const off=exp.tag&&exp.tag.q===b.dataset.q;setExploreTag(off?null:{q:b.dataset.q,label:b.textContent.trim()},'');track('explore_key',{note:(off?'off ':'')+b.textContent});});
+$('explore-tag').addEventListener('click',e=>{e.preventDefault();setExploreTag(null);$('explore-search').focus();});
+$('explore-search').addEventListener('keydown',e=>{if(e.key==='Backspace'&&!e.target.value&&exp.tag&&!e.isComposing)setExploreTag(null);});
 /* 리스트에 올리면 지도 마커 강조 */
 (function(){const list=$('explore-list');let last=null;const clear=()=>{if(last){last.classList.remove('is-hover');last=null;}};const mark=id=>{clear();const map=$('explore-map');let el=map.querySelector('[data-pid="'+id+'"]');if(!el)el=[...map.querySelectorAll('[data-cluster]')].find(c=>c.dataset.cluster.split(',').includes(id));if(el){el.classList.add('is-hover');last=el;}};list.addEventListener('mouseover',e=>{const b=e.target.closest('[data-place-id]');if(b)mark(b.dataset.placeId);});list.addEventListener('focusin',e=>{const b=e.target.closest('[data-place-id]');if(b)mark(b.dataset.placeId);});list.addEventListener('mouseleave',clear);list.addEventListener('focusout',clear);})();
 $('explore-subchips').addEventListener('click',e=>{const btn=e.target.closest('[data-explore-sub]');if(!btn)return;exp.subcategory=btn.dataset.exploreSub;$('explore-subcategory').value=exp.subcategory;document.querySelectorAll('[data-explore-sub]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));refreshExplore();track('explore_subcategory',{note:exp.subcategory||'all'});});
 $('explore-visited').addEventListener('change',e=>{exp.visitedOnly=e.target.checked;refreshExplore();});
-$('explore-categories').addEventListener('click',e=>{const btn=e.target.closest('[data-explore-cat]');if(!btn)return;exp.category=btn.dataset.exploreCat;exp.subcategory='';document.querySelectorAll('[data-explore-cat]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));refreshSubcategories();refreshExplore();});
+$('explore-categories').addEventListener('click',e=>{const btn=e.target.closest('[data-explore-cat]');if(!btn)return;exp.category=btn.dataset.exploreCat;exp.subcategory='';document.querySelectorAll('[data-explore-cat]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));refreshSubcategories();const si=$('explore-search');if(exp.category==='all'&&(si.value||exp.tag))setExploreTag(null,'');else refreshExplore();});
 $('explore-detail-link').addEventListener('click',()=>{const p=EXPLORE_PLACES.find(p=>p.id===exp.selected);if(p)track('explore_map_click',{vid:p.venueId,store:p.name});});
 const OG_ST=[["가야",2938,3141,2],["가야대",1319,1914,2],["감전",2465,3143,2],["강서구청",2384,2529,2],["개금",2735,3170,2],["거제",3224,2773,2],["거제해맞이",3177,2858,2],["경성대·부경대",3464,3343,1],["고촌",4010,2255,2],["공항",2081,2964,2],["광안",3578,3118,1],["괘법르네시떼",2345,3059,2],["괴정",2484,3759,2],["교대",3276,2713,2],["구남",2503,2688,2],["구명",2544,2622,2],["구서",3379,2131,2],["구포",2520,2587,2],["국제금융센터·부산은행",3156,3253,1],["금곡",2702,1908,2],["금련산",3559,3209,1],["금사",3598,2479,2],["기장",4541,2162,1],["김해대학",1780,2332,2],["김해시청",1551,2354,2],["낙민",3375,2651,2],["남산",3391,1930,2],["남산정",2767,2505,2],["남양산",2725,1267,2],["남천",3530,3293,1],["남포",2867,3781,1],["낫개",2364,4142,2],["냉정",2662,3192,2],["노포",3414,1725,2],["다대포항",2288,4225,2],["다대포해수욕장",2239,4331,1],["당리",2310,3720,2],["대사",1988,2456,2],["대연",3387,3370,1],["대저",2192,2507,2],["대티",2548,3723,2],["덕두",2130,2852,2],["덕천",2597,2542,2],["덕포",2403,2942,2],["동대신",2710,3644,2],["동래",3258,2596,1],["동래",3378,2683,1],["동매",2305,3871,2],["동백",3897,3081,2],["동원",2662,2005,2],["동의대",2841,3162,2],["두실",3380,2023,2],["등구",2216,2695,2],["만덕",2881,2509,2],["망미",3527,2965,2],["명륜",3274,2513,2],["명장",3475,2594,2],["모덕",2417,2870,2],["모라",2443,2771,2],["못골",3320,3374,2],["문현",3161,3326,2],["물금",2416,1474,2],["물만골",3330,2911,2],["미남",3175,2581,2],["민락",3656,3013,1],["박물관",1382,2211,2],["반여농산물시장",3677,2457,2],["배산",3420,2946,2],["범내골",3087,3234,1],["범어사",3392,1845,2],["범일",3089,3306,2],["벡스코",3799,2982,1],["봉황",1404,2352,2],["부산",2924,3585,1],["부산대",3362,2325,1],["부산대양산캠퍼스",2675,1361,2],["부산원동",3588,2723,2],["부산진",2997,3437,2],["부암",3008,3124,2],["부원",1492,2360,2],["부전",3109,3055,1],["불암",1892,2408,2],["사상",2422,3070,1],["사직",3141,2663,2],["사하",2395,3760,2],["서대신",2658,3638,2],["서동",3527,2509,2],["서면",3088,3120,1],["서부산유통지구",2138,3024,2],["석대",3794,2453,2],["센텀",3682,2880,2],["센텀시티",3743,3000,1],["송정",4388,2789,1],["수로왕릉",1384,2290,2],["수안",3312,2633,2],["수영",3593,3035,1],["수정",2632,2395,2],["숙등",2665,2520,2],["시청",3245,2877,1],["신장림",2337,4040,2],["신평",2191,3811,2],["신해운대",4158,2855,2],["안락",3464,2697,2],["안평",4112,2240,2],["양정",3199,2950,2],["연산",3292,2808,1],["연지공원",1358,2104,2],["영산대",3879,2370,2],["오시리아",4445,2694,2],["온천장",3335,2429,1],["월내",5066,1237,2],["윗반송",3949,2294,2],["율리",2666,2139,2],["인제대",1655,2343,2],["일광",4672,1898,2],["자갈치",2792,3788,1],["장림",2343,3959,2],["장산",4149,2990,1],["장신대",1340,1996,2],["장전",3350,2231,2],["재송",3642,2785,2],["전포",3143,3175,1],["종합운동장",3164,2754,2],["좌천",3043,3379,2],["좌천",4780,1418,2],["주례",2577,3200,2],["중동",4076,3021,1],["중앙",2879,3716,1],["증산",2642,1456,2],["지게골",3224,3364,2],["지내",1855,2349,2],["체육공원",2270,2515,2],["초량",2940,3524,1],["충렬사",3437,2656,2],["토성",2729,3750,2],["평강",2099,2498,2],["하단",2246,3689,1],["해운대",3993,3054,1],["호포",2707,1756,2],["화명",2646,2268,2]];
 const OG_ROAD=[["중앙대로",3088,3120,-75],["중앙대로",2872,3780,-50],["중앙대로",3260,2598,-90],["태종로",2870,3779,14],["태종로",3213,4003,-77],["광안해변로",3637,3158,-31],["광남로",3616,3164,-58],["달맞이길",4100,3081,0],["황령대로",3496,3307,47],["동천로",3116,3120,89],["해운대해변로",4049,3073,-42],["해운대로",4022,3037,-34],["충장대로",2941,3601,-67],["수영로",3571,3157,-76],["가야대로",3088,3121,-6],["구덕로",2827,3778,0],["전포대로",3142,3119,89]];
@@ -1952,13 +1964,16 @@ document.querySelectorAll("[data-brand-target]").forEach(button=>button.addEvent
    det.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);if(dy>4)det.style.transform='translateY('+dy+'px)';});
    const end=()=>{if(y0===null)return;y0=null;det.style.transform='';if(dy>80)closeDetail();dy=0;};det.addEventListener('pointerup',end);det.addEventListener('pointercancel',end);}
   const ownPhoto=v=>{try{if(v&&registeredDetail(v)){const ph=ONDO_DETAILS[v.id].detail.photos;if(ph&&ph[0])return photoUrl(ph[0]);}}catch(e){}return '';};
+  /* 지도 상세 패널에만 쓰는 짧은 메뉴 표기 */
+  const MENU_SHORT={v47:'시카고 피자·칠리감자·알리오 올리오',v70:'용두산 피자·바베큐폭립·버팔로치킨',v10:'마늘 닭전, 푹 고운 닭죽',v21:'더티 화이트, BLT',v05:'디에이블 파스타, 목살 김치 필라프',v09:'하토바 2인 사시미, 초밥, 카츠산도',v29:'지리산 버크셔 로스카츠'};
   const venueOf=p=>p&&p.venueId?VENUES.find(x=>x.id===p.venueId):null;
   const _sel=selectExplore;
   selectExplore=function(id){home();_sel(id);const place=EXPLORE_PLACES.find(p=>p.id===id);if(!place)return;const v=venueOf(place);
-    const bits=[];if(v&&v.order)bits.push('대표 메뉴 '+v.order);if(v&&v.price)bits.push('1인 '+v.price);const ex=$('explore-detail-extra');ex.textContent=bits.join(' · ');ex.hidden=!bits.length;
-    const cp=$('explore-detail-copyaddr');cp.hidden=!place.address;cp.onclick=async()=>{try{await navigator.clipboard.writeText(place.address);toast('주소를 복사했어요.');}catch(_){toast(place.address);}track('explore_copy_addr',{store:place.name});};
+    const ex=$('explore-detail-extra'),menu=v?(MENU_SHORT[v.id]||v.order||''):'',price=v&&v.price?'1인 '+v.price:'';ex.replaceChildren();ex.hidden=!menu&&!price;
+    if(!ex.hidden){const l=document.createElement('span'),c=document.createElement('span');l.className='ex-extra-l';l.textContent=menu?(v.category==='shop'?'대표 상품':'대표 메뉴'):'가격대';c.className='ex-extra-c';if(menu)c.append(menu);if(price){if(menu)c.append(' / ');const pr=document.createElement('span');pr.className='ex-extra-p';pr.textContent=price;c.append(pr);}ex.append(l,c);}
+    const cp=$('explore-detail-copyaddr');cp.hidden=!place.address;cp.classList.remove('is-done');clearTimeout(cp._t);cp.onclick=async()=>{try{await navigator.clipboard.writeText(place.address);toast('주소를 복사했어요.');cp.classList.add('is-done');clearTimeout(cp._t);cp._t=setTimeout(()=>cp.classList.remove('is-done'),1800);}catch(_){toast(place.address);}track('explore_copy_addr',{store:place.name});};
     const src=ownPhoto(v);if(src){const img=$('explore-detail-img');img.alt=place.name+'의 장소 사진';loadPhoto(img,src,()=>exp.selected===id,()=>{img.hidden=false;det.classList.remove('no-photo');},()=>{});}
-    sync();if(!mq.matches)det.scrollTop=0;};
+    sync();if(!mq.matches){const sc=$('explore-detail-scroll');if(sc)sc.scrollTop=0;}};
   /* 목록 카드: 온도 사진 썸네일 + 한 줄 평 */
   const _rl=renderExploreList;let quiet=false,lastKey='';
   function emptyArea(places){const li=document.querySelector('#explore-list .explore-empty');if(!li)return;li.className='explore-hood';li.replaceChildren();
@@ -1969,7 +1984,7 @@ document.querySelectorAll("[data-brand-target]").forEach(button=>button.addEvent
     b.addEventListener('click',()=>{const [x,y]=ogXY(near.lat,near.lng);emView(x,y,mq.matches?260:420,true);exploreAreaSync(520);track('explore_area_near',{store:near.name});});go.append(b);li.append(go);}
   renderExploreList=function(places){let list=places;
     if(exp.area){const a=exp.area;list=places.filter(p=>{if(!hasMapPoint(p))return false;const [x,y]=ogXY(p.lat,p.lng);return x>=a.x0&&x<=a.x1&&y>=a.y0&&y<=a.y1;});}
-    reset.hidden=!exp.area;const key=(exp.area?'a|':'n|')+list.map(p=>p.id).join();if(quiet&&key===lastKey)return;lastKey=key;
+    reset.hidden=!exp.area;const key=(exp.area?'a|':'n|')+list.map(p=>p.id).join();if(quiet&&key===lastKey){if(exp.center){const m=new Map(list.map(p=>[p.id,p]));document.querySelectorAll('#explore-list .explore-list-button').forEach(b=>{const p=m.get(b.dataset.placeId),t=b.querySelector('.explore-list-meta');if(p&&t)t.textContent=listMeta(p);});}return;}lastKey=key;
     _rl(list);if(exp.area){const vis=list.filter(p=>p.visited).length;$('explore-count').textContent='이 지역 '+list.length+'곳'+(vis?' · 방문 '+vis+'곳':'');if(!list.length)emptyArea(places);}
     const byId=new Map(list.map(p=>[p.id,p]));
     document.querySelectorAll('#explore-list .explore-list-button').forEach(b=>{const p=byId.get(b.dataset.placeId);if(!p||!p.visited)return;const v=venueOf(p),note=p.verdict||(v&&v.verdict)||'';
@@ -1980,6 +1995,7 @@ document.querySelectorAll("[data-brand-target]").forEach(button=>button.addEvent
   function visibleArea(){const v=em.vb,k=v.w/em.px.w;let t=0,b=0;
     if(document.documentElement.classList.contains('ex-m')){t=parseFloat(scr.style.getPropertyValue('--ex-bar'))||0;b=Math.min(parseFloat(scr.style.getPropertyValue('--ex-vis'))||0,em.px.h*.5);if(t+b>em.px.h*.8)t=0;}
     return {x0:v.x,y0:v.y+t*k,x1:v.x+v.w,y1:v.y+v.h-b*k};}
+  window.exploreCenter=()=>{const a=visibleArea(),x=(a.x0+a.x1)/2,y=(a.y0+a.y1)/2;return [OG.lat0-y/11054,OG.lng0+x/(OG.k*11132)];};
   function syncArea(user){if(!em.svg||state.screen!=='explore')return;if(em.ptr.size){exploreAreaSync(200,user);return;}
     exp.area=visibleArea();const before=lastKey;quiet=true;try{refreshExplore();}finally{quiet=false;}
     if(lastKey!==before){const l=$('explore-list'),sb=$('explore-sheet-body');if(l)l.scrollTop=0;if(sb&&det.hidden)sb.scrollTop=0;}
@@ -2247,7 +2263,7 @@ html.ex-m .explore-sheet .explore-detail.is-sheet h2{padding-right:0}
   function saveBtn(id,cls,name){const b=document.createElement('button');b.type='button';b.className='ex-save '+(cls||'');b.dataset.saveId=id;paint(b,name);
     b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleSave(id,cls==='ex-save-row'?'list':(cls==='ex-save-detail'?'detail':'course'));});
     b.addEventListener('pointerdown',e=>e.stopPropagation());return b;}
-  function paint(b,name){const on=isSaved(b.dataset.saveId),p=byId(b.dataset.saveId),n=name||(p&&p.name)||'';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',n+(on?' 저장 취소':' 저장하기'));b.innerHTML=BM+'<span>'+(on?'저장됨 ✓':'저장')+'</span>';}
+  function paint(b,name){const on=isSaved(b.dataset.saveId),p=byId(b.dataset.saveId),n=name||(p&&p.name)||'';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',n+(on?' 저장 취소':' 저장하기'));b.innerHTML=BM+'<span>'+(on?(b.classList.contains('ex-save-detail')?'저장됨':'저장됨 ✓'):'저장')+'</span>';}
   /* ---------- 고정한 곳(최대 3곳) ---------- */
   course.fixed=[];
   const fixedPlaces=()=>course.fixed.map(byId).filter(Boolean);
@@ -2321,10 +2337,11 @@ html.ex-m .explore-sheet .explore-detail.is-sheet h2{padding-right:0}
   const dSave=document.createElement('button');dSave.type='button';dSave.className='ex-save ex-save-detail';dSave.hidden=true;acts.prepend(dSave);
   dSave.addEventListener('click',e=>{e.preventDefault();if(exp.selected)toggleSave(exp.selected,'detail');});
   const cta=document.createElement('button');cta.type='button';cta.className='ex-course-cta';cta.id='explore-course-cta';acts.before(cta);
-  {const links=acts.querySelector('.ex-links'),nav=$('explore-detail-link'),row2=document.createElement('div');row2.className='ex-actions2';const cp=$('explore-detail-copyaddr');if(cp)acts.append(cp);acts.append(nav);row2.append($('explore-detail-read'),$('explore-detail-insta'));if(links&&!links.children.length)links.remove();acts.after(row2);
+  {const nav=$('explore-detail-link'),row2=document.createElement('div');row2.className='ex-actions2';acts.append(nav);row2.append($('explore-detail-read'),$('explore-detail-insta'));const links=acts.querySelector('.ex-links');if(links)links.remove();
+   const sc=document.createElement('div'),foot=document.createElement('div');sc.className='ex-scroll';sc.id='explore-detail-scroll';foot.className='ex-foot';const img=$('explore-detail-img'),txt=$('explore-detail-name').parentNode;img.before(sc);sc.append(img,txt);foot.append(cta,acts,row2);det.append(foot);
    const sync2=()=>{const h=[...row2.children].every(c=>c.hidden);if(row2.hidden!==h)row2.hidden=h;};new MutationObserver(sync2).observe(row2,{subtree:true,attributes:true,attributeFilter:['hidden']});sync2();}
   function paintDetail(){const id=exp.selected,p=id&&byId(id);if(!p)return;dSave.dataset.saveId=id;paint(dSave,p.name);dSave.hidden=false;
-    const ok=Number.isFinite(p.lat);cta.hidden=!ok;cta.classList.toggle('is-pick',exp.pickMode);cta.innerHTML=exp.pickMode?'이 가게 코스에 넣기 <span aria-hidden="true">✓</span>':'이 곳 포함해 코스 짜기 <span aria-hidden="true">→</span>';}
+    const ok=Number.isFinite(p.lat);cta.hidden=!ok;cta.classList.toggle('is-pick',exp.pickMode);cta.innerHTML=exp.pickMode?'<span>이 가게 코스에 넣기</span><svg class="ex-i i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m2.8 8.4 3.4 3.4 7-7.4"/></svg>':'<span>이곳 포함해 코스 짜기</span><svg class="ex-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.2 3.7 13.5 8l-4.3 4.3"/></svg>';}
   const _sel=selectExplore;selectExplore=function(id){_sel(id);paintDetail();};
   async function toCourse(src){state.locked=true;exp.pickMode=false;syncPick();courseChips();$('course-form').hidden=false;$('course-result').hidden=true;courseMsg('');await move('course');state.locked=false;wrap.open=!!course.fixed.length;window.scrollTo(0,0);$('course-heading').focus({preventScroll:true});track('course_open',{note:src});}
   cta.addEventListener('click',async()=>{const p=byId(exp.selected);if(!p||state.locked)return;
@@ -2453,7 +2470,7 @@ const REGION_META={
   const detailed=()=>EXPLORE_PLACES.filter(p=>Number.isFinite(p.lat)&&placeDetailed(p));
   const venue=p=>VENUES.find(x=>x.id===p.venueId);
   const photo=p=>{try{return photoUrl(ONDO_DETAILS[p.venueId].detail.photos[0]);}catch(e){return '';}};
-  const box=document.createElement('section');box.className='ex-near';box.hidden=true;det.append(box);
+  const box=document.createElement('section');box.className='ex-near';box.hidden=true;($('explore-detail-scroll')||det).append(box);
   function near(place){
     box.replaceChildren();box.hidden=true;if(!place||placeDetailed(place)||!Number.isFinite(place.lat))return;
     const c=detailed().map(p=>({p,d:distM(place.lat,place.lng,p.lat,p.lng)})).sort((a,b)=>a.d*(a.p.category===place.category?1:1.6)-b.d*(b.p.category===place.category?1:1.6)).slice(0,3);
@@ -2469,7 +2486,7 @@ const REGION_META={
   const _sel=selectExplore;
   selectExplore=function(id){const p=EXPLORE_PLACES.find(x=>x.id===id);det.classList.toggle('is-thin',!!p&&!placeDetailed(p)&&Number.isFinite(p.lat));if(window.exploreSheetRefresh)window.exploreSheetRefresh();near(p);_sel(id);};
   /* 검색 결과가 없거나 적은 동네 */
-  function setQuery(q){const i=$('explore-search');exp.category='all';exp.subcategory='';exp.visitedOnly=false;$('explore-visited').checked=false;document.querySelectorAll('[data-explore-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exploreCat==='all')));refreshSubcategories();i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));if(em.svg&&em.places.length)emFit(em.places,true,1.3);}
+  function setQuery(q){const i=$('explore-search');exp.category='all';exp.subcategory='';exp.visitedOnly=false;$('explore-visited').checked=false;document.querySelectorAll('[data-explore-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exploreCat==='all')));refreshSubcategories();setExploreTag(null,q);if(em.svg&&em.places.length)emFit(em.places,true,1.3);}
   const BIG=[['해운대',35.1625,129.1620],['남포',35.0990,129.0300]];
   const _list=renderExploreList;
   renderExploreList=function(places){_list(places);
@@ -2491,6 +2508,142 @@ const REGION_META={
     const p=document.createElement('p');p.textContent=a[0]+(n?'에는 온도가 직접 다녀온 곳이 아직 '+n+'곳이에요.':'에는 온도가 직접 다녀온 곳이 아직 없어요.')+' 방문 기록 없는 곳도 함께 나와요.';
     const r=RICH.slice().sort((x,y)=>distM(a[1],a[2],x[1],x[2])-distM(a[1],a[2],y[1],y[2]))[0],go=document.createElement('div');go.className='hood-go';const b=document.createElement('button');b.type='button';const nm=AREAS[r[3]-1][0];b.textContent=nm+' 코스로 바꾸기';b.addEventListener('click',()=>{track('course_thin_go',{note:a[0]+'>'+nm});course.area=r[3];courseMsg('');courseChips();});go.append(b);note.append(p,go);note.hidden=false;}
   const _chips=courseChips;courseChips=function(){_chips();thin();};
+})();
+</script>
+<style>
+/* 지도 상세 패널: 매거진 장소 카드 (1229) */
+.ex-i{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.explore-sort{display:flex;gap:18px;padding:10px 0 9px;border-bottom:1px solid var(--line)}
+.explore-sort button{position:relative;padding:4px 0;border:0;background:none;color:var(--soft-text,#5c5248);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.explore-sort button:after{content:"";position:absolute;inset:-8px -8px}
+.explore-sort button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.explore-sort button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.explore-list-panel.is-detail>.explore-sort{display:none}
+.search-tag{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 9px 0 13px;border:0;border-radius:999px;background:var(--accent-text,#8f5029);color:#FFFDF8;font:inherit;font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:background .18s}
+.search-tag[hidden]{display:none}
+.search-tag:hover{background:#6f3c1d}
+.search-tag svg{width:15px!important;height:15px!important;fill:none;stroke:currentColor!important;stroke-width:1.6;stroke-linecap:round}
+.search-tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.explore-bar.has-tag{border-color:var(--accent)!important}
+.keys-label{align-self:center;margin-right:2px;font-size:11px;color:var(--soft-text,#5c5248);white-space:nowrap}
+#explore-keys button[aria-pressed="true"]{background:var(--accent-text,#8f5029);color:#FFFDF8}
+.map-query{flex:none;border:0;background:none;padding:0;color:var(--accent-text,#8f5029);font:inherit;font-size:12px;font-weight:700;line-height:20px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.map-query[hidden]{display:none}
+#explore-detail{--hair:rgba(27,25,23,.16)}
+#explore-detail .explore-detail-img{border-radius:3px}
+#explore-detail .explore-detail-kicker{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,#8f5029)}
+#explore-detail .explore-detail-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#explore-detail.is-unvisited .explore-detail-kicker{color:var(--soft-text,#5c5248)}
+#explore-detail.is-unvisited .explore-detail-kicker:before{background:none;box-shadow:inset 0 0 0 1.4px currentColor}
+#explore-detail h2{margin:0 0 7px;line-height:1.3}
+#explore-detail #explore-detail-copy{margin:0;font-size:13.5px;line-height:1.7}
+#explore-detail .ex-extra{margin:14px 0 0;font-weight:400}
+#explore-detail .ex-extra span{display:block}
+#explore-detail .ex-extra .ex-extra-l{margin-bottom:3px;font-size:11px;line-height:1.5;color:var(--soft-text,#5c5248)}
+#explore-detail .ex-extra .ex-extra-c{font-size:13.5px;font-weight:600;line-height:1.6;word-break:keep-all;color:var(--ink)}
+#explore-detail .ex-extra .ex-extra-p{display:inline;white-space:nowrap}
+#explore-detail .ex-addr{display:flex;align-items:center;gap:4px;margin:10px 0 0}
+#explore-detail .ex-addr p{min-width:0;margin:0;font-size:12.5px;line-height:1.6}
+#explore-detail .ex-copy{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 6px;border:0;border-radius:3px;background:none;color:var(--soft-text,#5c5248);font-size:11.5px;font-weight:600}
+#explore-detail .ex-copy:after{content:"";position:absolute;inset:-8px -6px}
+#explore-detail .ex-copy[hidden]{display:none}
+#explore-detail .ex-copy:hover{color:var(--accent-text,#8f5029)}
+#explore-detail .ex-copy .i-ok,#explore-detail .ex-copy span,#explore-detail .ex-copy.is-done .i-copy{display:none}
+#explore-detail .ex-copy.is-done{color:var(--accent-text,#8f5029)}
+#explore-detail .ex-copy.is-done .i-ok,#explore-detail .ex-copy.is-done span{display:inline-block}
+#explore-detail .ex-course-cta{height:48px;min-height:48px;margin:0;padding:0 16px;border-radius:3px;background:#1B1917;color:#F4EFE6;font-size:14px;transition:background .2s}
+#explore-detail .ex-course-cta[hidden]{display:none}
+#explore-detail .ex-course-cta:hover{background:#35271f}
+#explore-detail .ex-course-cta.is-pick{background:#9a5632}
+#explore-detail .ex-course-cta .ex-i{width:16px;height:16px;transition:transform .2s}
+#explore-detail .ex-course-cta:hover .ex-i{transform:translateX(3px)}
+#explore-detail .ex-actions>a,#explore-detail .ex-actions>button{height:42px;min-height:42px;gap:7px;border:1px solid var(--hair);border-radius:3px;background:transparent;font-weight:600;transition:background .2s,border-color .2s}
+#explore-detail .ex-actions>a:hover,#explore-detail .ex-actions>button:hover{background:rgba(27,25,23,.05);border-color:rgba(27,25,23,.3)}
+#explore-detail .ex-actions .ex-save svg{width:15px;height:15px;stroke-width:1.5}
+#explore-detail .ex-actions .ex-save[aria-pressed="true"]{background:transparent;border-color:rgba(154,86,50,.5);color:var(--accent-text,#8f5029)}
+#explore-detail .ex-actions2{display:block;margin:12px 0 0;border-bottom:1px solid var(--hair)}
+#explore-detail .ex-actions2>a,#explore-detail .ex-actions2>button{justify-content:space-between;width:100%;height:44px;min-height:44px;padding:0 2px;border:0;border-top:1px solid var(--hair);border-radius:0;background:none;font-weight:600;transition:color .2s}
+#explore-detail .ex-actions2 .ex-i{margin-right:4px;transition:transform .2s}
+#explore-detail .ex-actions2>a:hover,#explore-detail .ex-actions2>button:hover{color:var(--accent-text,#8f5029);background:none}
+#explore-detail .ex-actions2>*:hover .ex-i{transform:translateX(3px)}
+#explore-detail .ex-foot :is(a,button):focus-visible,#explore-detail .ex-copy:focus-visible,#explore-detail .ex-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#explore-detail.is-sheet{display:flex;flex-direction:column}
+#explore-detail.is-sheet[hidden]{display:none}
+#explore-detail.is-sheet .ex-scroll{display:contents}
+#explore-detail.is-sheet .ex-foot{order:2;margin-top:16px}
+#explore-detail.is-sheet .ex-near{order:3}
+html.ex-m .explore-sheet .explore-sort{justify-content:center;gap:26px;padding:2px 0 12px}
+html.ex-m .explore-sheet .explore-sort button{font-size:13px}
+@media(min-width:1024px){
+#screen-explore .explore-map-panel .map-journal-header,.explore-list-panel>.explore-detail .ex-back{box-sizing:border-box;height:42px;min-height:42px}
+.explore-list-panel>.explore-detail{width:calc(100% + 28px);height:calc(100% - var(--ex-tail,0px));padding:0;gap:0;overflow:hidden;border:1px solid var(--ex-line,#cbbcab);border-right:0;border-radius:4px 0 0 4px;container-type:size}
+.explore-list-panel>.explore-detail .ex-back{flex:none;display:flex;gap:8px;width:100%;padding:0 16px;border-bottom:1px solid var(--ex-line,#cbbcab);font-size:13px}
+.explore-list-panel>.explore-detail .ex-back .ex-i{transition:transform .2s}
+.explore-list-panel>.explore-detail .ex-back:hover .ex-i{transform:translateX(-3px)}
+.explore-list-panel>.explore-detail .ex-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px 14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+.explore-list-panel>.explore-detail .ex-scroll::-webkit-scrollbar{display:none}
+.explore-list-panel>.explore-detail .ex-scroll>div,.explore-list-panel>.explore-detail .ex-near{padding-left:4px;padding-right:4px}
+.explore-list-panel>.explore-detail .explore-detail-img{display:block;margin:0 0 16px}
+.explore-list-panel>.explore-detail .explore-detail-img[hidden]{display:none}
+.explore-list-panel>.explore-detail.no-photo .ex-scroll{padding-top:22px}
+.explore-list-panel>.explore-detail .ex-foot{flex:none;padding:14px 16px 16px;border-top:1px solid rgba(27,25,23,.16)}
+#screen-explore .explore-list-panel.is-detail+.explore-map-panel .map-journal-header{border-top-left-radius:0}
+#screen-explore .explore-list-panel.is-detail+.explore-map-panel .explore-legend{border-bottom-left-radius:0}
+}
+@container (max-height:700px){.explore-list-panel>.explore-detail .explore-detail-img{aspect-ratio:16/9}}
+@container (max-height:580px){.explore-list-panel>.explore-detail .explore-detail-img{aspect-ratio:5/2}}
+@container (max-height:780px){
+.explore-list-panel>.explore-detail .explore-detail-img{margin-bottom:12px}
+#explore-detail .ex-foot{padding:10px 16px 6px}
+#explore-detail .ex-actions2{display:grid;gap:0;margin-top:8px;border-bottom:0}
+#explore-detail .ex-actions2>a,#explore-detail .ex-actions2>button{height:40px;min-height:40px}
+#explore-detail .ex-actions2>*+*:not([hidden]){padding-left:14px;border-left:1px solid var(--hair)}
+}
+</style>
+<script>
+/* 정렬 바꾸기 · 검색 중 표시 · 상세 패널 높이 맞춤 (1229) */
+(function(){
+  const sort=$('explore-sort'),mqb=$('explore-map-query'),si=$('explore-search'),det=$('explore-detail'),map=document.querySelector('.explore-map-panel'),panel=document.querySelector('.explore-list-panel');if(!sort||!det||!map)return;
+  sort.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b||exp.sort===b.dataset.sort)return;exp.sort=b.dataset.sort;sort.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refreshExplore();$('explore-list').scrollTop=0;const sb=$('explore-sheet-body');if(sb)sb.scrollTop=0;track('explore_sort',{note:exp.sort});});
+  const _r=refreshExplore;refreshExplore=function(){_r();const q=((exp.tag?exp.tag.label+' ':'')+si.value).trim();mqb.hidden=!q;if(q)mqb.textContent='‘'+(q.length>14?q.slice(0,14)+'…':q)+'’ 결과만 표시 중 · 해제';};
+  mqb.addEventListener('click',()=>setExploreTag(null,''));
+  const _s=selectExplore;selectExplore=function(id){const p=EXPLORE_PLACES.find(x=>x.id===id);det.classList.toggle('is-unvisited',!!p&&!p.visited);_s(id);tail();};
+  /* 상세 패널 아래쪽을 지도 상자 아래쪽에 맞춥니다. 화면이 낮으면 패널을 끝까지 씁니다. */
+  function tail(){const lg=map.querySelector('.explore-legend');if(!lg||det.classList.contains('is-sheet'))return;const p=panel.getBoundingClientRect(),d=p.bottom-lg.getBoundingClientRect().bottom;det.style.setProperty('--ex-tail',(p.height-d>=640&&d>0?d:0)+'px');}
+  if(window.ResizeObserver)new ResizeObserver(tail).observe(map);
+})();
+</script>
+<script>
+/* 장소 목록 전환 (1229): 남는 가게는 새 자리로 미끄러지고, 새 가게는 차례로 나타나며, 빠지는 가게는 흐려집니다. 사진은 다시 불러오지 않습니다. */
+(function(){
+  const list=$('explore-list');if(!list||!list.animate)return;
+  const EASE='cubic-bezier(.22,.8,.24,1)';let pending=false,layer=null;
+  const view=()=>{const b=document.documentElement.classList.contains('ex-m')?$('explore-sheet-body'):list;const r=(b||list).getBoundingClientRect();return {top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.bottom),h:r.height};};
+  const shown=v=>{const out=[];for(const li of list.children){const r=li.getBoundingClientRect();if(!r.height||r.top>=v.bottom)break;if(r.bottom>v.top){const b=li.querySelector('[data-place-id]');if(b)out.push({id:b.dataset.placeId,li,r});}}return out;};
+  const clearLayer=()=>{if(layer){layer.remove();layer=null;}};
+  const _list=renderExploreList;
+  renderExploreList=function(places){
+    if(state.screen!=='explore'||document.hidden)return _list(places);
+    const v0=view(),old=shown(v0),first=list.firstChild,imgs=new Map();
+    list.querySelectorAll('img.explore-thumb').forEach(i=>{if(i.complete&&i.naturalWidth){const b=i.closest('[data-place-id]');if(b)imgs.set(b.dataset.placeId,i);}});
+    _list(places);
+    if(list.firstChild===first)return;
+    if(imgs.size)list.querySelectorAll('img.explore-thumb').forEach(n=>{const o=imgs.get(n.closest('[data-place-id]').dataset.placeId);if(o&&o.src===n.src)n.replaceWith(o);});
+    if(reduced.matches||!old.length||v0.bottom-v0.top<40||pending)return;
+    pending=true;
+    /* 목록 맨 위로 올리는 처리까지 끝난 뒤, 화면에 그려지기 전에 계산합니다. */
+    Promise.resolve().then(()=>{pending=false;clearLayer();const v=view(),now=shown(v),was=new Map(old.map(o=>[o.id,o])),stay=new Set();let k=0;
+      for(const n of now){const o=was.get(n.id);
+        if(o){stay.add(n.id);const dy=o.r.top-n.r.top;if(Math.abs(dy)>1)n.li.animate([{transform:'translateY('+dy.toFixed(1)+'px)'},{transform:'none'}],{duration:380,easing:EASE});}
+        else{n.li.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:300,delay:70+Math.min(k,8)*28,easing:EASE,fill:'backwards'});k++;}}
+      const gone=old.filter(o=>!stay.has(o.id));if(!gone.length)return;
+      layer=document.createElement('ul');layer.className='explore-list explore-ghosts';layer.setAttribute('aria-hidden','true');layer.inert=true;
+      layer.style.cssText='position:fixed;margin:0;padding:0;overflow:hidden;pointer-events:none;z-index:1;max-height:none;left:'+old[0].r.left+'px;width:'+old[0].r.width+'px;top:'+v0.top+'px;height:'+(v0.bottom-v0.top)+'px';
+      gone.forEach(o=>{o.li.removeAttribute('id');o.li.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));o.li.querySelectorAll('[data-place-id]').forEach(e=>e.removeAttribute('data-place-id'));o.li.style.cssText='position:absolute;left:0;right:0;top:'+(o.r.top-v0.top)+'px;height:'+o.r.height+'px';layer.append(o.li);});
+      list.parentNode.append(layer);const mine=layer,q=mine.getBoundingClientRect();mine.style.left=(2*old[0].r.left-q.left)+'px';mine.style.top=(2*v0.top-q.top)+'px';mine.animate([{opacity:.85},{opacity:0}],{duration:130,easing:'ease-out',fill:'forwards'}).onfinish=()=>{mine.remove();if(layer===mine)layer=null;};
+      });
+  };
+  const cnt=$('explore-count');let last='';new MutationObserver(()=>{const t=cnt.textContent;if(t===last)return;last=t;if(!reduced.matches&&state.screen==='explore')cnt.animate([{opacity:.25},{opacity:1}],{duration:260,easing:'ease-out'});}).observe(cnt,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body>
